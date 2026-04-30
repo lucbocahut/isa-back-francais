@@ -174,3 +174,17 @@ sup {
     font-size: 1.45rem;
   }
 }
+
+/* Lexique cross-reference links inside prose:
+   subtle dotted underline so the term reads as a glossary entry. */
+.prose a[href^="/lexique/"] {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+  padding-bottom: 1px;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+.prose a[href^="/lexique/"]:hover {
+  color: var(--accent);
+  background: var(--surface-warm);
+}

@@ -18,6 +18,27 @@ export async function getStaticPaths() {
 
 const { entry, prev, next } = Astro.props;
 const { Content } = await entry.render();
+
+const texteParagraphs = entry.data.texte
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const chapeauParagraphs = entry.data.texte_chapeau
+  ? entry.data.texte_chapeau.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+  : [];
+
+// Lightweight inline markdown for chapeau and notes:
+// *italic* and **bold** only; HTML is escaped first.
+function renderInlineMd(input: string): string {
+  const esc = input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return esc
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>');
+}
 ---
 
 <BaseLayout
@@ -25,23 +46,48 @@ const { Content } = await entry.render();
   description={`Explication linéaire de ${entry.data.title} de ${entry.data.author} (${entry.data.year}).`}
 >
   <article class="container text-page">
-    <div class="layout">
-      <main class="main-col">
-        <header class="text-header">
-          <p class="eyebrow">{entry.data.objet_etude}</p>
-          <h1>
-            <span class="work-title">{entry.data.title}</span>
-            <span class="work-meta">— {entry.data.author}, {entry.data.year}</span>
-          </h1>
-          <p class="parcours-line">
-            <span class="eyebrow">Parcours</span>
-            {entry.data.parcours}
-            {entry.data.parcours_inferred && (
-              <span class="inferred-tag" title="Parcours déduit du texte — à confirmer avec ton enseignant·e">
-                à confirmer
-              </span>
-            )}
-          </p>
+    <header class="text-header">
+      <p class="eyebrow">{entry.data.objet_etude}</p>
+      <h1>
+        <span class="work-title">{entry.data.title}</span>
+        <span class="work-meta">— {entry.data.author}, {entry.data.year}</span>
+      </h1>
+      <p class="parcours-line">
+        <span class="eyebrow">Parcours</span>
+        {entry.data.parcours}
+        {entry.data.parcours_inferred && (
+          <span class="inferred-tag" title="Parcours déduit du texte — à confirmer avec ton enseignant·e">
+            à confirmer
+          </span>
+        )}
+      </p>
+      <div class="text-themes">
+        {entry.data.themes.map((t) => <ThemeBadge themeId={t.id} />)}
+      </div>
+    </header>
+
+    <div class="two-col">
+      <aside class="texte-col">
+        <div class="texte-panel">
+          <h2 class="panel-title">Texte</h2>
+          {chapeauParagraphs.length > 0 && (
+            <div class="chapeau">
+              {chapeauParagraphs.map((p) => <p set:html={renderInlineMd(p)}></p>)}
+            </div>
+          )}
+          <div class="texte-body">
+            {texteParagraphs.map((p) => <p>{p}</p>)}
+          </div>
+
+          {entry.data.texte_notes.length > 0 && (
+            <div class="texte-notes">
+              <h3>Notes</h3>
+              <ol>
+                {entry.data.texte_notes.map((note) => <li set:html={renderInlineMd(note)}></li>)}
+              </ol>
+            </div>
+          )}
+
           {entry.data.original_image && (
             <p class="original-link">
               <a href={`/originals/${entry.data.original_image}`} target="_blank" rel="noopener">
@@ -49,8 +95,31 @@ const { Content } = await entry.render();
               </a>
             </p>
           )}
-        </header>
 
+          <nav class="side-mouvements-nav">
+            <h3>Mouvements</h3>
+            <ol>
+              {entry.data.mouvements.map((m) => (
+                <li>
+                  <span class="mvt-title">{m.title}</span>
+                  <span class="mvt-range muted">{m.range}</span>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          {entry.data.motifs.length > 0 && (
+            <div class="side-motifs">
+              <h3>Motifs</h3>
+              <ul>
+                {entry.data.motifs.map((m) => <li>{m}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      <main class="analysis-col">
         <div class="prose explication">
           <Content />
         </div>
@@ -70,36 +139,6 @@ const { Content } = await entry.render();
           ) : <span></span>}
         </nav>
       </main>
-
-      <aside class="side-col">
-        <div class="side-block">
-          <h3 class="side-title">Thèmes</h3>
-          <div class="side-themes">
-            {entry.data.themes.map((t) => <ThemeBadge themeId={t.id} />)}
-          </div>
-        </div>
-
-        {entry.data.motifs.length > 0 && (
-          <div class="side-block">
-            <h3 class="side-title">Motifs</h3>
-            <ul class="side-motifs">
-              {entry.data.motifs.map((m) => <li>{m}</li>)}
-            </ul>
-          </div>
-        )}
-
-        <div class="side-block">
-          <h3 class="side-title">Mouvements</h3>
-          <ol class="side-mouvements">
-            {entry.data.mouvements.map((m) => (
-              <li>
-                <span class="mvt-title">{m.title}</span>
-                <span class="mvt-range muted">{m.range}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </aside>
     </div>
   </article>
 </BaseLayout>
@@ -108,23 +147,9 @@ const { Content } = await entry.render();
   .text-page {
     padding-top: 0.5rem;
   }
-  .layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  @media (min-width: 1024px) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr) 280px;
-      gap: 3rem;
-    }
-  }
-  .main-col {
-    min-width: 0;
-  }
   .text-header {
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.2rem;
     border-bottom: 1px solid var(--border);
   }
   .text-header h1 {
@@ -162,15 +187,150 @@ const { Content } = await entry.render();
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
-  .original-link {
-    margin-top: 0.6rem;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
+  .text-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
   }
 
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .two-col {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .texte-col {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+  }
+  .texte-panel {
+    background: var(--surface-warm);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.6rem;
+  }
+  .panel-title {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 1rem;
+    border: none;
+    padding: 0;
+  }
+  .chapeau {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .chapeau p {
+    margin: 0 0 0.6rem;
+  }
+  .texte-body p {
+    margin-bottom: 1rem;
+    text-indent: 1.5em;
+    text-align: justify;
+    hyphens: auto;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .texte-body p:first-child {
+    text-indent: 0;
+  }
+
+  .texte-notes,
+  .side-mouvements-nav,
+  .side-motifs {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+    font-family: var(--font-sans);
+  }
+  .texte-notes h3,
+  .side-mouvements-nav h3,
+  .side-motifs h3 {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 600;
+    border: none;
+    padding: 0;
+    margin: 0 0 0.7rem;
+  }
+  .texte-notes ol {
+    margin: 0;
+    padding-left: 1.5em;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .texte-notes li {
+    margin-bottom: 0.4rem;
+    padding-left: 0.2rem;
+  }
+  .side-mouvements-nav ol {
+    margin: 0;
+    padding-left: 1.3em;
+    list-style: decimal;
+  }
+  .side-mouvements-nav li {
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+  }
+  .mvt-title {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .mvt-range {
+    display: block;
+    font-size: 0.78rem;
+  }
+  .side-motifs ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .side-motifs li {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    padding: 0.15rem 0;
+    border-bottom: 1px dotted var(--border);
+  }
+  .side-motifs li:last-child {
+    border-bottom: none;
+  }
+  .original-link {
+    margin-top: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+  }
+
+  .analysis-col {
+    min-width: 0;
+  }
   .explication :global(h2) {
     font-size: 1.55rem;
     margin-top: 2.2rem;
+    scroll-margin-top: 1rem;
   }
   .explication :global(h3) {
     font-size: 1.2rem;
@@ -206,67 +366,5 @@ const { Content } = await entry.render();
     font-style: italic;
     font-weight: 500;
     color: var(--accent);
-  }
-
-  .side-col {
-    font-family: var(--font-sans);
-  }
-  .side-block {
-    margin-bottom: 1.8rem;
-    padding: 1rem 1.1rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-  }
-  .side-title {
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin: 0 0 0.7rem;
-    border: none;
-    padding: 0;
-  }
-  .side-themes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .side-motifs {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .side-motifs li {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.95rem;
-    padding: 0.2rem 0;
-    border-bottom: 1px dotted var(--border);
-  }
-  .side-motifs li:last-child {
-    border-bottom: none;
-  }
-  .side-mouvements {
-    list-style: decimal;
-    padding-left: 1.2rem;
-    margin: 0;
-  }
-  .side-mouvements li {
-    font-family: var(--font-serif);
-    margin: 0.4rem 0;
-    line-height: 1.35;
-  }
-  .mvt-title {
-    display: block;
-    font-style: italic;
-    font-size: 0.95rem;
-  }
-  .mvt-range {
-    display: block;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
   }
 </style>

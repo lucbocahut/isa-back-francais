@@ -1,0 +1,117 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const notions = await getCollection('notions');
+notions.sort((a, b) => a.data.name.localeCompare(b.data.name, 'fr'));
+
+const categoryLabels: Record<string, string> = {
+  'figure-de-style': 'Figures de style',
+  'registre': 'Registres',
+  'grammaire-temps-modes': 'Temps et modes verbaux',
+  'grammaire-syntaxe': 'Syntaxe',
+  'narration': 'Narration et énonciation',
+  'genre-mouvement': 'Genres et mouvements',
+  'poesie': 'Poésie',
+  'theatre': 'Théâtre',
+};
+
+const categoryOrder = [
+  'figure-de-style',
+  'registre',
+  'grammaire-temps-modes',
+  'grammaire-syntaxe',
+  'narration',
+  'poesie',
+  'theatre',
+  'genre-mouvement',
+];
+
+const grouped = new Map<string, typeof notions>();
+for (const cat of categoryOrder) grouped.set(cat, []);
+for (const n of notions) {
+  const arr = grouped.get(n.data.category);
+  if (arr) arr.push(n);
+}
+---
+
+<BaseLayout title="Lexique des notions — Oral du bac de français">
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">Glossaire</p>
+      <h1>Lexique des notions</h1>
+      <p class="lede">
+        Définitions courtes des procédés littéraires, registres, temps verbaux
+        et notions de narration utilisés dans les explications linéaires. Chaque
+        terme apparaît en lien dans les analyses : un clic, et tu retrouves
+        sa définition.
+      </p>
+    </header>
+
+    {categoryOrder.map((cat) => {
+      const items = grouped.get(cat) ?? [];
+      if (items.length === 0) return null;
+      return (
+        <section class="cat-section">
+          <h2 class="cat-title">{categoryLabels[cat]}</h2>
+          <ul class="notion-list">
+            {items.map((n) => (
+              <li>
+                <a href={`/lexique/${n.slug}`} class="notion-name">{n.data.name}</a>
+                <span class="notion-def muted">— {n.data.short_definition}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 2.5rem;
+    max-width: var(--max-width-prose);
+  }
+  .lede {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+  .cat-section {
+    margin: 2.5rem 0;
+  }
+  .cat-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent);
+    border: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .notion-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 0.4rem 1.5rem;
+  }
+  .notion-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dotted var(--border);
+    line-height: 1.4;
+  }
+  .notion-name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .notion-name:hover {
+    color: var(--accent);
+  }
+  .notion-def {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+  }
+</style>

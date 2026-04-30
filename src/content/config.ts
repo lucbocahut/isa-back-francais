@@ -11,6 +11,9 @@ const texts = defineCollection({
     objet_etude: z.string(),
     parcours: z.string(),
     parcours_inferred: z.boolean().default(false),
+    texte_chapeau: z.string().optional(),
+    texte: z.string(),
+    texte_notes: z.array(z.string()).default([]),
     mouvements: z
       .array(
         z.object({
@@ -44,4 +47,23 @@ const themes = defineCollection({
   }),
 });
 
-export const collections = { texts, themes };
+const notions = defineCollection({
+  type: 'content',
+  schema: z.object({
+    name: z.string(),
+    category: z.enum([
+      'figure-de-style',
+      'registre',
+      'grammaire-temps-modes',
+      'grammaire-syntaxe',
+      'narration',
+      'genre-mouvement',
+      'poesie',
+      'theatre',
+    ]),
+    short_definition: z.string(),
+    see_also: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { texts, themes, notions };

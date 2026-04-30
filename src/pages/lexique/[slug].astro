@@ -1,0 +1,124 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const notions = await getCollection('notions');
+  return notions.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const categoryLabels: Record<string, string> = {
+  'figure-de-style': 'Figure de style',
+  'registre': 'Registre',
+  'grammaire-temps-modes': 'Temps & mode verbal',
+  'grammaire-syntaxe': 'Syntaxe',
+  'narration': 'Narration et énonciation',
+  'genre-mouvement': 'Genre / mouvement',
+  'poesie': 'Poésie',
+  'theatre': 'Théâtre',
+};
+
+// Resolve see_also (best-effort; ignore broken refs)
+const seeAlsoEntries = await Promise.all(
+  (entry.data.see_also ?? []).map(async (id) => {
+    try {
+      const target = await getEntry('notions', id);
+      return target ? { slug: id, name: target.data.name } : null;
+    } catch {
+      return null;
+    }
+  })
+);
+const seeAlso = seeAlsoEntries.filter(Boolean) as { slug: string; name: string }[];
+---
+
+<BaseLayout
+  title={`${entry.data.name} — Lexique`}
+  description={entry.data.short_definition}
+>
+  <div class="container notion-page">
+    <p class="back"><a href="/lexique">← Lexique</a></p>
+    <header class="notion-header">
+      <p class="eyebrow">{categoryLabels[entry.data.category] ?? entry.data.category}</p>
+      <h1>{entry.data.name}</h1>
+      <p class="lede">{entry.data.short_definition}</p>
+    </header>
+
+    <div class="prose notion-body">
+      <Content />
+    </div>
+
+    {seeAlso.length > 0 && (
+      <section class="see-also">
+        <h2>Voir aussi</h2>
+        <ul>
+          {seeAlso.map((s) => <li><a href={`/lexique/${s.slug}`}>{s.name}</a></li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .notion-page {
+    max-width: var(--max-width-prose);
+  }
+  .back {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+  .back a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .back a:hover {
+    color: var(--accent);
+  }
+  .notion-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .notion-body {
+    margin-bottom: 2.5rem;
+  }
+  .see-also h2 {
+    font-size: 1.15rem;
+    border: none;
+    padding: 0;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+  }
+  .see-also ul {
+    font-family: var(--font-sans);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .see-also li a {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .see-also li a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
