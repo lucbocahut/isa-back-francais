@@ -57,9 +57,12 @@ const notionList = notions.map((n) => ({
         <button id="lex-quiz" type="button" class="primary-button">
           🎯 Lancer un quiz éclair (10 questions)
         </button>
-        <button id="lex-quiz-hard" type="button" class="ghost-button">
+        <button id="lex-quiz-hard" type="button" class="ghost-button" hidden>
           😈 Mode diabolique (taper la réponse)
         </button>
+        <span id="lex-hard-locked" class="quiz-hint muted">
+          🔒 Mode diabolique débloqué après 10/10 au quiz éclair.
+        </span>
       </p>
     </header>
 
@@ -120,8 +123,28 @@ const notionList = notions.map((n) => ({
     return out;
   }
 
+  // Persist the slugs used in each round so the diabolique mode can avoid
+  // serving the very same notions the user just answered in the standard quiz.
+  const RECENT_KEY = 'lex-recent-slugs';
+  function saveRecent(slugs: string[]) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(slugs)); } catch {}
+  }
+  function readRecent(): string[] {
+    try {
+      const raw = localStorage.getItem(RECENT_KEY);
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch { return []; }
+  }
+
   function buildQuestions(mode: 'choices' | 'diabolique'): QuizQuestion[] {
-    const picks = shuffle(pool).slice(0, QUESTIONS_PER_QUIZ);
+    let candidates = pool;
+    if (mode === 'diabolique') {
+      const exclude = new Set(readRecent());
+      const fresh = pool.filter((n) => !exclude.has(n.slug));
+      candidates = fresh.length >= QUESTIONS_PER_QUIZ ? fresh : pool;
+    }
+    const picks = shuffle(candidates).slice(0, QUESTIONS_PER_QUIZ);
+    saveRecent(picks.map((p) => p.slug));
     return picks.map((correct) => {
       const distractors = shuffle(pool.filter((n) => n.slug !== correct.slug)).slice(0, 2);
       // In diabolique mode the question is always def → name (typing back a long
@@ -161,10 +184,36 @@ const notionList = notions.map((n) => ({
   document.getElementById('lex-quiz')?.addEventListener('click', () => launch('choices'));
   document.getElementById('lex-quiz-hard')?.addEventListener('click', () => launch('diabolique'));
 
+  // Reveal the diabolique button only after a perfect 10/10 on the standard quiz.
+  function refreshDiaboliqueGate() {
+    let unlocked = false;
+    try {
+      const raw = localStorage.getItem('quiz-score-lex');
+      const sc = raw ? JSON.parse(raw) : null;
+      unlocked = !!(sc && sc.best === 10 && (sc.total ?? 10) === 10);
+    } catch {}
+    const btn = document.getElementById('lex-quiz-hard');
+    const lock = document.getElementById('lex-hard-locked');
+    if (btn) btn.toggleAttribute('hidden', !unlocked);
+    if (lock) lock.toggleAttribute('hidden', unlocked);
+  }
+  refreshDiaboliqueGate();
+  // Re-check when the modal closes (a quiz may have just landed a 10/10).
+  window.addEventListener('focus', refreshDiaboliqueGate);
+  document.getElementById('quiz-modal')?.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.matches('[data-quiz-close="1"]')) setTimeout(refreshDiaboliqueGate, 50);
+  });
+
   // Auto-launch when arriving from the quiz hub: ?quiz=1 or ?quiz=hard
   const param = new URLSearchParams(window.location.search).get('quiz');
   if (param === '1') launch('choices');
-  else if (param === 'hard') launch('diabolique');
+  else if (param === 'hard') {
+    // Block direct ?quiz=hard if not unlocked
+    const raw = localStorage.getItem('quiz-score-lex');
+    const sc = raw ? JSON.parse(raw) : null;
+    if (sc && sc.best === 10) launch('diabolique');
+  }
 </script>
 
 <style>

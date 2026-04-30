@@ -290,17 +290,19 @@ for (const n of notions) {
           if (!guess) return;
           const isCorrect = guess === target;
           if (isCorrect) score += 1;
-          const wrap = choicesEl.querySelector('.quiz-input-wrap') as HTMLElement | null;
-          if (wrap) {
-            const input = wrap.querySelector('input') as HTMLInputElement;
-            const submit = wrap.querySelector('button') as HTMLButtonElement;
-            input.disabled = true;
-            submit.disabled = true;
-            wrap.classList.add(isCorrect ? 'correct' : 'wrong');
-          }
+
+          // Hide the input form once answered — there's nothing more to do here
+          // and the feedback below tells the whole story.
+          choicesEl.style.display = 'none';
+
+          // Show what the user typed alongside the correct answer.
+          const safeTyped = rawValue
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
           feedbackText.innerHTML = (isCorrect
             ? `✓ Exact : <strong>${correctText}</strong>.`
-            : `✗ La bonne réponse : <strong>${correctText}</strong>.`)
+            : `✗ Ta réponse : « ${safeTyped} » — la bonne réponse était : <strong>${correctText}</strong>.`)
             + (q.explanation ? ` <span class="qf-expl">${q.explanation}</span>` : '');
           scoreEl.textContent = `${score} ✓ • 😈`;
           feedbackEl.removeAttribute('hidden');

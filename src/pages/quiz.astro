@@ -7,6 +7,9 @@ const sorted = allTexts.sort((a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 9
 
 const allQuizzes = await getCollection('quizzes');
 
+// Find the optional cross-text quiz.
+const transversalQuiz = allQuizzes.find((q) => q.data.kind === 'transversal');
+
 // slug → { procedes?, lecture? } so the table cells can show the right CTA.
 type QuizSummary = {
   procedes?: { count: number; label?: string };
@@ -37,6 +40,9 @@ const trackedIds: { id: string; total: number }[] = [{ id: 'lex', total: 10 }];
 for (const [slug, q] of quizBySlug.entries()) {
   if (q.procedes) trackedIds.push({ id: `procedes-${slug}`, total: q.procedes.count });
   if (q.lecture) trackedIds.push({ id: `lecture-${slug}`, total: q.lecture.count });
+}
+if (transversalQuiz) {
+  trackedIds.push({ id: 'transversal', total: transversalQuiz.data.questions.length });
 }
 ---
 
@@ -71,8 +77,7 @@ for (const [slug, q] of quizBySlug.entries()) {
         <thead>
           <tr>
             <th class="col-title">Quiz</th>
-            <th class="col-score">Meilleur score</th>
-            <th class="col-action">Action</th>
+            <th class="col-score">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -81,10 +86,10 @@ for (const [slug, q] of quizBySlug.entries()) {
               <span class="row-title">Quiz éclair des notions</span>
               <span class="row-sub">10 questions sur les ~45 procédés et notions</span>
             </td>
-            <td><span class="qc-score" data-score-for="lex">—</span></td>
-            <td class="actions">
-              <a class="primary-button small" href="/lexique?quiz=1">Lancer</a>
-              <a class="ghost-button small" href="/lexique?quiz=hard">😈 Diabolique</a>
+            <td class="cell-quiz">
+              <span class="qc-score" data-score-for="lex">—</span>
+              <a class="ghost-button small" href="/lexique?quiz=1">Lancer</a>
+              <a class="ghost-button small diab" id="lex-hub-hard" href="/lexique?quiz=hard" hidden>😈 Diabolique</a>
             </td>
           </tr>
         </tbody>
@@ -176,8 +181,7 @@ for (const [slug, q] of quizBySlug.entries()) {
         <thead>
           <tr>
             <th class="col-title">Quiz</th>
-            <th class="col-score">Meilleur score</th>
-            <th class="col-action">Action</th>
+            <th class="col-score">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -186,9 +190,16 @@ for (const [slug, q] of quizBySlug.entries()) {
               <span class="row-title">Quiz transversal du descriptif</span>
               <span class="row-sub">Connexions entre les 11 textes : thèmes, parcours, ouvertures</span>
             </td>
-            <td><span class="qc-score empty" data-score-for="transversal">—</span></td>
-            <td class="actions">
-              <button class="ghost-button small" disabled>Bientôt</button>
+            <td class="cell-quiz">
+              <span class="qc-score" data-score-for="transversal">—</span>
+              {transversalQuiz ? (
+                <button class="ghost-button small" id="launch-transversal">
+                  <span data-launch-label data-key="transversal">Lancer</span>
+                  <span class="qcount">({transversalQuiz.data.questions.length})</span>
+                </button>
+              ) : (
+                <button class="ghost-button small" disabled>Bientôt</button>
+              )}
             </td>
           </tr>
         </tbody>
@@ -197,8 +208,31 @@ for (const [slug, q] of quizBySlug.entries()) {
   </div>
 </BaseLayout>
 
-<script is:inline define:vars={{ trackedIds }}>
+<script
+  is:inline
+  define:vars={{
+    trackedIds,
+    transversalQuestions: transversalQuiz?.data.questions ?? null,
+  }}
+>
   window.__TRACKED_QUIZZES__ = trackedIds;
+  window.__TRANSVERSAL_QUIZ__ = transversalQuestions;
+</script>
+
+<script>
+  const transversalBtn = document.getElementById('launch-transversal');
+  if (transversalBtn) {
+    transversalBtn.addEventListener('click', () => {
+      const questions = (window as any).__TRANSVERSAL_QUIZ__;
+      if (!questions) return;
+      (window as any).startQuiz({
+        id: 'transversal',
+        title: 'Quiz transversal',
+        context: 'Connexions du descriptif',
+        questions,
+      });
+    });
+  }
 </script>
 
 <script>
@@ -238,6 +272,15 @@ for (const [slug, q] of quizBySlug.entries()) {
     const sc = readScore(id);
     if (sc && sc.best !== undefined) el.textContent = 'Refaire';
   });
+
+  // Reveal "😈 Diabolique" launcher only after a perfect 10/10 on the standard lex quiz.
+  const lexHard = document.getElementById('lex-hub-hard');
+  if (lexHard) {
+    const sc = readScore('lex');
+    if (sc && sc.best === 10 && (sc.total ?? 10) === 10) {
+      lexHard.removeAttribute('hidden');
+    }
+  }
 
   // Compute overall progress.
   const tracked = (window as any).__TRACKED_QUIZZES__ as { id: string; total: number }[];
@@ -392,11 +435,16 @@ for (const [slug, q] of quizBySlug.entries()) {
   }
   .row-sub em { font-style: italic; }
 
+  /* IMPORTANT: don't use display:flex here — it breaks table column layout
+     (the td loses its table-cell behaviour and the next column collapses). */
   .cell-quiz {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
+    white-space: nowrap;
+  }
+  .cell-quiz > * {
+    vertical-align: middle;
+  }
+  .cell-quiz .qc-score {
+    margin-right: 0.55rem;
   }
   .cell-soon {
     font-size: 0.85rem;

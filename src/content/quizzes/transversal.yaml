@@ -1,0 +1,114 @@
+kind: transversal
+label: "Quiz transversal du descriptif"
+questions:
+  - prompt: "Quel parcours est associé à *La Peau de chagrin* de Balzac dans le programme 2025-2026 ?"
+    options:
+      - "Personnages en marge, plaisirs du romanesque"
+      - "Les romans de l'énergie : création et destruction"
+      - "Émancipations créatrices"
+    answer: 1
+    explanation: "Le parcours officiel mobilise l'allégorie de la peau qui se contracte : l'énergie vitale est la force qui crée et qui détruit. Zola (*L'Œuvre*) est ici un texte complémentaire qui joue le même axe."
+
+  - prompt: "Quel parcours est associé à Rimbaud, *Cahier de Douai* ?"
+    options:
+      - "Modernités poétiques"
+      - "Émancipations créatrices"
+      - "La poésie, la nature, l'intime"
+    answer: 1
+    explanation: "« Émancipations créatrices » est le parcours officiel 2025-2026 du *Cahier de Douai*. Bertrand (*Un rêve*) est un complément qui annonce, avec le poème en prose, les émancipations à venir."
+
+  - prompt: "Lequel de ces textes ne traite PAS principalement le thème « la révolte et la liberté » ?"
+    options:
+      - "La Boétie, *Discours de la servitude volontaire*"
+      - "Rimbaud, *Vénus Anadyomène*"
+      - "Bertrand, *Un rêve*"
+    answer: 2
+    explanation: "*Un rêve* relève davantage du rêve, du fantastique macabre et de la mort. Les La Boétie (servitude volontaire) et Rimbaud (anti-blason iconoclaste) mobilisent au contraire la révolte/liberté."
+
+  - prompt: "Dans quel passage du descriptif trouve-t-on la formule « Si je meurs, il vivra ! » ?"
+    options:
+      - "Balzac, *La mort de Raphaël* (La Peau de chagrin)"
+      - "Zola, *L'Œuvre*"
+      - "Hugo, *Hernani*"
+    answer: 0
+    explanation: "Pauline tente de s'étrangler avec son châle pour mourir à la place de Raphaël et lui sauver la vie. Hugo n'est pas dans le descriptif (mais c'est une ouverture pertinente)."
+
+  - prompt: "Quelle œuvre du descriptif inaugure le poème en prose en France ?"
+    options:
+      - "Aloysius Bertrand, *Gaspard de la nuit* (1842)"
+      - "Rimbaud, *Cahier de Douai* (1870)"
+      - "Zola, *L'Œuvre* (1886)"
+    answer: 0
+    explanation: "Bertrand est l'inventeur du poème en prose, dont Baudelaire revendiquera explicitement l'héritage en dédiant *Le Spleen de Paris* à son éditeur."
+
+  - prompt: "Quelle ouverture relie *L'Œuvre* de Zola à *La Peau de chagrin* de Balzac ?"
+    options:
+      - "Le motif du chef-d'œuvre impossible et de l'artiste détruit par sa quête"
+      - "Le pacte avec le diable"
+      - "La satire de la cour"
+    answer: 0
+    explanation: "Claude Lantier (Zola) et Frenhofer (Balzac, *Le Chef-d'œuvre inconnu*) sont les ancêtres directs de l'artiste consumé par son ambition. Tous deux relèvent d'un même mythe romantique relu par le naturalisme."
+
+  - prompt: "Quelle figure mythologique est convoquée par La Boétie dans le passage « Mais, ô Dieu bon ! » pour souligner la disproportion entre la masse et le tyran ?"
+    options:
+      - "Hercule et Samson"
+      - "Prométhée"
+      - "Œdipe"
+    answer: 0
+    explanation: "« Non pas d'un Hercule ni d'un Samson » : ces deux figures bibliques et antiques de la force surhumaine encadrent l'argument arithmétique du texte."
+
+  - prompt: "Combien de textes du descriptif sont des sonnets ?"
+    options:
+      - "Deux"
+      - "Trois"
+      - "Quatre"
+    answer: 1
+    explanation: "Les trois sonnets de Rimbaud du *Cahier de Douai* : *Le dormeur du val*, *Ma Bohème (Fantaisie)*, *Vénus Anadyomène*. Les autres textes du descriptif sont en prose."
+
+  - prompt: "Quel motif est récurrent à la fois dans *L'Œuvre* (Zola) et *La mort de Raphaël* (Balzac) ?"
+    options:
+      - "L'amour-passion comme malédiction"
+      - "L'énergie créatrice qui se consume jusqu'à la mort"
+      - "La satire de la bourgeoisie"
+    answer: 1
+    explanation: "Les deux scènes mettent en abyme le principe du parcours : Claude finit par tourner sa toile contre le mur ; Raphaël meurt de désir dans les bras de Pauline. Vivre intensément, c'est mourir vite."
+
+  - prompt: "Le « Cahier de Douai » de Rimbaud date de :"
+    options:
+      - "1870"
+      - "1857"
+      - "1886"
+    answer: 0
+    explanation: "Octobre-novembre 1870 : Rimbaud, seize ans, recopie ses poèmes pour Paul Demeny. Le contexte historique (Sedan, Commune) imprègne *Le dormeur du val* et *Le Mal*."
+
+  - prompt: "Lequel de ces auteurs n'est PAS au programme officiel 2025-2026 mais figure dans le descriptif d'Isadora ?"
+    options:
+      - "Honoré de Balzac"
+      - "Étienne de La Boétie"
+      - "Arthur Rimbaud"
+    answer: 1
+    explanation: "*La Peau de chagrin* (Balzac) et *Cahier de Douai* (Rimbaud) sont au programme officiel ; le *Discours de la servitude volontaire* est un choix d'enseignant qui mobilise le parcours « Servitude et liberté »."
+
+  - prompt: "Quel registre domine *Le dormeur du val* de Rimbaud ?"
+    options:
+      - "Lyrique pur"
+      - "Pastoral viré au tragique (par la chute finale)"
+      - "Satirique"
+    answer: 1
+    explanation: "Le poème construit douze vers d'idylle pastorale (couleurs, nature, sommeil paisible) que la chute finale (« deux trous rouges au côté droit ») retourne en tragique antimilitariste."
+
+  - prompt: "Quelle phrase de *Discours de la servitude volontaire* résume la thèse centrale ?"
+    options:
+      - "« L'homme est né libre, et partout il est dans les fers »"
+      - "« Soyez résolus à ne plus servir, et vous voilà libres »"
+      - "« La coutume est notre nature »"
+    answer: 1
+    explanation: "C'est la formule performative de La Boétie : la liberté n'est pas un état à conquérir mais un acte intérieur de volonté. Rousseau (option a) et Pascal (c) sont des héritiers."
+
+  - prompt: "Quel texte du descriptif joue avec le **renversement parodique du blason** renaissant ?"
+    options:
+      - "Rimbaud, *Vénus Anadyomène*"
+      - "Bertrand, *Un rêve*"
+      - "Zola, *L'Œuvre*"
+    answer: 0
+    explanation: "*Vénus Anadyomène* est un anti-blason — descente anatomique de la tête à l'anus, oxymore « Belle hideusement », rime « Venus / anus ». Marot et Du Bellay sont les ancêtres glorieux qu'il prend à rebours."
