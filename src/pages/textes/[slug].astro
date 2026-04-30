@@ -1,0 +1,272 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThemeBadge from '../../components/ThemeBadge.astro';
+
+export async function getStaticPaths() {
+  const texts = await getCollection('texts');
+  const sorted = texts.sort((a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 99));
+  return sorted.map((entry, idx) => ({
+    params: { slug: entry.slug },
+    props: {
+      entry,
+      prev: idx > 0 ? sorted[idx - 1] : null,
+      next: idx < sorted.length - 1 ? sorted[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<BaseLayout
+  title={`${entry.data.title} — ${entry.data.author}`}
+  description={`Explication linéaire de ${entry.data.title} de ${entry.data.author} (${entry.data.year}).`}
+>
+  <article class="container text-page">
+    <div class="layout">
+      <main class="main-col">
+        <header class="text-header">
+          <p class="eyebrow">{entry.data.objet_etude}</p>
+          <h1>
+            <span class="work-title">{entry.data.title}</span>
+            <span class="work-meta">— {entry.data.author}, {entry.data.year}</span>
+          </h1>
+          <p class="parcours-line">
+            <span class="eyebrow">Parcours</span>
+            {entry.data.parcours}
+            {entry.data.parcours_inferred && (
+              <span class="inferred-tag" title="Parcours déduit du texte — à confirmer avec ton enseignant·e">
+                à confirmer
+              </span>
+            )}
+          </p>
+          {entry.data.original_image && (
+            <p class="original-link">
+              <a href={`/originals/${entry.data.original_image}`} target="_blank" rel="noopener">
+                📷 Voir le texte original
+              </a>
+            </p>
+          )}
+        </header>
+
+        <div class="prose explication">
+          <Content />
+        </div>
+
+        <nav class="text-nav">
+          {prev ? (
+            <a class="nav-prev" href={`/textes/${prev.slug}`}>
+              <span class="eyebrow">← Texte précédent</span>
+              <span class="nav-title">{prev.data.title}</span>
+            </a>
+          ) : <span></span>}
+          {next ? (
+            <a class="nav-next" href={`/textes/${next.slug}`}>
+              <span class="eyebrow">Texte suivant →</span>
+              <span class="nav-title">{next.data.title}</span>
+            </a>
+          ) : <span></span>}
+        </nav>
+      </main>
+
+      <aside class="side-col">
+        <div class="side-block">
+          <h3 class="side-title">Thèmes</h3>
+          <div class="side-themes">
+            {entry.data.themes.map((t) => <ThemeBadge themeId={t.id} />)}
+          </div>
+        </div>
+
+        {entry.data.motifs.length > 0 && (
+          <div class="side-block">
+            <h3 class="side-title">Motifs</h3>
+            <ul class="side-motifs">
+              {entry.data.motifs.map((m) => <li>{m}</li>)}
+            </ul>
+          </div>
+        )}
+
+        <div class="side-block">
+          <h3 class="side-title">Mouvements</h3>
+          <ol class="side-mouvements">
+            {entry.data.mouvements.map((m) => (
+              <li>
+                <span class="mvt-title">{m.title}</span>
+                <span class="mvt-range muted">{m.range}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .text-page {
+    padding-top: 0.5rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 3rem;
+    }
+  }
+  .main-col {
+    min-width: 0;
+  }
+  .text-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .text-header h1 {
+    margin: 0.3rem 0 0.7rem;
+    line-height: 1.15;
+  }
+  .work-title {
+    font-style: italic;
+  }
+  .work-meta {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.8em;
+    display: block;
+    margin-top: 0.2em;
+  }
+  .parcours-line {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0.6rem 0;
+  }
+  .parcours-line .eyebrow {
+    margin-right: 0.45rem;
+  }
+  .inferred-tag {
+    display: inline-block;
+    margin-left: 0.6rem;
+    padding: 0.15rem 0.55rem;
+    background: var(--surface-warm);
+    border: 1px dashed var(--text-muted);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .original-link {
+    margin-top: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+
+  .explication :global(h2) {
+    font-size: 1.55rem;
+    margin-top: 2.2rem;
+  }
+  .explication :global(h3) {
+    font-size: 1.2rem;
+    margin-top: 1.8rem;
+    color: var(--accent);
+  }
+  .explication :global(blockquote) {
+    font-size: 0.97rem;
+  }
+
+  .text-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-sans);
+  }
+  .text-nav a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    color: var(--text);
+  }
+  .text-nav .nav-next {
+    text-align: right;
+    margin-left: auto;
+  }
+  .nav-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .side-col {
+    font-family: var(--font-sans);
+  }
+  .side-block {
+    margin-bottom: 1.8rem;
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .side-title {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 0 0 0.7rem;
+    border: none;
+    padding: 0;
+  }
+  .side-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .side-motifs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .side-motifs li {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px dotted var(--border);
+  }
+  .side-motifs li:last-child {
+    border-bottom: none;
+  }
+  .side-mouvements {
+    list-style: decimal;
+    padding-left: 1.2rem;
+    margin: 0;
+  }
+  .side-mouvements li {
+    font-family: var(--font-serif);
+    margin: 0.4rem 0;
+    line-height: 1.35;
+  }
+  .mvt-title {
+    display: block;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+  .mvt-range {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+  }
+</style>

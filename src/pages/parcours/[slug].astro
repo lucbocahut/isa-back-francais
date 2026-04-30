@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TextCard from '../../components/TextCard.astro';
+import { slugify } from '../../utils/slugify';
+
+export async function getStaticPaths() {
+  const texts = await getCollection('texts');
+  const groups = new Map<string, { parcours: string; objet_etude: string; texts: typeof texts }>();
+  for (const t of texts) {
+    const slug = slugify(t.data.parcours);
+    const existing = groups.get(slug);
+    if (existing) {
+      existing.texts.push(t);
+    } else {
+      groups.set(slug, {
+        parcours: t.data.parcours,
+        objet_etude: t.data.objet_etude,
+        texts: [t],
+      });
+    }
+  }
+  return [...groups.entries()].map(([slug, group]) => ({
+    params: { slug },
+    props: {
+      parcours: group.parcours,
+      objet_etude: group.objet_etude,
+      texts: group.texts.sort((a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 99)),
+    },
+  }));
+}
+
+const { parcours, objet_etude, texts } = Astro.props;
+---
+
+<BaseLayout title={`${parcours} — Parcours`}>
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">{objet_etude}</p>
+      <h1>Parcours : {parcours}</h1>
+      <p class="lede">
+        Tous les textes du descriptif rattachés à ce parcours, dans l'ordre.
+      </p>
+    </header>
+
+    <div class="text-grid">
+      {texts.map((t) => <TextCard text={t} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 2.5rem;
+    max-width: var(--max-width-prose);
+  }
+  .lede {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+  .text-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ThemeBadge from './ThemeBadge.astro';
+
+interface Props {
+  text: CollectionEntry<'texts'>;
+  showParcours?: boolean;
+}
+
+const { text, showParcours = false } = Astro.props;
+const themesToShow = text.data.themes.slice(0, 4);
+---
+
+<a class="text-card" href={`/textes/${text.slug}`}>
+  <div class="card-meta">
+    <span class="author">{text.data.author}</span>
+    <span class="year">{text.data.year}</span>
+  </div>
+  <h3 class="card-title">{text.data.title}</h3>
+  {showParcours && (
+    <p class="card-parcours muted">
+      <span class="eyebrow">Parcours</span> {text.data.parcours}
+    </p>
+  )}
+  <div class="card-themes">
+    {themesToShow.map((t) => <ThemeBadge themeId={t.id} size="sm" />)}
+    {text.data.themes.length > themesToShow.length && (
+      <span class="more muted">+{text.data.themes.length - themesToShow.length}</span>
+    )}
+  </div>
+</a>
+
+<style>
+  .text-card {
+    display: block;
+    padding: 1.2rem 1.3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .text-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .card-meta {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+  .author {
+    font-weight: 500;
+  }
+  .card-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-style: italic;
+    font-size: 1.35rem;
+    margin: 0.1rem 0 0.7rem;
+    line-height: 1.25;
+  }
+  .card-parcours {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    margin: 0.4rem 0 0.8rem;
+  }
+  .card-parcours .eyebrow {
+    margin-right: 0.4rem;
+  }
+  .card-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .more {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+  }
+</style>

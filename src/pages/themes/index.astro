@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const themes = await getCollection('themes');
+const texts = await getCollection('texts');
+
+const themesWithCounts = themes
+  .map((theme) => {
+    const count = texts.filter((t) =>
+      t.data.themes.some((ref) => ref.id === theme.slug)
+    ).length;
+    return { ...theme, count };
+  })
+  .sort((a, b) => b.count - a.count || a.data.name.localeCompare(b.data.name, 'fr'));
+---
+
+<BaseLayout title="Thèmes — Oral du bac de français">
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">Index thématique</p>
+      <h1>Les thèmes du descriptif</h1>
+      <p class="lede">
+        Cliquer sur un thème pour voir les textes du descriptif qui le partagent.
+        Idéal pour préparer les ouvertures et les mises en relation.
+      </p>
+    </header>
+
+    <div class="theme-grid">
+      {themesWithCounts.map((theme) => (
+        <a
+          class="theme-card"
+          href={`/themes/${theme.slug}`}
+          style={`--theme-color: ${theme.data.color_hex}`}
+        >
+          <span class="band" aria-hidden="true"></span>
+          <div class="card-body">
+            <h2 class="theme-name">{theme.data.name}</h2>
+            <p class="theme-desc muted">{theme.data.short_description}</p>
+            <p class="theme-count">
+              {theme.count} {theme.count === 1 ? 'texte' : 'textes'}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 2.5rem;
+    max-width: var(--max-width-prose);
+  }
+  .lede {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .theme-card {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .theme-card:hover {
+    border-color: var(--theme-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .band {
+    width: 6px;
+    background: var(--theme-color);
+    flex-shrink: 0;
+  }
+  .card-body {
+    padding: 1rem 1.2rem;
+    flex: 1;
+  }
+  .theme-name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+    border: none;
+    padding: 0;
+  }
+  .theme-desc {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin: 0 0 0.8rem;
+  }
+  .theme-count {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--theme-color);
+    font-weight: 600;
+    margin: 0;
+  }
+</style>

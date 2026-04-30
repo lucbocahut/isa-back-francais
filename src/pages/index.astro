@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TextCard from '../components/TextCard.astro';
+
+const allTexts = await getCollection('texts');
+const sorted = allTexts.sort(
+  (a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 99)
+);
+
+// Group by parcours
+const byParcours = new Map<string, typeof sorted>();
+for (const t of sorted) {
+  const key = `${t.data.objet_etude} — ${t.data.parcours}`;
+  if (!byParcours.has(key)) byParcours.set(key, []);
+  byParcours.get(key)!.push(t);
+}
+---
+
+<BaseLayout title="Oral du bac de français — Isadora">
+  <div class="container">
+    <header class="page-intro">
+      <p class="eyebrow">Descriptif des textes</p>
+      <h1>Les onze textes de l'oral</h1>
+      <p class="lede">
+        Pour chaque texte : explication linéaire complète, questions de
+        grammaire travaillées, ouvertures, et thèmes croisés avec les autres
+        textes du descriptif.
+      </p>
+    </header>
+
+    {sorted.length === 0 && (
+      <p class="empty muted">
+        Aucun texte n'a encore été ajouté. Les fiches arrivent — commence par
+        ouvrir un fichier markdown dans <code>src/content/texts/</code>.
+      </p>
+    )}
+
+    {[...byParcours.entries()].map(([parcoursKey, texts]) => (
+      <section class="parcours-section">
+        <h2 class="parcours-title">{parcoursKey}</h2>
+        <div class="text-grid">
+          {texts.map((t) => <TextCard text={t} />)}
+        </div>
+      </section>
+    ))}
+
+    <section class="cta">
+      <a href="/themes" class="cta-link">→ Parcourir par thème</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    margin-bottom: 2.5rem;
+    max-width: var(--max-width-prose);
+  }
+  .lede {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+  .parcours-section {
+    margin: 2.5rem 0;
+  }
+  .parcours-title {
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--text-muted);
+    border: none;
+    padding: 0;
+    margin: 1rem 0 1rem;
+  }
+  .text-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+  .empty {
+    padding: 2rem;
+    background: var(--surface-warm);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+  }
+  .cta {
+    margin-top: 3rem;
+    text-align: center;
+    font-family: var(--font-sans);
+  }
+  .cta-link {
+    text-decoration: none;
+    font-weight: 500;
+  }
+</style>

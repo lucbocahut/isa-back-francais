@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TextCard from '../../components/TextCard.astro';
+
+export async function getStaticPaths() {
+  const themes = await getCollection('themes');
+  const texts = await getCollection('texts');
+  return themes.map((theme) => {
+    const matching = texts
+      .filter((t) => t.data.themes.some((ref) => ref.id === theme.slug))
+      .sort((a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 99));
+    return { params: { slug: theme.slug }, props: { theme, matching } };
+  });
+}
+
+const { theme, matching } = Astro.props;
+const { Content } = await theme.render();
+const color = theme.data.color_hex;
+---
+
+<BaseLayout
+  title={`${theme.data.name} — Thème`}
+  description={theme.data.short_description}
+>
+  <div class="container theme-page" style={`--theme-color: ${color}`}>
+    <span class="theme-band" aria-hidden="true"></span>
+    <header class="theme-header">
+      <p class="eyebrow">Thème</p>
+      <h1>{theme.data.name}</h1>
+      <p class="lede">{theme.data.short_description}</p>
+    </header>
+
+    <section class="theme-essay prose">
+      <Content />
+    </section>
+
+    <hr />
+
+    <section class="related">
+      <h2>Textes du descriptif liés à ce thème</h2>
+      {matching.length === 0 ? (
+        <p class="muted">Aucun texte du descriptif n'a encore été tagué avec ce thème.</p>
+      ) : (
+        <div class="text-grid">
+          {matching.map((t) => <TextCard text={t} showParcours />)}
+        </div>
+      )}
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .theme-page {
+    position: relative;
+  }
+  .theme-band {
+    display: block;
+    width: 60px;
+    height: 6px;
+    background: var(--theme-color);
+    border-radius: 3px;
+    margin-bottom: 1rem;
+  }
+  .theme-header {
+    margin-bottom: 2.5rem;
+    max-width: var(--max-width-prose);
+  }
+  .theme-header h1 {
+    margin-top: 0.3rem;
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .theme-essay {
+    max-width: var(--max-width-prose);
+  }
+  .related h2 {
+    border: none;
+    padding: 0;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .text-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+</style>

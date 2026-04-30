@@ -1,0 +1,61 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  themeId: string;
+  size?: 'sm' | 'md';
+}
+
+const { themeId, size = 'md' } = Astro.props;
+const theme = await getEntry('themes', themeId);
+
+if (!theme) {
+  throw new Error(`Theme not found: ${themeId}`);
+}
+
+const color = theme.data.color_hex;
+---
+
+<a class={`theme-badge ${size}`} href={`/themes/${themeId}`} style={`--badge-color: ${color}`}>
+  <span class="dot" aria-hidden="true"></span>
+  {theme.data.name}
+</a>
+
+<style>
+  .theme-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.7rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .theme-badge.sm {
+    font-size: 0.74rem;
+    padding: 0.18rem 0.55rem;
+  }
+  .theme-badge:hover {
+    background: var(--surface-warm);
+    border-color: var(--badge-color);
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--badge-color);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .theme-badge.sm .dot {
+    width: 7px;
+    height: 7px;
+  }
+</style>

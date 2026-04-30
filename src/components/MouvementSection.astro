@@ -1,0 +1,64 @@
+---
+interface Props {
+  index: number;
+  title: string;
+  range: string;
+}
+
+const { index, title, range } = Astro.props;
+---
+
+<section class="mouvement">
+  <header class="mouvement-header">
+    <span class="mouvement-number">Mouvement {index}</span>
+    <h2 class="mouvement-title">{title}</h2>
+    <span class="mouvement-range">{range}</span>
+  </header>
+  <div class="mouvement-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .mouvement {
+    margin: 2.5rem 0;
+    padding: 1.6rem 1.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--accent);
+  }
+  .mouvement-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .mouvement-number {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .mouvement-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 0;
+    border: none;
+    padding: 0;
+  }
+  .mouvement-range {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .mouvement-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

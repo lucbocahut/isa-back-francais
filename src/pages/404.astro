@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page introuvable">
+  <div class="container not-found">
+    <p class="eyebrow">404</p>
+    <h1>Cette page n'existe pas.</h1>
+    <p class="muted">
+      Le texte que tu cherches a peut-être été déplacé ou n'a pas encore été ajouté.
+    </p>
+    <p>
+      <a href="/">← Retour à la liste des textes</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    padding: 5rem 1rem;
+  }
+</style>
