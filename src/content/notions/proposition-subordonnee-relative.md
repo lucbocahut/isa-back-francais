@@ -3,8 +3,8 @@ name: Proposition subordonnée relative
 category: grammaire-syntaxe
 short_definition: Subordonnée introduite par un pronom relatif ("qui", "que", "dont", "où"…) qui complète un nom appelé antécédent.
 see_also:
-  - pronom-relatif
   - proposition-subordonnee-conjonctive
+  - proposition-principale
 ---
 
 La **proposition subordonnée relative** est introduite par un **pronom relatif** (qui, que, quoi, dont, où, lequel…) et **complète un nom** (l'antécédent) de la principale. Elle joue le rôle d'un **adjectif** : elle qualifie ou précise.

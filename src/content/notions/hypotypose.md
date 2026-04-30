@@ -2,9 +2,7 @@
 name: Hypotypose
 category: figure-de-style
 short_definition: Description si vive et détaillée qu'elle donne au lecteur l'impression de voir la scène sous ses yeux.
-see_also:
-  - enargeia
-  - ekphrasis
+see_also: []
 ---
 
 L'**hypotypose** (du grec *hupotupôsis*, « esquisse ») est une **description visuelle d'une intensité telle** que le lecteur croit assister à la scène. Elle multiplie les détails sensoriels, les verbes d'action, le présent de narration. C'est l'**arme réaliste** par excellence.

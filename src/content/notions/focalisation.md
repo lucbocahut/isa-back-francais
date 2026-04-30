@@ -3,7 +3,6 @@ name: Focalisation
 category: narration
 short_definition: Point de vue narratif adopté dans un récit. On distingue la focalisation zéro (omnisciente), interne et externe.
 see_also:
-  - point-de-vue
   - discours-indirect-libre
 ---
 

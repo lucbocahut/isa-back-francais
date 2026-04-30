@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TextCard from '../components/TextCard.astro';
+import { slugify } from '../utils/slugify';
 
 const allTexts = await getCollection('texts');
 const sorted = allTexts.sort(
@@ -9,11 +10,12 @@ const sorted = allTexts.sort(
 );
 
 // Group by parcours
-const byParcours = new Map<string, typeof sorted>();
+type Group = { texts: typeof sorted; parcours: string };
+const byParcours = new Map<string, Group>();
 for (const t of sorted) {
   const key = `${t.data.objet_etude} — ${t.data.parcours}`;
-  if (!byParcours.has(key)) byParcours.set(key, []);
-  byParcours.get(key)!.push(t);
+  if (!byParcours.has(key)) byParcours.set(key, { texts: [], parcours: t.data.parcours });
+  byParcours.get(key)!.texts.push(t);
 }
 ---
 
@@ -36,11 +38,13 @@ for (const t of sorted) {
       </p>
     )}
 
-    {[...byParcours.entries()].map(([parcoursKey, texts]) => (
+    {[...byParcours.entries()].map(([parcoursKey, group]) => (
       <section class="parcours-section">
-        <h2 class="parcours-title">{parcoursKey}</h2>
+        <h2 class="parcours-title">
+          <a href={`/parcours/${slugify(group.parcours)}`}>{parcoursKey}</a>
+        </h2>
         <div class="text-grid">
-          {texts.map((t) => <TextCard text={t} />)}
+          {group.texts.map((t) => <TextCard text={t} />)}
         </div>
       </section>
     ))}
@@ -71,6 +75,13 @@ for (const t of sorted) {
     border: none;
     padding: 0;
     margin: 1rem 0 1rem;
+  }
+  .parcours-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .parcours-title a:hover {
+    color: var(--accent);
   }
   .text-grid {
     display: grid;

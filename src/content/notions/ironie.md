@@ -4,7 +4,7 @@ category: figure-de-style
 short_definition: Procédé qui consiste à dire le contraire de ce que l'on pense, en laissant entendre le sens véritable.
 see_also:
   - antiphrase
-  - satire-figure
+  - registre-satirique
 ---
 
 L'**ironie** consiste à **dire le contraire** de ce que l'on pense pour railler, dénoncer ou critiquer. Elle suppose une **complicité avec le lecteur**, qui doit reconstituer le vrai sens. Elle peut être douce (la moquerie tendre) ou mordante (la satire).

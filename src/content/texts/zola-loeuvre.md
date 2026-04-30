@@ -1,5 +1,6 @@
 ---
 title: L'Œuvre
+excerpt_title: L'élan, l'ébauche, l'échec
 author: Émile Zola
 author_dates: 1840–1902
 year: 1886

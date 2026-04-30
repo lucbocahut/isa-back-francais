@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Use Astro's "pretty URLs" output (`format: 'directory'` produces
+# foo/index.html). Netlify resolves these without trailing slashes by default;
+# this rule canonicalises any incoming /foo/ to /foo so behaviour matches the
+# Astro `trailingSlash: 'never'` setting.
+[[redirects]]
+  from = "/*/"
+  to = "/:splat"
+  status = 301
+  force = true

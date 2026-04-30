@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ThemeBadge from '../../components/ThemeBadge.astro';
+import { slugify } from '../../utils/slugify';
 
 export async function getStaticPaths() {
   const texts = await getCollection('texts');
@@ -70,7 +71,9 @@ function renderInlineMd(input: string): string {
       </h1>
       <p class="parcours-line">
         <span class="eyebrow">Parcours</span>
-        {entry.data.parcours}
+        <a href={`/parcours/${slugify(entry.data.parcours)}`} class="parcours-link">
+          {entry.data.parcours}
+        </a>
         {entry.data.parcours_inferred && (
           <span class="inferred-tag" title="Parcours déduit du texte — à confirmer avec ton enseignant·e">
             à confirmer
@@ -138,9 +141,16 @@ function renderInlineMd(input: string): string {
         document.querySelectorAll('[data-quiz-launch]').forEach((btn) => {
           btn.addEventListener('click', () => launch(btn.getAttribute('data-quiz-launch')));
         });
-        // Auto-launch when arriving from the quiz hub: ?quiz=procedes or ?quiz=lecture
-        const param = new URLSearchParams(window.location.search).get('quiz');
-        if (param === 'procedes' || param === 'lecture') launch(param);
+        // Auto-launch when arriving from the quiz hub: ?quiz=procedes or ?quiz=lecture.
+        // BaseLayout's quiz engine is a bundled module that executes after this
+        // inline script — so window.startQuiz is undefined right now. Wait for
+        // DOMContentLoaded before attempting auto-launch.
+        const tryAutoLaunch = () => {
+          const param = new URLSearchParams(window.location.search).get('quiz');
+          if (param === 'procedes' || param === 'lecture') launch(param);
+        };
+        if (window.startQuiz) tryAutoLaunch();
+        else window.addEventListener('DOMContentLoaded', tryAutoLaunch);
       </script>
     )}
 
@@ -268,6 +278,18 @@ function renderInlineMd(input: string): string {
   .parcours-line .eyebrow {
     margin-right: 0.45rem;
   }
+  .parcours-link {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    text-decoration-style: dotted;
+  }
+  .parcours-link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
   .inferred-tag {
     display: inline-block;
     margin-left: 0.6rem;
@@ -303,11 +325,7 @@ function renderInlineMd(input: string): string {
     color: var(--text-muted);
     margin-right: 0.4rem;
   }
-  :global(.primary-button.small),
-  :global(.ghost-button.small) {
-    padding: 0.4rem 0.85rem;
-    font-size: 0.85rem;
-  }
+  /* .small button sizing lives in BaseLayout's global stylesheet — don't redefine here. */
 
   .two-col {
     display: grid;
