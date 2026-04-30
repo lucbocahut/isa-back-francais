@@ -251,6 +251,7 @@ for (const n of notions) {
     letter-spacing: 0.08em;
     color: var(--text-muted);
     margin-bottom: 1rem;
+    padding-right: 2.4rem; /* leave room for the close × button */
   }
   .quiz-question {
     font-family: var(--font-sans);
@@ -315,6 +316,10 @@ for (const n of notions) {
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+  .quiz-feedback[hidden],
+  .quiz-end[hidden] {
+    display: none !important;
   }
   .feedback-text {
     margin: 0;

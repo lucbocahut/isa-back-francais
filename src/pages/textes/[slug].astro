@@ -52,8 +52,12 @@ function renderInlineMd(input: string): string {
     <header class="text-header">
       <p class="eyebrow">{entry.data.objet_etude}</p>
       <h1>
-        <span class="work-title">{entry.data.title}</span>
-        <span class="work-meta">— {entry.data.author}, {entry.data.year}</span>
+        <span class="work-title">{entry.data.excerpt_title ?? entry.data.title}</span>
+        <span class="work-meta">
+          — {entry.data.author}{entry.data.excerpt_title && (
+            <>, extrait de <em>{entry.data.title}</em></>
+          )}, {entry.data.year}
+        </span>
       </h1>
       <p class="parcours-line">
         <span class="eyebrow">Parcours</span>

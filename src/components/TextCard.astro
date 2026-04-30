@@ -17,10 +17,12 @@ const themesToShow = text.data.themes.slice(0, 4);
     <span class="year">{text.data.year}</span>
   </div>
   <h3 class="card-title">
-    <a class="card-link" href={`/textes/${text.slug}`}>{text.data.title}</a>
+    <a class="card-link" href={`/textes/${text.slug}`}>
+      {text.data.excerpt_title ?? text.data.title}
+    </a>
   </h3>
   {text.data.excerpt_title && (
-    <p class="card-excerpt">{text.data.excerpt_title}</p>
+    <p class="card-work">extrait de <em>{text.data.title}</em></p>
   )}
   {showParcours && (
     <p class="card-parcours muted">
@@ -70,13 +72,15 @@ const themesToShow = text.data.themes.slice(0, 4);
     margin: 0.1rem 0 0.2rem;
     line-height: 1.25;
   }
-  .card-excerpt {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.95rem;
+  .card-work {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
     color: var(--text-muted);
     margin: 0 0 0.7rem;
     line-height: 1.3;
+  }
+  .card-work em {
+    font-style: italic;
   }
   .card-link {
     color: inherit;
