@@ -20,6 +20,11 @@ for (const n of notions) {
     def: n.data.short_definition,
   };
 }
+
+// All text slugs — used by the reading-progress chip in the header.
+const textsForProgress = await getCollection('texts');
+const allTextSlugs = textsForProgress.map((t) => t.slug);
+const READ_PROGRESS_MAX = allTextSlugs.length * 2; // 11 textes × max 2 = 22
 ---
 
 <!doctype html>
@@ -40,6 +45,10 @@ for (const n of notions) {
             <span class="brand-title">Oral du bac de français</span>
             <span class="brand-sub">Isadora — descriptif des 11 textes</span>
           </span>
+        </a>
+        <a id="read-progress" class="read-progress" href="/" title="Progression de lecture (0 = pas lu, 1 = première lecture, 2 = seconde lecture, par texte)">
+          <span class="rp-text"><span id="rp-num">0</span>/<span id="rp-total">{READ_PROGRESS_MAX}</span></span>
+          <span class="rp-bar"><span class="rp-fill" id="rp-fill" style="width: 0%"></span></span>
         </a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
           <span aria-hidden="true"></span>
@@ -109,8 +118,10 @@ for (const n of notions) {
       </div>
     </div>
 
-    <script is:inline define:vars={{ notionMap }}>
+    <script is:inline define:vars={{ notionMap, allTextSlugs, READ_PROGRESS_MAX }}>
       window.__NOTIONS__ = notionMap;
+      window.__ALL_TEXT_SLUGS__ = allTextSlugs;
+      window.__READ_PROGRESS_MAX__ = READ_PROGRESS_MAX;
     </script>
 
     <script>
@@ -174,6 +185,18 @@ for (const n of notions) {
             [out[i], out[j]] = [out[j], out[i]];
           }
           return out;
+        }
+
+        // Escape HTML then apply *italic* / **bold** markdown so that quiz
+        // option labels and explanations render literary work titles correctly.
+        function md(input: string): string {
+          const esc = input
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+          return esc
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.+?)\*/g, '<em>$1</em>');
         }
 
         function normalize(s: string): string {
@@ -257,7 +280,8 @@ for (const n of notions) {
               const btn = document.createElement('button');
               btn.type = 'button';
               btn.className = 'quiz-choice';
-              btn.textContent = text;
+              btn.innerHTML = md(text);
+              btn.dataset.optText = text; // raw value for matching, immune to HTML escaping
               btn.addEventListener('click', () => onChoiceAnswer(btn, text === correctText, correctText, q.explanation));
               choicesEl.appendChild(btn);
             }
@@ -269,16 +293,20 @@ for (const n of notions) {
           Array.from(choicesEl.children).forEach((node) => {
             const b = node as HTMLButtonElement;
             b.disabled = true;
-            if (b.textContent === correctText) {
+            if (b.dataset.optText === correctText) {
               b.classList.add(isCorrect ? 'correct' : 'was-correct');
             } else if (b === btn) {
               b.classList.add('wrong');
             }
           });
-          feedbackText.innerHTML = (isCorrect ? '✓ Bien vu.' : `✗ La bonne réponse : <strong>${correctText}</strong>.`)
-            + (explanation ? ` <span class="qf-expl">${explanation}</span>` : '');
+          feedbackText.innerHTML = (isCorrect ? '✓ Bien vu.' : `✗ La bonne réponse : <strong>${md(correctText)}</strong>.`)
+            + (explanation ? ` <span class="qf-expl">${md(explanation)}</span>` : '');
           scoreEl.textContent = `${score} ✓`;
           feedbackEl.removeAttribute('hidden');
+          // Make sure Suivant is in view if the explanation pushed it below the fold.
+          requestAnimationFrame(() =>
+            feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+          );
         }
 
         function onTextAnswer(rawValue: string) {
@@ -301,11 +329,14 @@ for (const n of notions) {
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;');
           feedbackText.innerHTML = (isCorrect
-            ? `✓ Exact : <strong>${correctText}</strong>.`
-            : `✗ Ta réponse : « ${safeTyped} » — la bonne réponse était : <strong>${correctText}</strong>.`)
-            + (q.explanation ? ` <span class="qf-expl">${q.explanation}</span>` : '');
+            ? `✓ Exact : <strong>${md(correctText)}</strong>.`
+            : `✗ Ta réponse : « ${safeTyped} » — la bonne réponse était : <strong>${md(correctText)}</strong>.`)
+            + (q.explanation ? ` <span class="qf-expl">${md(q.explanation)}</span>` : '');
           scoreEl.textContent = `${score} ✓ • 😈`;
           feedbackEl.removeAttribute('hidden');
+          requestAnimationFrame(() =>
+            feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+          );
         }
 
         function next() {
@@ -358,6 +389,41 @@ for (const n of notions) {
         // Expose the engine globally so any page script can launch a quiz.
         (window as any).startQuiz = (payload: QuizPayload) => open(payload);
       }
+
+      // Reading-progress chip — sums localStorage `read-status-<slug>` values
+      // (each 0/1/2) across the 11 texts. Re-hydrates on the custom
+      // `read-progress-changed` event (dispatched by the toggle on text pages)
+      // and on `storage` events (other tabs).
+      const slugs = (window as any).__ALL_TEXT_SLUGS__ as string[];
+      const max = (window as any).__READ_PROGRESS_MAX__ as number;
+      const rpNum = document.getElementById('rp-num');
+      const rpFill = document.getElementById('rp-fill');
+      const rpChip = document.getElementById('read-progress');
+      function refreshReadProgress() {
+        if (!slugs || !rpNum || !rpFill || !rpChip) return;
+        let sum = 0;
+        for (const slug of slugs) {
+          try {
+            const raw = localStorage.getItem(`read-status-${slug}`);
+            const v = raw ? parseInt(raw, 10) : 0;
+            if (v === 1 || v === 2) sum += v;
+          } catch {}
+        }
+        rpNum.textContent = String(sum);
+        const ratio = sum / max;
+        rpFill.style.width = `${Math.round(ratio * 100)}%`;
+        // Color tier: orange → yellow → green as progress climbs.
+        rpChip.classList.remove('rp-empty', 'rp-low', 'rp-mid', 'rp-high');
+        if (sum === 0) rpChip.classList.add('rp-empty');
+        else if (ratio < 0.34) rpChip.classList.add('rp-low');
+        else if (ratio < 0.75) rpChip.classList.add('rp-mid');
+        else rpChip.classList.add('rp-high');
+      }
+      refreshReadProgress();
+      window.addEventListener('read-progress-changed', refreshReadProgress);
+      window.addEventListener('storage', (e) => {
+        if (e.key && e.key.startsWith('read-status-')) refreshReadProgress();
+      });
 
       // Hamburger toggle for mobile nav
       const navToggle = document.getElementById('nav-toggle');
@@ -505,6 +571,47 @@ for (const n of notions) {
       .site-nav a:hover {
         color: var(--accent);
       }
+      /* Reading-progress chip in header */
+      .read-progress {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.32rem 0.7rem 0.32rem 0.55rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1;
+        transition: border-color 0.14s ease, background 0.14s ease;
+      }
+      .read-progress:hover { border-color: var(--accent); }
+      .read-progress .rp-icon { font-size: 1rem; }
+      .read-progress .rp-text { white-space: nowrap; color: var(--text-muted); font-weight: 500; }
+      .read-progress .rp-text :is(span):first-child { color: var(--text); font-weight: 700; }
+      .read-progress .rp-bar {
+        display: inline-block;
+        width: 64px;
+        height: 6px;
+        background: var(--surface-warm);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .read-progress .rp-fill {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.4s ease, background 0.2s ease;
+      }
+      /* Color tiers */
+      .read-progress.rp-empty .rp-fill { background: var(--text-muted); }
+      .read-progress.rp-low .rp-fill { background: #d97a3a; }   /* orange */
+      .read-progress.rp-mid .rp-fill { background: #d4a93a; }   /* yellow */
+      .read-progress.rp-high .rp-fill { background: #4a7a4a; }  /* green */
+
       .site-nav .quiz-link {
         background: var(--accent);
         color: #fff;
@@ -671,22 +778,35 @@ for (const n of notions) {
         padding: 1rem;
       }
       #quiz-modal[hidden] { display: none; }
+      #quiz-modal {
+        padding: 0;
+      }
       .quiz-backdrop {
         position: absolute;
         inset: 0;
-        background: rgba(43, 36, 24, 0.45);
-        backdrop-filter: blur(2px);
+        background: rgba(43, 36, 24, 0.55);
       }
       #quiz-modal .quiz-card {
         position: relative;
         background: var(--surface);
-        border-radius: var(--radius-lg);
-        padding: 1.6rem 1.7rem 1.5rem;
-        width: min(620px, 100%);
-        max-height: calc(100vh - 2rem);
+        border-radius: 0;
+        padding: 2rem 1.5rem;
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
         overflow-y: auto;
-        box-shadow: 0 20px 50px rgba(43, 36, 24, 0.25);
+        box-shadow: none;
         font-family: var(--font-sans);
+      }
+      /* Inner content of the modal stays at a comfortable reading width */
+      #quiz-modal .quiz-card > * {
+        max-width: 720px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      #quiz-modal .quiz-card > .quiz-close {
+        max-width: none;
+        margin: 0;
       }
       .quiz-close {
         position: absolute;
@@ -792,10 +912,12 @@ for (const n of notions) {
         padding-top: 0.9rem;
         border-top: 1px dashed var(--border);
         display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
+        flex-direction: column;
+        align-items: stretch;
         gap: 1rem;
-        flex-wrap: wrap;
+      }
+      .quiz-feedback > #quiz-next {
+        align-self: flex-end;
       }
       .quiz-feedback[hidden],
       .quiz-end[hidden] { display: none !important; }

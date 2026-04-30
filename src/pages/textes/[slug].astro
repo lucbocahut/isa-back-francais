@@ -121,6 +121,47 @@ function renderInlineMd(input: string): string {
           excerptTitle: entry.data.excerpt_title ?? entry.data.title,
         }}
       >
+        // Reading-status toggle. The inline script runs at HTML parse time
+        // (before .read-status exists in the DOM), so wait for DOMContentLoaded.
+        const initReadStatus = () => {
+          const rsRoot = document.querySelector('.read-status');
+          if (!rsRoot) return;
+          const slug = rsRoot.getAttribute('data-slug');
+          const key = `read-status-${slug}`;
+          const opts = rsRoot.querySelectorAll('.rs-opt');
+          const setActive = (val) => {
+            opts.forEach((o) => {
+              const v = o.getAttribute('data-status');
+              const checked = val !== null && v === String(val);
+              o.setAttribute('aria-checked', String(checked));
+              if (checked) o.classList.add('active');
+              else o.classList.remove('active');
+            });
+          };
+          let current = 0; // default: Pas encore lu pre-selected
+          try {
+            const raw = localStorage.getItem(key);
+            if (raw !== null) {
+              const n = parseInt(raw, 10);
+              if ([0, 1, 2].includes(n)) current = n;
+            }
+          } catch {}
+          setActive(current);
+          opts.forEach((o) => {
+            o.addEventListener('click', () => {
+              const v = parseInt(o.getAttribute('data-status'), 10);
+              try { localStorage.setItem(key, String(v)); } catch {}
+              setActive(v);
+              window.dispatchEvent(new CustomEvent('read-progress-changed'));
+            });
+          });
+        };
+        if (document.readyState === 'loading') {
+          window.addEventListener('DOMContentLoaded', initReadStatus);
+        } else {
+          initReadStatus();
+        }
+
         const launch = (kind) => {
           if (kind === 'procedes' && procedesQuestions) {
             window.startQuiz({
@@ -210,6 +251,21 @@ function renderInlineMd(input: string): string {
       <main class="analysis-col">
         <div class="prose explication">
           <Content />
+        </div>
+
+        <div class="read-status" data-slug={entry.slug}>
+          <span class="rs-label">Où en es-tu sur ce texte ?</span>
+          <div class="rs-options" role="radiogroup" aria-label="Statut de lecture">
+            <button type="button" class="rs-opt" data-status="0" role="radio">
+              <span class="rs-dot" aria-hidden="true"></span> Pas encore lu
+            </button>
+            <button type="button" class="rs-opt" data-status="1" role="radio">
+              <span class="rs-dot" aria-hidden="true"></span> Première lecture
+            </button>
+            <button type="button" class="rs-opt" data-status="2" role="radio">
+              <span class="rs-dot" aria-hidden="true"></span> Seconde lecture
+            </button>
+          </div>
         </div>
 
         <nav class="text-nav">
@@ -520,6 +576,75 @@ function renderInlineMd(input: string): string {
   }
   .explication :global(blockquote) {
     font-size: 0.97rem;
+  }
+
+  .read-status {
+    margin-top: 3rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--surface-warm);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-sans);
+  }
+  .rs-label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+  }
+  .rs-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .rs-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .rs-opt:hover { border-color: var(--accent); }
+  .rs-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+  }
+  .rs-opt[aria-checked="true"] {
+    background: var(--surface-warm);
+    border-color: var(--accent);
+  }
+  .rs-opt[aria-checked="true"] .rs-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  /* Tier colors mirror the header chip: orange → yellow → green */
+  .rs-opt[data-status="1"][aria-checked="true"] {
+    border-color: #d97a3a;
+  }
+  .rs-opt[data-status="1"][aria-checked="true"] .rs-dot {
+    background: #d97a3a;
+    border-color: #d97a3a;
+  }
+  .rs-opt[data-status="2"][aria-checked="true"] {
+    border-color: #4a7a4a;
+  }
+  .rs-opt[data-status="2"][aria-checked="true"] .rs-dot {
+    background: #4a7a4a;
+    border-color: #4a7a4a;
   }
 
   .text-nav {
