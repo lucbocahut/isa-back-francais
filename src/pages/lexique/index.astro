@@ -169,8 +169,10 @@ const notionList = notions.map((n) => ({
   }
 
   function launch(mode: 'choices' | 'diabolique') {
+    // Distinct localStorage keys so the two modes coexist and the
+    // diabolique mode can be weighted differently in the global progress chip.
     window.startQuiz({
-      id: 'lex',
+      id: mode === 'diabolique' ? 'lex-diabolique' : 'lex',
       title:
         mode === 'choices'
           ? 'Quelle notion correspond à cette définition ?'

@@ -25,6 +25,27 @@ for (const n of notions) {
 const textsForProgress = await getCollection('texts');
 const allTextSlugs = textsForProgress.map((t) => t.slug);
 const READ_PROGRESS_MAX = allTextSlugs.length * 2; // 11 textes × max 2 = 22
+
+// Per-quiz max scores for the QUIZ progress chip. Sums:
+//   11 textes × (procédés 10 + lecture 8) = 198
+// + transversal 14
+// + lexique 10
+// + lexique diabolique 10 × 2 (compte double)  = 20
+// = 242
+const allQuizzes = await getCollection('quizzes');
+type QuizWeight = { id: string; max: number; weight: number };
+const quizWeights: QuizWeight[] = [];
+for (const q of allQuizzes) {
+  const ts = q.data.text_slug;
+  if (q.data.kind === 'transversal') {
+    quizWeights.push({ id: 'transversal', max: q.data.questions.length, weight: 1 });
+  } else if (ts) {
+    quizWeights.push({ id: `${q.data.kind}-${ts}`, max: q.data.questions.length, weight: 1 });
+  }
+}
+quizWeights.push({ id: 'lex', max: 10, weight: 1 });
+quizWeights.push({ id: 'lex-diabolique', max: 10, weight: 2 });
+const QUIZ_PROGRESS_MAX = quizWeights.reduce((acc, w) => acc + w.max * w.weight, 0);
 ---
 
 <!doctype html>
@@ -46,10 +67,18 @@ const READ_PROGRESS_MAX = allTextSlugs.length * 2; // 11 textes × max 2 = 22
             <span class="brand-sub">Isadora — descriptif des 11 textes</span>
           </span>
         </a>
-        <a id="read-progress" class="read-progress" href="/" title="Progression de lecture (0 = pas lu, 1 = première lecture, 2 = seconde lecture, par texte)">
-          <span class="rp-text"><span id="rp-num">0</span>/<span id="rp-total">{READ_PROGRESS_MAX}</span></span>
-          <span class="rp-bar"><span class="rp-fill" id="rp-fill" style="width: 0%"></span></span>
-        </a>
+        <div class="header-progress" aria-label="Progression">
+          <a id="read-progress" class="hp-row" href="/" title="Progression de lecture (0 = pas lu, 1 = première lecture, 2 = seconde lecture)">
+            <span class="hp-label">Lecture</span>
+            <span class="hp-bar"><span class="hp-fill" id="rp-fill" style="width: 0%"></span></span>
+            <span class="hp-pct" id="rp-pct">0 %</span>
+          </a>
+          <a id="quiz-progress" class="hp-row" href="/quiz" title="Progression aux quiz (lex diabolique compte double)">
+            <span class="hp-label">Quiz</span>
+            <span class="hp-bar"><span class="hp-fill" id="qp-fill" style="width: 0%"></span></span>
+            <span class="hp-pct" id="qp-pct">0 %</span>
+          </a>
+        </div>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -118,10 +147,12 @@ const READ_PROGRESS_MAX = allTextSlugs.length * 2; // 11 textes × max 2 = 22
       </div>
     </div>
 
-    <script is:inline define:vars={{ notionMap, allTextSlugs, READ_PROGRESS_MAX }}>
+    <script is:inline define:vars={{ notionMap, allTextSlugs, READ_PROGRESS_MAX, quizWeights, QUIZ_PROGRESS_MAX }}>
       window.__NOTIONS__ = notionMap;
       window.__ALL_TEXT_SLUGS__ = allTextSlugs;
       window.__READ_PROGRESS_MAX__ = READ_PROGRESS_MAX;
+      window.__QUIZ_WEIGHTS__ = quizWeights;
+      window.__QUIZ_PROGRESS_MAX__ = QUIZ_PROGRESS_MAX;
     </script>
 
     <script>
@@ -374,6 +405,7 @@ const READ_PROGRESS_MAX = allTextSlugs.length * 2; // 11 textes × max 2 = 22
               at: new Date().toISOString(),
             };
             localStorage.setItem(key, JSON.stringify(next));
+            window.dispatchEvent(new CustomEvent('quiz-score-changed'));
           } catch {}
         }
 
@@ -390,39 +422,65 @@ const READ_PROGRESS_MAX = allTextSlugs.length * 2; // 11 textes × max 2 = 22
         (window as any).startQuiz = (payload: QuizPayload) => open(payload);
       }
 
-      // Reading-progress chip — sums localStorage `read-status-<slug>` values
-      // (each 0/1/2) across the 11 texts. Re-hydrates on the custom
-      // `read-progress-changed` event (dispatched by the toggle on text pages)
-      // and on `storage` events (other tabs).
+      // Header progress chips: reading + quiz, both stacked.
       const slugs = (window as any).__ALL_TEXT_SLUGS__ as string[];
-      const max = (window as any).__READ_PROGRESS_MAX__ as number;
-      const rpNum = document.getElementById('rp-num');
-      const rpFill = document.getElementById('rp-fill');
-      const rpChip = document.getElementById('read-progress');
+      const readMax = (window as any).__READ_PROGRESS_MAX__ as number;
+      const quizWeights = (window as any).__QUIZ_WEIGHTS__ as { id: string; max: number; weight: number }[];
+      const quizMax = (window as any).__QUIZ_PROGRESS_MAX__ as number;
+
+      function tierClass(ratio: number, empty: boolean): string {
+        if (empty) return 'rp-empty';
+        if (ratio < 0.34) return 'rp-low';
+        if (ratio < 0.75) return 'rp-mid';
+        return 'rp-high';
+      }
+
+      function setBar(rowId: string, pctId: string, fillId: string, sum: number, max: number) {
+        const row = document.getElementById(rowId);
+        const pct = document.getElementById(pctId);
+        const fill = document.getElementById(fillId);
+        if (!row || !pct || !fill) return;
+        const ratio = max > 0 ? sum / max : 0;
+        const pctNum = Math.round(ratio * 100);
+        pct.textContent = `${pctNum} %`;
+        fill.style.width = `${pctNum}%`;
+        row.classList.remove('rp-empty', 'rp-low', 'rp-mid', 'rp-high');
+        row.classList.add(tierClass(ratio, sum === 0));
+      }
+
       function refreshReadProgress() {
-        if (!slugs || !rpNum || !rpFill || !rpChip) return;
         let sum = 0;
-        for (const slug of slugs) {
+        for (const slug of slugs ?? []) {
           try {
             const raw = localStorage.getItem(`read-status-${slug}`);
             const v = raw ? parseInt(raw, 10) : 0;
             if (v === 1 || v === 2) sum += v;
           } catch {}
         }
-        rpNum.textContent = String(sum);
-        const ratio = sum / max;
-        rpFill.style.width = `${Math.round(ratio * 100)}%`;
-        // Color tier: orange → yellow → green as progress climbs.
-        rpChip.classList.remove('rp-empty', 'rp-low', 'rp-mid', 'rp-high');
-        if (sum === 0) rpChip.classList.add('rp-empty');
-        else if (ratio < 0.34) rpChip.classList.add('rp-low');
-        else if (ratio < 0.75) rpChip.classList.add('rp-mid');
-        else rpChip.classList.add('rp-high');
+        setBar('read-progress', 'rp-pct', 'rp-fill', sum, readMax);
       }
+
+      function refreshQuizProgress() {
+        let sum = 0;
+        for (const w of quizWeights ?? []) {
+          try {
+            const raw = localStorage.getItem(`quiz-score-${w.id}`);
+            if (!raw) continue;
+            const sc = JSON.parse(raw) as { best?: number };
+            if (typeof sc.best === 'number') sum += sc.best * w.weight;
+          } catch {}
+        }
+        setBar('quiz-progress', 'qp-pct', 'qp-fill', sum, quizMax);
+      }
+
       refreshReadProgress();
+      refreshQuizProgress();
       window.addEventListener('read-progress-changed', refreshReadProgress);
+      window.addEventListener('quiz-score-changed', refreshQuizProgress);
       window.addEventListener('storage', (e) => {
-        if (e.key && e.key.startsWith('read-status-')) refreshReadProgress();
+        if (!e.key) return;
+        if (e.key.startsWith('read-status-')) refreshReadProgress();
+        if (e.key.startsWith('quiz-score-')) refreshQuizProgress();
       });
 
       // Hamburger toggle for mobile nav
@@ -571,46 +629,67 @@ const READ_PROGRESS_MAX = allTextSlugs.length * 2; // 11 textes × max 2 = 22
       .site-nav a:hover {
         color: var(--accent);
       }
-      /* Reading-progress chip in header */
-      .read-progress {
+      /* Header progress: two stacked rows (reading + quiz) */
+      .header-progress {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .hp-row {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.32rem 0.7rem 0.32rem 0.55rem;
-        border: 1px solid var(--border);
+        gap: 0.55rem;
+        padding: 0.2rem 0.7rem 0.2rem 0.5rem;
         border-radius: 999px;
         background: var(--surface);
-        color: var(--text);
+        color: var(--text-muted);
         text-decoration: none;
         font-family: var(--font-sans);
-        font-size: 0.85rem;
+        font-size: 0.78rem;
         font-weight: 600;
         line-height: 1;
-        transition: border-color 0.14s ease, background 0.14s ease;
+        transition: background 0.14s ease;
       }
-      .read-progress:hover { border-color: var(--accent); }
-      .read-progress .rp-icon { font-size: 1rem; }
-      .read-progress .rp-text { white-space: nowrap; color: var(--text-muted); font-weight: 500; }
-      .read-progress .rp-text :is(span):first-child { color: var(--text); font-weight: 700; }
-      .read-progress .rp-bar {
+      .hp-row:hover { background: var(--surface-warm); }
+      .hp-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        font-weight: 600;
+        min-width: 4em;
+      }
+      .hp-bar {
         display: inline-block;
-        width: 64px;
-        height: 6px;
+        width: 90px;
+        height: 7px;
         background: var(--surface-warm);
+        border: 1px solid var(--border);
         border-radius: 999px;
         overflow: hidden;
       }
-      .read-progress .rp-fill {
+      .hp-fill {
         display: block;
         height: 100%;
         border-radius: 999px;
-        transition: width 0.4s ease, background 0.2s ease;
+        transition: width 0.5s ease, background 0.2s ease;
       }
-      /* Color tiers */
-      .read-progress.rp-empty .rp-fill { background: var(--text-muted); }
-      .read-progress.rp-low .rp-fill { background: #d97a3a; }   /* orange */
-      .read-progress.rp-mid .rp-fill { background: #d4a93a; }   /* yellow */
-      .read-progress.rp-high .rp-fill { background: #4a7a4a; }  /* green */
+      .hp-pct {
+        min-width: 3em;
+        text-align: right;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      /* Color tiers — match the per-text reading toggle palette */
+      .hp-row.rp-empty .hp-fill { background: var(--border); }
+      .hp-row.rp-empty .hp-pct { color: var(--text-muted); }
+      .hp-row.rp-low .hp-fill { background: #d97a3a; }   /* orange */
+      .hp-row.rp-mid .hp-fill { background: #d4a93a; }   /* yellow */
+      .hp-row.rp-high .hp-fill { background: #4a7a4a; }  /* green */
+
+      @media (max-width: 720px) {
+        .hp-bar { width: 70px; }
+      }
 
       .site-nav .quiz-link {
         background: var(--accent);
