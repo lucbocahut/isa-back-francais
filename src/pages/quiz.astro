@@ -89,7 +89,7 @@ if (transversalQuiz) {
             <td class="cell-quiz">
               <span class="qc-score" data-score-for="lex">—</span>
               <a class="ghost-button small" href="/lexique?quiz=1">Lancer</a>
-              <a class="ghost-button small diab" id="lex-hub-hard" href="/lexique?quiz=hard" hidden>😈 Diabolique</a>
+              <a class="ghost-button small" href="/lexique?quiz=hard">😈 Diabolique</a>
             </td>
           </tr>
         </tbody>
@@ -273,14 +273,6 @@ if (transversalQuiz) {
     if (sc && sc.best !== undefined) el.textContent = 'Refaire';
   });
 
-  // Reveal "😈 Diabolique" launcher only after a perfect 10/10 on the standard lex quiz.
-  const lexHard = document.getElementById('lex-hub-hard');
-  if (lexHard) {
-    const sc = readScore('lex');
-    if (sc && sc.best === 10 && (sc.total ?? 10) === 10) {
-      lexHard.removeAttribute('hidden');
-    }
-  }
 
   // Compute overall progress.
   const tracked = (window as any).__TRACKED_QUIZZES__ as { id: string; total: number }[];
