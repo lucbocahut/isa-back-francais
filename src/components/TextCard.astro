@@ -11,12 +11,17 @@ const { text, showParcours = false } = Astro.props;
 const themesToShow = text.data.themes.slice(0, 4);
 ---
 
-<a class="text-card" href={`/textes/${text.slug}`}>
+<article class="text-card">
   <div class="card-meta">
     <span class="author">{text.data.author}</span>
     <span class="year">{text.data.year}</span>
   </div>
-  <h3 class="card-title">{text.data.title}</h3>
+  <h3 class="card-title">
+    <a class="card-link" href={`/textes/${text.slug}`}>{text.data.title}</a>
+  </h3>
+  {text.data.excerpt_title && (
+    <p class="card-excerpt">{text.data.excerpt_title}</p>
+  )}
   {showParcours && (
     <p class="card-parcours muted">
       <span class="eyebrow">Parcours</span> {text.data.parcours}
@@ -28,16 +33,16 @@ const themesToShow = text.data.themes.slice(0, 4);
       <span class="more muted">+{text.data.themes.length - themesToShow.length}</span>
     )}
   </div>
-</a>
+</article>
 
 <style>
   .text-card {
+    position: relative;
     display: block;
     padding: 1.2rem 1.3rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    text-decoration: none;
     color: var(--text);
     transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   }
@@ -62,10 +67,36 @@ const themesToShow = text.data.themes.slice(0, 4);
     font-weight: 600;
     font-style: italic;
     font-size: 1.35rem;
-    margin: 0.1rem 0 0.7rem;
+    margin: 0.1rem 0 0.2rem;
     line-height: 1.25;
   }
+  .card-excerpt {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0 0 0.7rem;
+    line-height: 1.3;
+  }
+  .card-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Stretched link: makes the entire card clickable for navigating to the text page,
+     while the theme badges remain independently clickable (they sit above the overlay
+     thanks to z-index). */
+  .card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .text-card:hover .card-link {
+    color: var(--accent);
+  }
   .card-parcours {
+    position: relative;
+    z-index: 1;
     font-family: var(--font-sans);
     font-size: 0.85rem;
     margin: 0.4rem 0 0.8rem;
@@ -74,6 +105,8 @@ const themesToShow = text.data.themes.slice(0, 4);
     margin-right: 0.4rem;
   }
   .card-themes {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;

@@ -21,7 +21,8 @@
   --shadow-md: 0 4px 12px rgba(43, 36, 24, 0.08);
 
   --max-width-prose: 68ch;
-  --max-width-page: 1180px;
+  --max-width-page: 1500px;
+  --max-width-wide: 1500px;
 }
 
 *,

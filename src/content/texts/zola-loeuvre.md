@@ -4,9 +4,9 @@ author: Émile Zola
 author_dates: 1840–1902
 year: 1886
 objet_etude: Le roman et le récit du XVIIIe au XXIe siècle
-parcours: Personnages en marge, plaisirs du romanesque
+parcours: "Les romans de l'énergie : création et destruction"
 parcours_inferred: true
-ordre: 1
+ordre: 4
 texte_chapeau: |
   C'est un membre de la famille Rougon-Macquart que met en scène *L'Œuvre* de Zola. Dans ce roman dédié à l'évocation du monde des artistes et de la vie de bohème parisienne de la fin du XIXᵉ siècle, le personnage principal se nomme Claude Lantier. Peintre de talent, auteur de toiles modernes qui renouvellent avec génie les codes du genre, il ne parvient pourtant pas à rencontrer le succès et s'enfonce peu à peu, avec sa femme, dans la plus grande misère. Ce personnage est inspiré de Paul Cézanne, ami d'enfance de Zola.
 texte: |

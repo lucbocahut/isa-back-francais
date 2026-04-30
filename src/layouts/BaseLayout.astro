@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
@@ -8,6 +9,17 @@ interface Props {
 
 const { title, description } = Astro.props;
 const siteTitle = "Oral du bac de français — Isadora";
+
+// Build a slug → { name, def } map of all notions, embedded as a JSON
+// payload for the inline-link popover (no fetch at runtime).
+const notions = await getCollection('notions');
+const notionMap: Record<string, { name: string; def: string }> = {};
+for (const n of notions) {
+  notionMap[n.slug] = {
+    name: n.data.name,
+    def: n.data.short_definition,
+  };
+}
 ---
 
 <!doctype html>
@@ -29,10 +41,16 @@ const siteTitle = "Oral du bac de français — Isadora";
             <span class="brand-sub">Isadora — descriptif des 11 textes</span>
           </span>
         </a>
-        <nav class="site-nav">
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <nav id="site-nav" class="site-nav">
           <a href="/">Textes</a>
           <a href="/themes">Thèmes</a>
           <a href="/lexique">Lexique</a>
+          <a href="/quiz" class="quiz-link">🎯 Quiz</a>
         </nav>
       </div>
     </header>
@@ -47,6 +65,111 @@ const siteTitle = "Oral du bac de français — Isadora";
         </p>
       </div>
     </footer>
+
+    <!-- Lexique popover, populated by the script below. Hidden until activated. -->
+    <div id="lex-popover" role="dialog" aria-modal="false" aria-hidden="true">
+      <div class="lex-arrow" aria-hidden="true"></div>
+      <div class="lex-body">
+        <p class="lex-name"></p>
+        <p class="lex-def"></p>
+        <a class="lex-full" href="#">Voir la fiche complète →</a>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ notionMap }}>
+      window.__NOTIONS__ = notionMap;
+    </script>
+
+    <script>
+      // Hamburger toggle for mobile nav
+      const navToggle = document.getElementById('nav-toggle');
+      const siteNav = document.getElementById('site-nav');
+      if (navToggle && siteNav) {
+        navToggle.addEventListener('click', () => {
+          const open = siteNav.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+        // Close on link click (so navigation feels right on mobile).
+        siteNav.querySelectorAll('a').forEach((a) =>
+          a.addEventListener('click', () => {
+            siteNav.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          })
+        );
+      }
+    </script>
+    <script>
+      const map = (window as any).__NOTIONS__ as Record<string, { name: string; def: string }>;
+      const popover = document.getElementById('lex-popover')!;
+      const nameEl = popover.querySelector('.lex-name') as HTMLElement;
+      const defEl = popover.querySelector('.lex-def') as HTMLElement;
+      const fullEl = popover.querySelector('.lex-full') as HTMLAnchorElement;
+
+      function close() {
+        popover.classList.remove('open');
+        popover.setAttribute('aria-hidden', 'true');
+      }
+
+      function openAt(anchor: HTMLAnchorElement, slug: string) {
+        const data = map[slug];
+        if (!data) return; // unknown notion — let the link follow normally
+        nameEl.textContent = data.name;
+        defEl.textContent = data.def;
+        fullEl.href = `/lexique/${slug}`;
+
+        // Position above the anchor, centered horizontally.
+        const rect = anchor.getBoundingClientRect();
+        popover.classList.add('open');
+        popover.setAttribute('aria-hidden', 'false');
+
+        // Compute final position after the popover is visible (so we can read its size).
+        const pw = popover.offsetWidth;
+        const ph = popover.offsetHeight;
+        const margin = 8;
+        const cx = rect.left + rect.width / 2 + window.scrollX;
+        const top = rect.top + window.scrollY - ph - margin;
+        const placeBelow = top < window.scrollY + 8;
+
+        const finalTop = placeBelow ? rect.bottom + window.scrollY + margin : top;
+        let finalLeft = cx - pw / 2;
+        const minLeft = window.scrollX + 12;
+        const maxLeft = window.scrollX + document.documentElement.clientWidth - pw - 12;
+        finalLeft = Math.max(minLeft, Math.min(maxLeft, finalLeft));
+
+        popover.style.top = `${finalTop}px`;
+        popover.style.left = `${finalLeft}px`;
+        popover.classList.toggle('below', placeBelow);
+
+        // Position the arrow pointing back at the anchor.
+        const arrowX = cx - finalLeft;
+        const arrow = popover.querySelector('.lex-arrow') as HTMLElement;
+        arrow.style.left = `${Math.max(12, Math.min(pw - 12, arrowX))}px`;
+      }
+
+      // Intercept clicks on inline lexique links inside .prose only.
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const link = target.closest('.prose a[href^="/lexique/"]') as HTMLAnchorElement | null;
+        if (!link) {
+          // Click outside the link → close popover (unless it's on the popover itself).
+          if (popover.classList.contains('open') && !target.closest('#lex-popover')) {
+            close();
+          }
+          return;
+        }
+        const href = link.getAttribute('href')!;
+        const slug = href.replace(/^\/lexique\//, '').replace(/\/$/, '');
+        if (!map[slug]) return; // fall through to native nav
+        e.preventDefault();
+        openAt(link, slug);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+      window.addEventListener('scroll', close, { passive: true });
+      window.addEventListener('resize', close);
+    </script>
 
     <style>
       .site-header {
@@ -94,6 +217,7 @@ const siteTitle = "Oral du bac de français — Isadora";
         gap: 1.5rem;
         font-family: var(--font-sans);
         font-size: 0.95rem;
+        align-items: center;
       }
       .site-nav a {
         text-decoration: none;
@@ -102,6 +226,77 @@ const siteTitle = "Oral du bac de français — Isadora";
       }
       .site-nav a:hover {
         color: var(--accent);
+      }
+      .site-nav .quiz-link {
+        background: var(--accent);
+        color: #fff;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+      }
+      .site-nav .quiz-link:hover {
+        background: var(--accent-hover);
+        color: #fff;
+      }
+
+      /* Hamburger button — hidden on desktop */
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.45rem 0.55rem;
+        cursor: pointer;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: transform 0.18s ease, opacity 0.18s ease;
+      }
+      .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      @media (max-width: 720px) {
+        .nav-toggle {
+          display: flex;
+        }
+        .site-nav {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding-top: 0.6rem;
+          border-top: 1px solid var(--border);
+          margin-top: 0.6rem;
+          font-size: 1rem;
+        }
+        .site-nav.open {
+          display: flex;
+        }
+        .site-nav a {
+          padding: 0.7rem 0.4rem;
+          border-bottom: 1px solid var(--border-soft);
+        }
+        .site-nav a:last-child {
+          border-bottom: none;
+        }
+        .site-nav .quiz-link {
+          margin-top: 0.5rem;
+          text-align: center;
+          padding: 0.6rem 0.85rem;
+        }
       }
       .site-main {
         padding: 2.5rem 0 4rem;
@@ -115,6 +310,76 @@ const siteTitle = "Oral du bac de français — Isadora";
       }
       .site-footer p {
         margin: 0;
+      }
+
+      /* Lexique popover */
+      #lex-popover {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        width: min(340px, calc(100vw - 24px));
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 10px 30px rgba(43, 36, 24, 0.16), 0 2px 6px rgba(43, 36, 24, 0.06);
+        padding: 0;
+        font-family: var(--font-sans);
+        opacity: 0;
+        transform: translateY(4px);
+        pointer-events: none;
+        transition: opacity 0.12s ease, transform 0.12s ease;
+      }
+      #lex-popover.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      #lex-popover .lex-body {
+        padding: 0.85rem 1rem 0.95rem;
+      }
+      #lex-popover .lex-name {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin: 0 0 0.4rem;
+        color: var(--text);
+      }
+      #lex-popover .lex-def {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        margin: 0 0 0.7rem;
+        line-height: 1.45;
+      }
+      #lex-popover .lex-full {
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--accent);
+      }
+      #lex-popover .lex-full:hover {
+        text-decoration: underline;
+      }
+      #lex-popover .lex-arrow {
+        position: absolute;
+        bottom: -7px;
+        width: 12px;
+        height: 12px;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        transform: rotate(45deg);
+      }
+      #lex-popover.below .lex-arrow {
+        bottom: auto;
+        top: -7px;
+        border-right: none;
+        border-bottom: none;
+        border-top: 1px solid var(--border);
+        border-left: 1px solid var(--border);
       }
     </style>
   </body>

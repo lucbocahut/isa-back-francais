@@ -17,7 +17,10 @@ export async function getStaticPaths() {
 }
 
 const { entry, prev, next } = Astro.props;
-const { Content } = await entry.render();
+const { Content, headings } = await entry.render();
+
+// Build a TOC from h2 headings (sections of the analysis).
+const tocItems = headings.filter((h) => h.depth === 2);
 
 const texteParagraphs = entry.data.texte
   .split(/\n\s*\n/)
@@ -139,6 +142,19 @@ function renderInlineMd(input: string): string {
           ) : <span></span>}
         </nav>
       </main>
+
+      {tocItems.length > 0 && (
+        <aside class="toc-col" aria-label="Sommaire de l'analyse">
+          <div class="toc-panel">
+            <h2 class="panel-title">Sommaire</h2>
+            <ol class="toc-list">
+              {tocItems.map((h) => (
+                <li><a href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ol>
+          </div>
+        </aside>
+      )}
     </div>
   </article>
 </BaseLayout>
@@ -146,6 +162,7 @@ function renderInlineMd(input: string): string {
 <style>
   .text-page {
     padding-top: 0.5rem;
+    max-width: var(--max-width-wide);
   }
   .text-header {
     margin-bottom: 1.8rem;
@@ -205,12 +222,56 @@ function renderInlineMd(input: string): string {
       gap: 2.5rem;
       align-items: start;
     }
-    .texte-col {
+    .texte-col,
+    .toc-col {
       position: sticky;
       top: 1rem;
       max-height: calc(100vh - 2rem);
       overflow-y: auto;
     }
+    .toc-col {
+      display: none; /* hidden until 3-col breakpoint */
+    }
+  }
+  @media (min-width: 1280px) {
+    .two-col {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.4fr) 200px;
+      gap: 2.2rem;
+    }
+    .toc-col {
+      display: block;
+    }
+  }
+  .toc-panel {
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-sans);
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 1px solid var(--border);
+  }
+  .toc-list li {
+    margin: 0;
+  }
+  .toc-list a {
+    display: block;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+    line-height: 1.35;
+    transition: color 0.12s ease, border-color 0.12s ease;
+  }
+  .toc-list a:hover,
+  .toc-list a.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--surface-warm);
   }
   .texte-panel {
     background: var(--surface-warm);
@@ -326,6 +387,10 @@ function renderInlineMd(input: string): string {
 
   .analysis-col {
     min-width: 0;
+  }
+  .analysis-col .prose {
+    /* Use the full width of the column instead of the standard prose cap. */
+    max-width: none;
   }
   .explication :global(h2) {
     font-size: 1.55rem;

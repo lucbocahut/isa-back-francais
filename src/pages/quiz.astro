@@ -1,0 +1,304 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allTexts = await getCollection('texts');
+const sorted = allTexts.sort((a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 99));
+
+// Group by parcours.
+const byParcours = new Map<string, typeof sorted>();
+for (const t of sorted) {
+  const key = `${t.data.objet_etude} — ${t.data.parcours}`;
+  if (!byParcours.has(key)) byParcours.set(key, []);
+  byParcours.get(key)!.push(t);
+}
+
+// Build the list of all quiz IDs so we can hydrate scores client-side.
+type QuizCard = {
+  id: string;        // localStorage key suffix
+  title: string;
+  subtitle: string;
+  status: 'ready' | 'soon';
+  href: string;      // where the launch button goes
+};
+
+const lexQuiz: QuizCard = {
+  id: 'lex',
+  title: 'Lexique des notions',
+  subtitle: '10 questions tirées au sort parmi les ~45 notions',
+  status: 'ready',
+  href: '/lexique?quiz=1',
+};
+const transversalQuiz: QuizCard = {
+  id: 'transversal',
+  title: 'Quiz transversal du descriptif',
+  subtitle: 'Connexions entre les 11 textes : thèmes, parcours, ouvertures',
+  status: 'soon',
+  href: '#',
+};
+---
+
+<BaseLayout title="Quiz — Oral du bac de français">
+  <div class="container quiz-hub">
+    <header class="page-intro">
+      <p class="eyebrow">Quiz éclair</p>
+      <h1>Réviser en mode flash</h1>
+      <p class="lede">
+        Chaque quiz tient en 5 à 7 minutes. Les meilleurs scores sont
+        sauvegardés sur ton navigateur — repère ceux où tu es la moins à l'aise
+        et recommence-les jusqu'à ce qu'ils brillent.
+      </p>
+    </header>
+
+    <section class="quiz-section">
+      <h2>Lexique</h2>
+      <div class="quiz-grid">
+        <article class="quiz-card" data-quiz-id={lexQuiz.id}>
+          <div class="qc-head">
+            <h3>{lexQuiz.title}</h3>
+            <span class="qc-score" data-score-for={lexQuiz.id}></span>
+          </div>
+          <p class="qc-sub muted">{lexQuiz.subtitle}</p>
+          <a class="primary-button" href={lexQuiz.href}>Lancer</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="quiz-section">
+      <h2>Quiz par texte</h2>
+      <p class="muted small">
+        Deux quiz par texte : <strong>Procédés</strong> (figures, registres,
+        temps verbaux à reconnaître dans le texte) et <strong>Lecture</strong>
+        (mouvements, problématique, thèmes, ouvertures, question de grammaire).
+      </p>
+
+      {[...byParcours.entries()].map(([parcoursKey, texts]) => (
+        <div class="parcours-block">
+          <h3 class="parcours-h">{parcoursKey}</h3>
+          <div class="quiz-grid">
+            {texts.map((t) => (
+              <article class="quiz-card text-quiz" data-text-slug={t.slug}>
+                <div class="qc-head">
+                  <h4>
+                    <span class="text-title">{t.data.title}</span>
+                    {t.data.excerpt_title && (
+                      <span class="excerpt"> — {t.data.excerpt_title}</span>
+                    )}
+                  </h4>
+                </div>
+                <p class="qc-sub muted">{t.data.author}, {t.data.year}</p>
+                <div class="quiz-pair">
+                  <div class="quiz-action">
+                    <span class="qa-label">Procédés</span>
+                    <span class="qc-score" data-score-for={`procedes-${t.slug}`}></span>
+                    <button class="ghost-button small" disabled>Bientôt</button>
+                  </div>
+                  <div class="quiz-action">
+                    <span class="qa-label">Lecture</span>
+                    <span class="qc-score" data-score-for={`lecture-${t.slug}`}></span>
+                    <button class="ghost-button small" disabled>Bientôt</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="quiz-section">
+      <h2>Quiz transversal</h2>
+      <div class="quiz-grid">
+        <article class="quiz-card" data-quiz-id={transversalQuiz.id}>
+          <div class="qc-head">
+            <h3>{transversalQuiz.title}</h3>
+            <span class="qc-score" data-score-for={transversalQuiz.id}></span>
+          </div>
+          <p class="qc-sub muted">{transversalQuiz.subtitle}</p>
+          <button class="ghost-button" disabled>Bientôt</button>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Hydrate score badges from localStorage on page load.
+  type Score = { last?: number; best?: number; total?: number; at?: string };
+  function readScore(id: string): Score | null {
+    try {
+      const raw = localStorage.getItem(`quiz-score-${id}`);
+      if (!raw) return null;
+      return JSON.parse(raw) as Score;
+    } catch {
+      return null;
+    }
+  }
+  function ratioClass(ratio: number) {
+    if (ratio >= 0.9) return 'good';
+    if (ratio >= 0.6) return 'ok';
+    return 'low';
+  }
+  document.querySelectorAll('[data-score-for]').forEach((el) => {
+    const id = (el as HTMLElement).dataset.scoreFor!;
+    const sc = readScore(id);
+    if (!sc || sc.best === undefined || sc.total === undefined) {
+      el.textContent = '—';
+      el.classList.add('empty');
+      return;
+    }
+    const ratio = sc.best / sc.total;
+    el.textContent = `${sc.best}/${sc.total}`;
+    el.classList.add(ratioClass(ratio));
+  });
+</script>
+
+<style>
+  .quiz-hub .page-intro {
+    margin-bottom: 2.5rem;
+    max-width: var(--max-width-prose);
+  }
+  .quiz-hub .lede {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+  .small {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+  }
+  .quiz-section {
+    margin: 2.5rem 0;
+  }
+  .quiz-section h2 {
+    font-size: 1.4rem;
+    border: none;
+    padding: 0;
+    margin: 0 0 0.6rem;
+  }
+  .parcours-block {
+    margin: 1.5rem 0;
+  }
+  .parcours-h {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    border: none;
+    padding: 0;
+    margin: 1rem 0 0.6rem;
+  }
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 380px));
+    gap: 1rem;
+    justify-content: start;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .qc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .qc-head h3,
+  .qc-head h4 {
+    margin: 0;
+    border: none;
+    padding: 0;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .qc-head h3 {
+    font-size: 1.1rem;
+  }
+  .qc-head h4 {
+    font-size: 1rem;
+  }
+  .text-title {
+    font-style: italic;
+  }
+  .excerpt {
+    color: var(--text-muted);
+    font-style: normal;
+    font-size: 0.92em;
+  }
+  .qc-sub {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .qc-score {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--surface-warm);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .qc-score.good {
+    background: #e8f1e3;
+    border-color: #4a7a4a;
+    color: #2d4f2d;
+  }
+  .qc-score.ok {
+    background: #f6efde;
+    border-color: #b89052;
+    color: #6e5223;
+  }
+  .qc-score.low {
+    background: #f6e6e6;
+    border-color: #a44;
+    color: #6e2222;
+  }
+  .qc-score.empty {
+    border-style: dashed;
+  }
+  .quiz-pair {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .quiz-action {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: flex-start;
+    padding: 0.5rem 0.7rem;
+    background: var(--surface-warm);
+    border-radius: var(--radius);
+  }
+  .qa-label {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .small.ghost-button,
+  .ghost-button.small {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.82rem;
+  }
+  .ghost-button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+</style>
