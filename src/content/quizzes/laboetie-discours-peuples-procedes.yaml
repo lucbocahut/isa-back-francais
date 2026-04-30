@@ -1,0 +1,83 @@
+text_slug: laboetie-discours-peuples
+kind: procedes
+label: "Procédés — La Boétie, Apostrophe aux peuples"
+questions:
+  - prompt: "« Pauvres et misérables peuples insensés » — quel procédé ouvre le passage ?"
+    options:
+      - "Une apostrophe à triple épithète, à la fois compatissante et accusatrice"
+      - "Une périphrase laudative"
+      - "Une prétérition"
+    answer: 0
+    explanation: "L'interpellation directe au vocatif (« peuples insensés ») est une apostrophe ; la triple épithète mêle plainte (« pauvres », « misérables ») et accusation (« insensés »)."
+
+  - prompt: "« nations opiniâtres en votre mal et aveugles en votre bien » construit :"
+    options:
+      - "Une antithèse en parallélisme syntaxique"
+      - "Un chiasme phonétique"
+      - "Une métonymie"
+    answer: 0
+    explanation: "Deux groupes de structure identique (adjectif + complément en « votre + nom ») opposent symétriquement « mal » et « bien » : c'est une antithèse en parallélisme."
+
+  - prompt: "« non pas des ennemis, mais bien, certes, oui, de l'ennemi » : quel procédé ?"
+    options:
+      - "Une glissade phonétique amplifiée par accumulation d'adverbes d'affirmation"
+      - "Une diaphore inversée"
+      - "Un hendiadyn"
+    answer: 0
+    explanation: "Le passage du pluriel (« des ennemis ») au singulier (« de l'ennemi ») fait basculer le sens, et l'accumulation « mais bien, certes, oui » mime l'aveu pénible d'une révélation."
+
+  - prompt: "« Celui qui vous maîtrise tant n'a pourtant que deux yeux, n'a que deux mains, n'a qu'un corps » mobilise :"
+    options:
+      - "Une anaphore en gradation descendante qui réduit le tyran à sa misère anatomique"
+      - "Une hypotypose"
+      - "Une catachrèse"
+    answer: 0
+    explanation: "La répétition « n'a que… n'a que… n'a qu' » est anaphorique ; la séquence yeux / mains / corps construit une gradation qui rabaisse le tyran à sa nudité anatomique."
+
+  - prompt: "« D'où a-t-il pris tant d'yeux dont il vous épie […] Comment a-t-il tant de mains pour vous frapper […] Les pieds dont il foule vos cités, d'où les a-t-il ? » Quel procédé est filé ?"
+    options:
+      - "Une métaphore filée du corps démultiplié du tyran, déployée en interrogations rhétoriques anaphoriques"
+      - "Une allégorie de la justice"
+      - "Une métonymie du contenu"
+    answer: 0
+    explanation: "Le « tant d'yeux », « tant de mains », « les pieds » construisent un corps tératologique fait des organes du peuple — métaphore filée portée par des interrogations rhétoriques en anaphore."
+
+  - prompt: "« receleurs du larron qui vous pille, complices du meurtrier qui vous tue, et traîtres à vous-mêmes » mobilise :"
+    options:
+      - "Une gradation lexicale empruntée au champ pénal, à valeur de paradoxe (la victime est aussi coupable)"
+      - "Un zeugma"
+      - "Une litote"
+    answer: 0
+    explanation: "Receleurs / larron / complices / meurtrier / traîtres composent un champ lexical du droit pénal en gradation ; la pointe « traîtres à vous-mêmes » est un paradoxe vertigineux."
+
+  - prompt: "« Vous semez vos fruits, pour qu'il les dévaste ; vous meublez […] pour fournir à ses pillages ; vous nourrissez vos filles, afin qu'il puisse assouvir sa luxure ; vous nourrissez vos enfants, afin que […] il les conduise à la boucherie » : quel procédé domine ?"
+    options:
+      - "Une anaphore en « vous » + finales en « pour que / afin que », à valeur d'inversion des fins"
+      - "Une polysyndète"
+      - "Un parallélisme antithétique"
+    answer: 0
+    explanation: "L'anaphore du « vous » et la répétition des subordonnées de but martèlent l'inversion paradoxale : tout le travail social est orienté contre soi-même."
+
+  - prompt: "« il les conduise à la boucherie » est :"
+    options:
+      - "Une métaphore animalisante de la guerre comme abattoir"
+      - "Une comparaison ouverte par « comme »"
+      - "Une synecdoque généralisante"
+    answer: 0
+    explanation: "« Boucherie », appliqué à la guerre, est une métaphore (sans outil de comparaison) qui assimile les soldats à du bétail mené à l'abattoir."
+
+  - prompt: "« Soyez donc résolus à ne plus rester en servitude, et vous voilà libres » est :"
+    options:
+      - "Une injonction performative à l'impératif suivie d'un présentatif instantané"
+      - "Une concession introduite par « bien que »"
+      - "Une période oratoire à protase et apodose"
+    answer: 0
+    explanation: "L'impératif « Soyez » exhorte ; le présentatif « voilà » fait surgir la liberté dans le présent même de l'énonciation : la phrase réalise ce qu'elle dit (performatif au sens d'Austin)."
+
+  - prompt: "« comme un grand colosse dont on a dérobé la base, s'effondrer de son propre poids et se briser » : quel procédé ?"
+    options:
+      - "Une comparaison à valeur allégorique (le colosse aux pieds d'argile)"
+      - "Une métaphore in absentia"
+      - "Une métonymie spatiale"
+    answer: 0
+    explanation: "L'outil « comme » introduit explicitement une comparaison ; l'image du colosse renversé (Daniel, Colosse de Rhodes) est l'allégorie de la tyrannie qui s'effondre quand le peuple cesse de la soutenir."

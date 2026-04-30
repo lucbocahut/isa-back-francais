@@ -7,17 +7,24 @@ const sorted = allTexts.sort((a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 9
 
 const allQuizzes = await getCollection('quizzes');
 
-// Build a map: text-slug → { procedes?, lecture? } so the hub can decide which
-// launcher buttons are live and which still show as "Bientôt".
-const quizBySlug = new Map<string, { procedes?: any; lecture?: any }>();
+// slug → { procedes?, lecture? } so the table cells can show the right CTA.
+type QuizSummary = {
+  procedes?: { count: number; label?: string };
+  lecture?: { count: number; label?: string };
+};
+const quizBySlug = new Map<string, QuizSummary>();
 for (const q of allQuizzes) {
   const ts = q.data.text_slug;
   if (!ts) continue;
-  if (!quizBySlug.has(ts)) quizBySlug.set(ts, {});
-  quizBySlug.get(ts)![q.data.kind as 'procedes' | 'lecture'] = q.data;
+  const entry: QuizSummary = quizBySlug.get(ts) ?? {};
+  entry[q.data.kind as 'procedes' | 'lecture'] = {
+    count: q.data.questions.length,
+    label: q.data.label,
+  };
+  quizBySlug.set(ts, entry);
 }
 
-// Group by parcours.
+// Group texts by parcours.
 const byParcours = new Map<string, typeof sorted>();
 for (const t of sorted) {
   const key = `${t.data.objet_etude} — ${t.data.parcours}`;
@@ -25,29 +32,12 @@ for (const t of sorted) {
   byParcours.get(key)!.push(t);
 }
 
-// Build the list of all quiz IDs so we can hydrate scores client-side.
-type QuizCard = {
-  id: string;        // localStorage key suffix
-  title: string;
-  subtitle: string;
-  status: 'ready' | 'soon';
-  href: string;      // where the launch button goes
-};
-
-const lexQuiz: QuizCard = {
-  id: 'lex',
-  title: 'Lexique des notions',
-  subtitle: '10 questions tirées au sort parmi les ~45 notions',
-  status: 'ready',
-  href: '/lexique?quiz=1',
-};
-const transversalQuiz: QuizCard = {
-  id: 'transversal',
-  title: 'Quiz transversal du descriptif',
-  subtitle: 'Connexions entre les 11 textes : thèmes, parcours, ouvertures',
-  status: 'soon',
-  href: '#',
-};
+// Quiz IDs we'll hydrate scores for (so the page can show badges + compute totals).
+const trackedIds: { id: string; total: number }[] = [{ id: 'lex', total: 10 }];
+for (const [slug, q] of quizBySlug.entries()) {
+  if (q.procedes) trackedIds.push({ id: `procedes-${slug}`, total: q.procedes.count });
+  if (q.lecture) trackedIds.push({ id: `lecture-${slug}`, total: q.lecture.count });
+}
 ---
 
 <BaseLayout title="Quiz — Oral du bac de français">
@@ -62,18 +52,43 @@ const transversalQuiz: QuizCard = {
       </p>
     </header>
 
-    <section class="quiz-section">
-      <h2>Lexique</h2>
-      <div class="quiz-grid">
-        <article class="quiz-card" data-quiz-id={lexQuiz.id}>
-          <div class="qc-head">
-            <h3>{lexQuiz.title}</h3>
-            <span class="qc-score" data-score-for={lexQuiz.id}></span>
-          </div>
-          <p class="qc-sub muted">{lexQuiz.subtitle}</p>
-          <a class="primary-button" href={lexQuiz.href}>Lancer</a>
-        </article>
+    <section class="overall" aria-label="Progression globale">
+      <div class="overall-line">
+        <span class="overall-label">Progression globale</span>
+        <span class="overall-stats">
+          <span id="ov-attempted">0</span> / <span id="ov-total">{trackedIds.length}</span>
+          quiz tentés · score moyen <span id="ov-avg">—</span>
+        </span>
       </div>
+      <div class="overall-bar">
+        <div class="overall-fill" id="ov-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <section class="quiz-section">
+      <h2>Lexique des notions</h2>
+      <table class="quiz-table">
+        <thead>
+          <tr>
+            <th class="col-title">Quiz</th>
+            <th class="col-score">Meilleur score</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="row-title">Quiz éclair des notions</span>
+              <span class="row-sub">10 questions sur les ~45 procédés et notions</span>
+            </td>
+            <td><span class="qc-score" data-score-for="lex">—</span></td>
+            <td class="actions">
+              <a class="primary-button small" href="/lexique?quiz=1">Lancer</a>
+              <a class="ghost-button small" href="/lexique?quiz=hard">😈 Diabolique</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="quiz-section">
@@ -87,151 +102,125 @@ const transversalQuiz: QuizCard = {
       {[...byParcours.entries()].map(([parcoursKey, texts]) => (
         <div class="parcours-block">
           <h3 class="parcours-h">{parcoursKey}</h3>
-          <div class="quiz-grid">
-            {texts.map((t) => {
-              const q = quizBySlug.get(t.slug) ?? {};
-              return (
-                <article class="quiz-card text-quiz" data-text-slug={t.slug}>
-                  <div class="qc-head">
-                    <h4>
-                      {t.data.excerpt_title ? (
+          <table class="quiz-table">
+            <thead>
+              <tr>
+                <th class="col-title">Texte</th>
+                <th class="col-score">Procédés</th>
+                <th class="col-score">Lecture</th>
+              </tr>
+            </thead>
+            <tbody>
+              {texts.map((t) => {
+                const q = quizBySlug.get(t.slug) ?? {};
+                const titleMain = t.data.excerpt_title ?? t.data.title;
+                return (
+                  <tr>
+                    <td>
+                      <a class="row-title-link" href={`/textes/${t.slug}`}>
+                        <span class="row-title">{titleMain}</span>
+                      </a>
+                      <span class="row-sub">
+                        {t.data.author}, {t.data.year}
+                        {t.data.excerpt_title && (
+                          <> · extrait de <em>{t.data.title}</em></>
+                        )}
+                      </span>
+                    </td>
+
+                    <td class="cell-quiz">
+                      {q.procedes ? (
                         <>
-                          <span class="text-title">{t.data.excerpt_title}</span>
-                          <span class="excerpt"> — extrait de <em>{t.data.title}</em></span>
+                          <span class="qc-score" data-score-for={`procedes-${t.slug}`}>—</span>
+                          <a
+                            class="ghost-button small"
+                            href={`/textes/${t.slug}?quiz=procedes`}
+                          >
+                            <span data-launch-label data-key={`procedes-${t.slug}`}>Lancer</span>
+                            <span class="qcount">({q.procedes.count})</span>
+                          </a>
                         </>
                       ) : (
-                        <span class="text-title">{t.data.title}</span>
+                        <span class="cell-soon">Bientôt</span>
                       )}
-                    </h4>
-                  </div>
-                  <p class="qc-sub muted">{t.data.author}, {t.data.year}</p>
-                  <div class="quiz-pair">
-                    <div class="quiz-action">
-                      <span class="qa-label">Procédés</span>
-                      <span class="qc-score" data-score-for={`procedes-${t.slug}`}></span>
-                      {q.procedes ? (
-                        <button
-                          class="primary-button small"
-                          data-launch-procedes={t.slug}
-                        >
-                          Lancer ({q.procedes.questions.length})
-                        </button>
-                      ) : (
-                        <button class="ghost-button small" disabled>Bientôt</button>
-                      )}
-                    </div>
-                    <div class="quiz-action">
-                      <span class="qa-label">Lecture</span>
-                      <span class="qc-score" data-score-for={`lecture-${t.slug}`}></span>
+                    </td>
+
+                    <td class="cell-quiz">
                       {q.lecture ? (
-                        <button
-                          class="primary-button small"
-                          data-launch-lecture={t.slug}
-                        >
-                          Lancer ({q.lecture.questions.length})
-                        </button>
+                        <>
+                          <span class="qc-score" data-score-for={`lecture-${t.slug}`}>—</span>
+                          <a
+                            class="ghost-button small"
+                            href={`/textes/${t.slug}?quiz=lecture`}
+                          >
+                            <span data-launch-label data-key={`lecture-${t.slug}`}>Lancer</span>
+                            <span class="qcount">({q.lecture.count})</span>
+                          </a>
+                        </>
                       ) : (
-                        <button class="ghost-button small" disabled>Bientôt</button>
+                        <span class="cell-soon">Bientôt</span>
                       )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       ))}
     </section>
 
     <section class="quiz-section">
       <h2>Quiz transversal</h2>
-      <div class="quiz-grid">
-        <article class="quiz-card" data-quiz-id={transversalQuiz.id}>
-          <div class="qc-head">
-            <h3>{transversalQuiz.title}</h3>
-            <span class="qc-score" data-score-for={transversalQuiz.id}></span>
-          </div>
-          <p class="qc-sub muted">{transversalQuiz.subtitle}</p>
-          <button class="ghost-button" disabled>Bientôt</button>
-        </article>
-      </div>
+      <table class="quiz-table">
+        <thead>
+          <tr>
+            <th class="col-title">Quiz</th>
+            <th class="col-score">Meilleur score</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="row-title">Quiz transversal du descriptif</span>
+              <span class="row-sub">Connexions entre les 11 textes : thèmes, parcours, ouvertures</span>
+            </td>
+            <td><span class="qc-score empty" data-score-for="transversal">—</span></td>
+            <td class="actions">
+              <button class="ghost-button small" disabled>Bientôt</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </div>
 </BaseLayout>
 
-<script
-  is:inline
-  define:vars={{
-    quizPayloads: Object.fromEntries(
-      [...quizBySlug.entries()].map(([slug, q]) => [
-        slug,
-        {
-          procedes: q.procedes
-            ? { questions: q.procedes.questions, label: q.procedes.label }
-            : null,
-          lecture: q.lecture
-            ? { questions: q.lecture.questions, label: q.lecture.label }
-            : null,
-          excerpt_title:
-            sorted.find((t) => t.slug === slug)?.data.excerpt_title ?? null,
-          title: sorted.find((t) => t.slug === slug)?.data.title ?? '',
-        },
-      ])
-    ),
-  }}
->
-  window.__QUIZ_PAYLOADS__ = quizPayloads;
+<script is:inline define:vars={{ trackedIds }}>
+  window.__TRACKED_QUIZZES__ = trackedIds;
 </script>
 
 <script>
-  // Wire up "Lancer" buttons to call the global quiz engine.
-  document.querySelectorAll('[data-launch-procedes]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const slug = (btn as HTMLElement).getAttribute('data-launch-procedes')!;
-      const data = (window as any).__QUIZ_PAYLOADS__[slug]?.procedes;
-      const meta = (window as any).__QUIZ_PAYLOADS__[slug];
-      if (!data) return;
-      (window as any).startQuiz({
-        id: `procedes-${slug}`,
-        title: 'Quiz Procédés',
-        context: meta.excerpt_title ?? meta.title,
-        questions: data.questions,
-      });
-    });
-  });
-  document.querySelectorAll('[data-launch-lecture]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const slug = (btn as HTMLElement).getAttribute('data-launch-lecture')!;
-      const data = (window as any).__QUIZ_PAYLOADS__[slug]?.lecture;
-      const meta = (window as any).__QUIZ_PAYLOADS__[slug];
-      if (!data) return;
-      (window as any).startQuiz({
-        id: `lecture-${slug}`,
-        title: 'Quiz Lecture',
-        context: meta.excerpt_title ?? meta.title,
-        questions: data.questions,
-      });
-    });
-  });
-
-  // Hydrate score badges from localStorage on page load.
   type Score = { last?: number; best?: number; total?: number; at?: string };
+
   function readScore(id: string): Score | null {
     try {
       const raw = localStorage.getItem(`quiz-score-${id}`);
-      if (!raw) return null;
-      return JSON.parse(raw) as Score;
+      return raw ? (JSON.parse(raw) as Score) : null;
     } catch {
       return null;
     }
   }
-  function ratioClass(ratio: number) {
+  function ratioClass(ratio: number): string {
     if (ratio >= 0.9) return 'good';
     if (ratio >= 0.6) return 'ok';
     return 'low';
   }
-  document.querySelectorAll('[data-score-for]').forEach((el) => {
-    const id = (el as HTMLElement).dataset.scoreFor!;
+
+  // Hydrate per-row badges.
+  document.querySelectorAll<HTMLElement>('[data-score-for]').forEach((el) => {
+    const id = el.dataset.scoreFor!;
     const sc = readScore(id);
     if (!sc || sc.best === undefined || sc.total === undefined) {
       el.textContent = '—';
@@ -239,26 +228,97 @@ const transversalQuiz: QuizCard = {
       return;
     }
     const ratio = sc.best / sc.total;
-    el.textContent = `${sc.best}/${sc.total}`;
+    el.textContent = `${sc.best} / ${sc.total}`;
     el.classList.add(ratioClass(ratio));
   });
+
+  // Switch "Lancer" → "Refaire" for already-attempted quizzes.
+  document.querySelectorAll<HTMLElement>('[data-launch-label]').forEach((el) => {
+    const id = el.dataset.key!;
+    const sc = readScore(id);
+    if (sc && sc.best !== undefined) el.textContent = 'Refaire';
+  });
+
+  // Compute overall progress.
+  const tracked = (window as any).__TRACKED_QUIZZES__ as { id: string; total: number }[];
+  let attempted = 0;
+  let sumBest = 0;
+  let sumTotal = 0;
+  for (const { id, total } of tracked) {
+    const sc = readScore(id);
+    if (sc && sc.best !== undefined) {
+      attempted += 1;
+      sumBest += sc.best;
+      sumTotal += sc.total ?? total;
+    }
+  }
+  document.getElementById('ov-attempted')!.textContent = String(attempted);
+  const avg = sumTotal > 0 ? Math.round((sumBest / sumTotal) * 100) : null;
+  const avgEl = document.getElementById('ov-avg')!;
+  avgEl.textContent = avg === null ? '—' : `${avg} %`;
+  if (avg !== null) avgEl.classList.add(ratioClass(avg / 100));
+  const fillRatio = tracked.length > 0 ? attempted / tracked.length : 0;
+  document.getElementById('ov-fill')!.style.width = `${Math.round(fillRatio * 100)}%`;
 </script>
 
 <style>
   .quiz-hub .page-intro {
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.6rem;
     max-width: var(--max-width-prose);
   }
   .quiz-hub .lede {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--text-muted);
   }
   .small {
     font-family: var(--font-sans);
     font-size: 0.92rem;
   }
+
+  .overall {
+    margin: 1.8rem 0 2.5rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-sans);
+  }
+  .overall-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+  .overall-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .overall-stats {
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .overall-stats #ov-avg.good { color: #2d7a2d; font-weight: 600; }
+  .overall-stats #ov-avg.ok { color: #b89052; font-weight: 600; }
+  .overall-stats #ov-avg.low { color: #a44; font-weight: 600; }
+  .overall-bar {
+    height: 8px;
+    background: var(--surface-warm);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .overall-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #c98e3a);
+    transition: width 0.4s ease;
+  }
+
   .quiz-section {
-    margin: 2.5rem 0;
+    margin: 2.2rem 0;
   }
   .quiz-section h2 {
     font-size: 1.4rem;
@@ -277,68 +337,94 @@ const transversalQuiz: QuizCard = {
     color: var(--text-muted);
     border: none;
     padding: 0;
-    margin: 1rem 0 0.6rem;
+    margin: 1rem 0 0.5rem;
   }
-  .quiz-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 380px));
-    gap: 1rem;
-    justify-content: start;
-  }
-  .quiz-card {
+
+  .quiz-table {
+    width: 100%;
+    border-collapse: collapse;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 1.1rem 1.2rem 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    overflow: hidden;
+    font-family: var(--font-sans);
   }
-  .qc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.8rem;
+  .quiz-table th,
+  .quiz-table td {
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
   }
-  .qc-head h3,
-  .qc-head h4 {
-    margin: 0;
-    border: none;
-    padding: 0;
-    font-family: var(--font-serif);
+  .quiz-table tbody tr:last-child td { border-bottom: none; }
+  .quiz-table thead th {
+    background: var(--surface-warm);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
     font-weight: 600;
-    line-height: 1.25;
+    border-bottom: 1px solid var(--border);
   }
-  .qc-head h3 {
-    font-size: 1.1rem;
+  .col-title { width: 50%; }
+  .col-score { width: auto; min-width: 130px; }
+  .col-action { width: auto; }
+
+  .row-title-link {
+    text-decoration: none;
+    color: var(--text);
+    display: inline-block;
   }
-  .qc-head h4 {
-    font-size: 1rem;
+  .row-title-link:hover { color: var(--accent); }
+  .row-title {
+    display: block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
   }
-  .text-title {
+  .row-sub {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+  .row-sub em { font-style: italic; }
+
+  .cell-quiz {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .cell-soon {
+    font-size: 0.85rem;
+    color: var(--text-muted);
     font-style: italic;
   }
-  .excerpt {
-    color: var(--text-muted);
-    font-style: normal;
-    font-size: 0.92em;
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
   }
-  .qc-sub {
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    margin: 0;
+  .qcount {
+    opacity: 0.7;
+    font-weight: 400;
+    margin-left: 0.15rem;
   }
+
   .qc-score {
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 0.18rem 0.55rem;
+    padding: 0.18rem 0.6rem;
     border-radius: 999px;
     background: var(--surface-warm);
     color: var(--text-muted);
     border: 1px solid var(--border);
     white-space: nowrap;
-    flex-shrink: 0;
+    display: inline-block;
   }
   .qc-score.good {
     background: #e8f1e3;
@@ -355,41 +441,39 @@ const transversalQuiz: QuizCard = {
     border-color: #a44;
     color: #6e2222;
   }
-  .qc-score.empty {
-    border-style: dashed;
-  }
-  .quiz-pair {
-    display: flex;
-    gap: 0.6rem;
-    margin-top: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .quiz-action {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    align-items: flex-start;
-    padding: 0.5rem 0.7rem;
-    background: var(--surface-warm);
-    border-radius: var(--radius);
-  }
-  .qa-label {
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
-  .small.ghost-button,
-  .ghost-button.small {
-    padding: 0.35rem 0.7rem;
-    font-size: 0.82rem;
-  }
-  .ghost-button[disabled] {
-    opacity: 0.5;
-    cursor: not-allowed;
+  .qc-score.empty { border-style: dashed; }
+
+  /* On narrower screens, stack the cell content vertically. */
+  @media (max-width: 720px) {
+    .quiz-table thead { display: none; }
+    .quiz-table,
+    .quiz-table tbody,
+    .quiz-table tr,
+    .quiz-table td {
+      display: block;
+      width: 100%;
+    }
+    .quiz-table tr {
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 0;
+    }
+    .quiz-table tr:last-child { border-bottom: none; }
+    .quiz-table td {
+      border: none;
+      padding: 0.45rem 1.1rem;
+    }
+    .cell-quiz {
+      gap: 0.5rem;
+    }
+    .cell-quiz::before {
+      content: attr(data-cell-label);
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 0.4rem;
+    }
   }
 </style>

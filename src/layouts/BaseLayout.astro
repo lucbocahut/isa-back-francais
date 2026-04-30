@@ -447,7 +447,7 @@ for (const n of notions) {
       window.addEventListener('resize', close);
     </script>
 
-    <style>
+    <style is:global>
       .site-header {
         background: var(--surface);
         border-bottom: 1px solid var(--border);
@@ -742,13 +742,15 @@ for (const n of notions) {
         text-align: left;
         background: var(--surface-warm);
         border: 1.5px solid var(--border);
-        border-radius: var(--radius);
-        padding: 0.75rem 1rem;
+        border-radius: var(--radius-lg);
+        padding: 1rem 1.25rem;
         font-family: var(--font-serif);
-        font-size: 1rem;
+        font-size: 1.05rem;
+        line-height: 1.45;
         cursor: pointer;
-        transition: border-color 0.12s ease, background 0.12s ease;
+        transition: border-color 0.14s ease, background 0.14s ease, transform 0.06s ease;
       }
+      .quiz-choice:active { transform: translateY(1px); }
       .quiz-choice:hover { border-color: var(--accent); }
       .quiz-choice[disabled] { cursor: default; }
       .quiz-choice.correct {
@@ -829,34 +831,68 @@ for (const n of notions) {
         gap: 0.6rem;
       }
       .primary-button {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
         background: var(--accent);
         color: #fff;
-        border: none;
-        border-radius: var(--radius);
-        padding: 0.6rem 1.1rem;
+        border: 1.5px solid var(--accent);
+        border-radius: 999px;
+        padding: 0.65rem 1.3rem;
         font-family: var(--font-sans);
         font-size: 0.95rem;
         font-weight: 600;
         cursor: pointer;
-        transition: background 0.12s ease;
         text-decoration: none;
+        line-height: 1;
+        transition: background 0.14s ease, border-color 0.14s ease, transform 0.06s ease;
       }
-      .primary-button:hover { background: var(--accent-hover); }
+      .primary-button:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: #fff;
+      }
+      .primary-button:active { transform: translateY(1px); }
       .primary-button[disabled] { opacity: 0.5; cursor: not-allowed; }
+      .primary-button.small {
+        padding: 0.4rem 0.95rem;
+        font-size: 0.85rem;
+      }
+
       .ghost-button {
-        background: transparent;
-        color: var(--text-muted);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 0.6rem 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: var(--surface);
+        color: var(--text);
+        border: 1.5px solid var(--border);
+        border-radius: 999px;
+        padding: 0.65rem 1.3rem;
         font-family: var(--font-sans);
         font-size: 0.95rem;
+        font-weight: 500;
         cursor: pointer;
+        text-decoration: none;
+        line-height: 1;
+        transition: border-color 0.14s ease, color 0.14s ease, transform 0.06s ease;
       }
       .ghost-button:hover {
-        color: var(--text);
-        border-color: var(--text-muted);
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .ghost-button:active { transform: translateY(1px); }
+      .ghost-button[disabled] {
+        opacity: 0.55;
+        cursor: not-allowed;
+        color: var(--text-muted);
+      }
+      .ghost-button[disabled]:hover {
+        color: var(--text-muted);
+        border-color: var(--border);
+      }
+      .ghost-button.small {
+        padding: 0.4rem 0.95rem;
+        font-size: 0.85rem;
       }
     </style>
   </body>

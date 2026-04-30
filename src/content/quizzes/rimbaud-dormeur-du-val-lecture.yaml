@@ -1,0 +1,67 @@
+text_slug: rimbaud-dormeur-du-val
+kind: lecture
+label: "Lecture — Rimbaud, Le dormeur du val"
+questions:
+  - prompt: "À quel recueil et à quel contexte historique appartient le poème ?"
+    options:
+      - "*Les Illuminations* (1875), Commune de Paris"
+      - "*Cahier de Douai* (1870), guerre franco-prussienne et désastre de Sedan"
+      - "*Une saison en enfer* (1873), rupture avec Verlaine"
+    answer: 1
+    explanation: "Composé en octobre 1870 par Rimbaud à seize ans, le sonnet figure dans le *Cahier de Douai* confié à Demeny ; la France vient de subir Sedan (2 septembre 1870)."
+
+  - prompt: "Quelle est la forme prosodique exacte du poème ?"
+    options:
+      - "Un sonnet en alexandrins (deux quatrains + deux tercets)"
+      - "Une ode en strophes carrées"
+      - "Un poème en prose"
+    answer: 0
+    explanation: "Le dormeur du val est un sonnet régulier en alexandrins : 2 quatrains (ABBA / CDCD) + 2 tercets (EEF / GGF)."
+
+  - prompt: "Quel parcours officiel 2025-2026 cadre la lecture des poèmes du *Cahier de Douai* ?"
+    options:
+      - "Les romans de l'énergie : création et destruction"
+      - "Personnages en marge, plaisirs du romanesque"
+      - "Émancipations créatrices"
+    answer: 2
+    explanation: "Le *Cahier de Douai* relève du parcours « Émancipations créatrices » : Rimbaud, à seize ans, émancipe la poésie de la rhétorique patriotique et héroïque."
+
+  - prompt: "Quel mouvement contient l'apostrophe « Nature, berce-le chaudement : il a froid. » ?"
+    options:
+      - "Mouvement 1 (le décor pastoral, vers 1-4)"
+      - "Mouvement 2 (le soldat dans la nature, vers 5-11)"
+      - "Mouvement 3 (la chute, vers 12-14)"
+    answer: 1
+    explanation: "Cette apostrophe clôt le 1er tercet (vers 11), dans le mouvement 2 qui déploie l'illusion du sommeil et la nature-mère invoquée vainement."
+
+  - prompt: "La problématique du poème peut s'énoncer ainsi :"
+    options:
+      - "Comment Rimbaud célèbre-t-il l'héroïsme du soldat mort pour sa patrie ?"
+      - "Comment Rimbaud, en piégeant un sonnet pastoral par une chute brutale, construit-il un réquisitoire antimilitariste où la beauté du paysage rend plus insupportable encore le scandale de la guerre ?"
+      - "Comment Rimbaud renoue-t-il avec la pastorale virgilienne ?"
+    answer: 1
+    explanation: "L'enjeu central du poème : la beauté apparente du val n'est qu'un piège qui rend la chute (« deux trous rouges ») d'autant plus scandaleuse — anti-rhétorique de la « belle mort »."
+
+  - prompt: "Le motif central qui structure le poème de bout en bout est :"
+    options:
+      - "Le motif du printemps"
+      - "Le motif du « trou » (val paradisiaque puis blessure mortelle)"
+      - "Le motif de l'aurore"
+    answer: 1
+    explanation: "Le mot « trou » ouvre et clôt le poème : « trou de verdure » au v. 1, « deux trous rouges » au v. 14. La trajectoire du sonnet est cette migration du paradis au cadavre."
+
+  - prompt: "Pourquoi les « glaïeuls » du premier tercet sont-ils un détail décisif ?"
+    options:
+      - "Ce sont des fleurs qui réveillent les dormeurs"
+      - "Ce sont traditionnellement des fleurs des funérailles, qui annoncent en sourdine la mort"
+      - "Ce sont les fleurs nationales de la Prusse"
+    answer: 1
+    explanation: "Les glaïeuls sont, par tradition, les fleurs des funérailles : leur présence aux pieds du soldat est un indice mortuaire que le lecteur attentif relève avant la chute."
+
+  - prompt: "Quelle ouverture est la plus pertinente ?"
+    options:
+      - "Molière, *Le Misanthrope* — la satire des mœurs"
+      - "Wilfred Owen, *Dulce et Decorum Est* (1917) — qui hérite directement du regard antimilitariste de Rimbaud"
+      - "Racine, *Andromaque* — la passion tragique"
+    answer: 1
+    explanation: "Owen, mort à 25 ans dans les tranchées, retourne contre la propagande la formule d'Horace « il est doux et beau de mourir pour la patrie » : même charge antimilitariste, même cadavre nu."

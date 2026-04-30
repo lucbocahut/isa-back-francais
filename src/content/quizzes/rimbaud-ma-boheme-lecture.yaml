@@ -1,0 +1,67 @@
+text_slug: rimbaud-ma-boheme
+kind: lecture
+label: "Lecture — Rimbaud, Ma Bohème"
+questions:
+  - prompt: "À quel recueil et à quelle date appartient *Ma Bohème* ?"
+    options:
+      - "*Les Illuminations* (1875)"
+      - "*Cahier de Douai* (octobre 1870), sous-titré « Fantaisie »"
+      - "*Une saison en enfer* (1873)"
+    answer: 1
+    explanation: "*Ma Bohème (Fantaisie)* clôt le second feuillet remis à Paul Demeny en octobre 1870, parmi les vingt-deux poèmes du *Cahier de Douai*."
+
+  - prompt: "Quelle est la forme prosodique du poème ?"
+    options:
+      - "Un sonnet régulier en alexandrins (2 quatrains + 2 tercets)"
+      - "Une ballade en strophes de huit vers"
+      - "Un poème en prose"
+    answer: 0
+    explanation: "Sonnet en alexandrins, rimes embrassées dans les quatrains (ABBA / CDDC) puis croisées dans les tercets (EEF / GGF)."
+
+  - prompt: "Quel parcours du programme cadre la lecture du poème ?"
+    options:
+      - "Les romans de l'énergie : création et destruction"
+      - "Émancipations créatrices"
+      - "Le théâtre, du XVIIe siècle au XXIe siècle"
+    answer: 1
+    explanation: "Le *Cahier de Douai* relève des « Émancipations créatrices » : Rimbaud émancipe la poésie de la séparation noble/trivial et invente le poète-vagabond."
+
+  - prompt: "La figure centrale autour de laquelle tourne tout le poème est :"
+    options:
+      - "Le poète-prophète"
+      - "Le poète-Petit-Poucet, vagabond et créateur (« Petit-Poucet rêveur, j'égrenais dans ma course / Des rimes »)"
+      - "Le poète-courtisan"
+    answer: 1
+    explanation: "Rimbaud invente la figure de l'enfant-poète qui crée en marchant, semant des rimes comme le Petit-Poucet ses cailloux : c'est l'emblème du parcours."
+
+  - prompt: "La problématique du poème porte sur :"
+    options:
+      - "Comment Rimbaud, à seize ans, fait de l'errance vagabonde l'emblème de l'émancipation poétique et invente la figure du poète comme enfant-créateur mêlant sublime et trivial ?"
+      - "Comment Rimbaud renoue avec le lyrisme classique de la Pléiade ?"
+      - "Comment Rimbaud déplore la condition du poète ?"
+    answer: 0
+    explanation: "L'enjeu central : la marche est création, la pauvreté devient noblesse cosmique, et le sonnet régulier accueille le lexique trivial — émancipation par le mélange."
+
+  - prompt: "Quel mouvement contient l'image-clé des « élastiques / De mes souliers blessés » comparés à des lyres ?"
+    options:
+      - "Mouvement 1 (la fugue heureuse, vers 1-4)"
+      - "Mouvement 2 (le poète Petit-Poucet, vers 5-11)"
+      - "Mouvement 3 (la création comme jeu, vers 12-14)"
+    answer: 2
+    explanation: "L'image culminante du sonnet — souliers troués transmutés en lyres — clôt le poème dans le second tercet (mouvement 3)."
+
+  - prompt: "Le mélange caractéristique du poème oppose :"
+    options:
+      - "Le passé et le présent"
+      - "Le lexique noble (Muse, féal, idéal, lyres) et le lexique trivial (paletot, culotte, poches crevées, élastiques)"
+      - "Le masculin et le féminin"
+    answer: 1
+    explanation: "C'est l'émancipation par le mélange des registres : le sonnet, forme noble, accueille la voix juvénile et triviale (« Oh ! là ! là ! »)."
+
+  - prompt: "Quelle ouverture est la plus pertinente ?"
+    options:
+      - "Racine, *Phèdre* — la passion fatale"
+      - "Verlaine, *Romances sans paroles* (1874) — la poétique de l'errance lyrique partagée avec Rimbaud en 1872-1873"
+      - "Voltaire, *Candide* — le jardin"
+    answer: 1
+    explanation: "Verlaine et Rimbaud partageront l'errance vagabonde (« Lœti et errabundi ») ; les *Romances sans paroles* prolongent le « doux frou-frou » des étoiles rimbaldiennes."

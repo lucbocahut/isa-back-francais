@@ -1,0 +1,83 @@
+text_slug: zola-loeuvre
+kind: procedes
+label: "Procédés — Zola, L'élan, l'ébauche, l'échec"
+questions:
+  - prompt: "« Il jeta en quelques jours une esquisse d'ensemble ». Quelle est la valeur du verbe « jeta » au passé simple ?"
+    options:
+      - "Une valeur itérative"
+      - "Une valeur ponctuelle et inchoative (commencement)"
+      - "Une valeur durative"
+    answer: 1
+    explanation: "Le passé simple « jeta » saisit l'action en un point achevé ; le verbe « jeter », vif et soudain, lui confère une valeur inchoative : il marque le commencement explosif de la grande œuvre."
+
+  - prompt: "« la grande œuvre eut commencé ». À quel temps est cette forme et quel est son emploi remarquable ?"
+    options:
+      - "Plus-que-parfait, en proposition subordonnée"
+      - "Passé antérieur, employé en proposition principale (emploi stylistique rare)"
+      - "Passé composé"
+    answer: 1
+    explanation: "« Eut commencé » est un passé antérieur. Habituellement réservé aux subordonnées temporelles, il est ici en proposition principale, ce qui produit un effet stylistique : l'œuvre n'a pas seulement commencé, elle a *fini de commencer* — son commencement est un seuil mythique."
+
+  - prompt: "« il s'engagea, rue Tourlaque, entre lui et sa toile immense, une première bataille ». Quel procédé domine ?"
+    options:
+      - "Une métaphore filée du combat"
+      - "Une comparaison épique"
+      - "Une hyperbole isolée"
+    answer: 0
+    explanation: "« S'engagea », « bataille », plus loin « lutter » et « adversaire » : tout le passage file la métaphore du combat. Sans outil de comparaison, l'image n'est pas une comparaison ; c'est une métaphore filée à dimension épique."
+
+  - prompt: "« il chancelait comme un homme ivre ». Quelle figure ?"
+    options:
+      - "Une comparaison"
+      - "Une métaphore"
+      - "Une hypallage"
+    answer: 0
+    explanation: "L'outil « comme » introduit explicitement la comparaison entre le peintre épuisé et l'homme ivre : c'est l'« ivresse de l'art » qu'on associe traditionnellement au génie créateur."
+
+  - prompt: "« il fallait que sa femme le couchât, ainsi qu'un enfant ». Le mode « couchât » est :"
+    options:
+      - "Un subjonctif présent"
+      - "Un subjonctif imparfait, par concordance avec « il fallait »"
+      - "Un conditionnel passé"
+    answer: 1
+    explanation: "Après le verbe impersonnel « il fallait que » (nécessité, principale au passé), la concordance des temps impose le subjonctif imparfait. Forme savante (en français contemporain on dirait « le couche »), elle signe la prose littéraire de Zola et inscrit le créateur en régression infantile."
+
+  - prompt: "« une de ces ébauches où le génie flambe » mobilise :"
+    options:
+      - "Une comparaison"
+      - "Une métaphore prométhéenne (le feu du génie)"
+      - "Une métonymie"
+    answer: 1
+    explanation: "« Flambe » est employé sans outil de comparaison : c'est une métaphore qui assimile le génie à un feu — image prométhéenne héritée du romantisme, l'art comme étincelle dérobée au ciel."
+
+  - prompt: "« comme si cette ironie d'un habile homme lui eût porté malheur ». Que mobilise « eût porté » ?"
+    options:
+      - "Un conditionnel présent"
+      - "Un subjonctif plus-que-parfait, après « comme si » à valeur d'irréel"
+      - "Un passé antérieur"
+    answer: 1
+    explanation: "Après « comme si » exprimant une comparaison hypothétique, la langue littéraire admet le subjonctif plus-que-parfait. Cette forme rare introduit une dimension presque fantastique : le compliment piégé agit comme un mauvais sort."
+
+  - prompt: "« tantôt ravi en plein ciel par des joies folles, tantôt retombé à terre, si misérable, si déchiré de doutes ». Quel procédé structure cette phrase ?"
+    options:
+      - "Une anaphore en « tantôt » servant une antithèse de la chute"
+      - "Une polysyndète"
+      - "Un chiasme"
+    answer: 0
+    explanation: "La répétition de « tantôt » est une anaphore qui scande l'antithèse ciel/terre, joie/misère ; elle inscrit Claude dans une « balançoire tragique » qui rejoue la chute mythique d'Icare."
+
+  - prompt: "« les moribonds râlant dans les lits d'hôpital étaient plus heureux que lui ». Quelle figure ?"
+    options:
+      - "Une litote"
+      - "Une hyperbole comparative"
+      - "Une métonymie"
+    answer: 1
+    explanation: "Affirmer que les agonisants sont « plus heureux » que le peintre est une exagération volontaire : c'est une hyperbole, qui pousse la souffrance créatrice jusqu'au seuil morbide."
+
+  - prompt: "« ce fut comme on rentre dans une maison vidée par la mort ». Quel procédé ?"
+    options:
+      - "Une comparaison à valeur funèbre"
+      - "Une personnification"
+      - "Une oxymore"
+    answer: 0
+    explanation: "L'outil « comme » construit une comparaison qui convertit l'atelier — lieu de création — en chambre mortuaire. La création est ici le lieu même de la mort : retournement complet du mythe romantique."

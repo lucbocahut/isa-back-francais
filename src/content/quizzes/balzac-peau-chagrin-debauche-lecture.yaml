@@ -1,0 +1,68 @@
+text_slug: balzac-peau-chagrin-debauche
+kind: lecture
+label: "Lecture — Balzac, Portrait du jeune débauché"
+questions:
+  - prompt: "Dans quel contexte narratif s'inscrit ce portrait ?"
+    options:
+      - "L'incipit du roman, avant la rencontre avec l'antiquaire"
+      - "L'orgie chez le banquier Taillefer, où Raphaël passe en revue les convives"
+      - "La scène finale de l'agonie de Raphaël"
+    answer: 1
+    explanation: "Au sortir de la boutique de l'antiquaire, Raphaël est entraîné dans l'orgie de Taillefer. Le narrateur passe en revue les convives ; le portrait étudié est l'un d'eux."
+
+  - prompt: "À quel parcours du programme l'œuvre est-elle rattachée ?"
+    options:
+      - "Personnages en marge, plaisirs du romanesque"
+      - "Les romans de l'énergie : création et destruction"
+      - "Individu, morale et société"
+    answer: 1
+    explanation: "*La Peau de chagrin* figure au programme sous le parcours « Les romans de l'énergie : création et destruction » — la peau matérialise cette double face de l'énergie."
+
+  - prompt: "À quelle tradition savante du XIXᵉ siècle l'art balzacien du portrait est-il rattaché ?"
+    options:
+      - "À la phrénologie de Gall et à la physiognomonie de Lavater"
+      - "À la psychanalyse freudienne"
+      - "À l'iconologie médiévale"
+    answer: 0
+    explanation: "Lavater (physiognomonie) et Gall (phrénologie) théorisent au XIXᵉ siècle la lecture des caractères sur le visage. Balzac s'en inspire et fait du visage un texte signifiant — d'où le « lurent » initial."
+
+  - prompt: "Le mouvement central (« Était-ce la débauche… ») se construit par :"
+    options:
+      - "Un récit chronologique des journées du débauché"
+      - "Un diagnostic en deux temps : médecins / poètes, science / poésie"
+      - "Une accumulation d'anecdotes biographiques"
+    answer: 1
+    explanation: "Le mouvement déploie une construction binaire au conditionnel passé : ce que diraient les médecins, ce que diraient les poètes. Aucune lecture ne suffit : le mal du jeune homme déborde la science et la poésie."
+
+  - prompt: "La problématique du passage est :"
+    options:
+      - "Comment Balzac dénonce-t-il moralement la débauche ?"
+      - "Comment Balzac fait-il du visage le théâtre d'une énergie ambivalente, à la fois créatrice et destructrice ?"
+      - "Comment Balzac peint-il l'amour-passion au début du roman ?"
+    answer: 1
+    explanation: "L'enjeu n'est pas moral mais énergétique : le visage du débauché met en scène la coexistence d'une grâce et d'une corruption, soit la double face de l'énergie qui anime tout le roman."
+
+  - prompt: "Le « Sortez ! » final est prononcé par :"
+    options:
+      - "Le narrateur, en aparté moral"
+      - "Les autres convives, eux-mêmes corrompus mais saisis de pitié"
+      - "Le tailleur et les garçons de salle, scandalisés"
+    answer: 1
+    explanation: "Renversement saisissant : ce sont les « professeurs émérites de vice et d'infamie » — comparés à une vieille corruptrice attendrie — qui veulent crier « Sortez ! ». L'enfer lui-même demande à l'ange déchu de s'éloigner."
+
+  - prompt: "La question de grammaire associée à ce texte porte notamment sur :"
+    options:
+      - "Le présent de narration et l'asyndète"
+      - "Les deux formes du conditionnel passé (« auraient attribué » / « eussent voulu reconnaître »)"
+      - "Le discours indirect libre"
+    answer: 1
+    explanation: "La phrase « Les médecins auraient sans doute attribué… tandis que les poètes eussent voulu reconnaître… » fait coexister les deux formes du conditionnel passé, dont la dualité grammaticale mime la dualité des regards."
+
+  - prompt: "Quelle ouverture est la plus pertinente pour prolonger le portrait ?"
+    options:
+      - "Voltaire, *Candide* — le jardin"
+      - "Wilde, *Le Portrait de Dorian Gray* — la jeunesse corrompue par le plaisir"
+      - "Rousseau, *Les Confessions* — l'autobiographie"
+    answer: 1
+    explanation: "Wilde reprend et inverse le dispositif balzacien : chez Balzac le visage trahit le vice, chez Wilde c'est le portrait caché qui en porte les marques. La filiation est explicite dans le chapeau et les ouvertures."
+

@@ -1,0 +1,83 @@
+text_slug: laboetie-discours-coutume
+kind: procedes
+label: "Procédés — La Boétie, La coutume, première raison de la servitude"
+questions:
+  - prompt: "« Ainsi la première raison de la servitude volontaire, c'est l'habitude. » Quel procédé syntaxique ?"
+    options:
+      - "Une phrase clivée (présentatif « c'est ») à valeur d'emphase et de définition"
+      - "Une période oratoire en chiasme"
+      - "Une apposition explicative"
+    answer: 0
+    explanation: "Le détachement du syntagme nominal en tête puis la reprise par « c'est » + attribut est une structure clivée qui met fortement en relief le mot « habitude » et donne à la phrase la frappe d'une maxime."
+
+  - prompt: "« sont naturelles à l'homme toutes les choses auxquelles il s'éduque et s'accoutume ; mais ce vers quoi la nature simple et non altérée l'appelle, cela seul lui reste inné » construit :"
+    options:
+      - "Une antithèse en parallélisme entre acquis et inné"
+      - "Une métonymie de l'origine"
+      - "Une synecdoque temporelle"
+    answer: 0
+    explanation: "Deux propositions parallèles opposent ce qui devient nature par éducation et ce qui est inné par origine : c'est l'antithèse fondatrice du passage entre seconde nature et première nature."
+
+  - prompt: "L'image des chevaux qui « au début mordent leur frein, puis s'en jouent, et […] se parent maintenant sous les harnais et, tout fiers, se pavanent sous l'armure » est :"
+    options:
+      - "Une métaphore filée du dressage en gradation à trois temps (résistance, accommodement, identification)"
+      - "Une simple comparaison ponctuelle"
+      - "Une allégorie statique"
+    answer: 0
+    explanation: "La métaphore du cheval domestiqué se déploie en trois étapes successives : révolte, jeu avec le frein, fierté sous l'armure — gradation qui mime l'intériorisation progressive de la servitude."
+
+  - prompt: "« Les hommes disent qu'ils ont toujours été sujets, que leurs pères ont ainsi vécu » est :"
+    options:
+      - "Du discours indirect rapportant la doxa pour mieux la réfuter"
+      - "Du discours direct"
+      - "Un monologue intérieur"
+    answer: 0
+    explanation: "« Les hommes disent que… » introduit en discours indirect la parole commune fondée sur l'argument d'ancienneté ; La Boétie la cite pour la réfuter aussitôt."
+
+  - prompt: "« les années ne donnent jamais le droit de mal faire, mais accroissent au contraire l'injustice » mobilise :"
+    options:
+      - "Une antithèse à valeur de réfutation (le temps n'est pas légitimant, il aggrave)"
+      - "Une polysyndète"
+      - "Une catachrèse"
+    answer: 0
+    explanation: "L'opposition « ne donnent jamais le droit » / « accroissent l'injustice » est une antithèse qui retourne l'argument traditionnel : la durée n'est pas une preuve de légitimité."
+
+  - prompt: "« comme Ulysse qui sur mer et sur terre n'avait de cesse de chercher à voir la fumée de sa maison » est :"
+    options:
+      - "Une comparaison-exemplum homérique, où la fumée fonctionne comme métonymie du foyer originel"
+      - "Une simple énumération"
+      - "Une prosopopée"
+    answer: 0
+    explanation: "« Comme » introduit une comparaison appuyée sur un exemplum (Odyssée, V) ; la « fumée de sa maison » est une métonymie du foyer (signe humble de la maison habitée), figure de la patrie originelle."
+
+  - prompt: "« ne se contentent pas, comme la grossière populace, de voir ce qui est à leurs pieds sans regarder ni derrière ni devant » mobilise :"
+    options:
+      - "Une antithèse appuyée par un parallélisme spatial (« ni derrière ni devant ») à valeur temporelle"
+      - "Une hypallage"
+      - "Une catachrèse"
+    answer: 0
+    explanation: "« Derrière / devant » désignent passé et avenir ; l'opposition entre la populace aveugle et les âmes nobles est doublée d'un parallélisme négatif qui mime l'enfermement dans l'instant."
+
+  - prompt: "« la liberté de faire, de parler, de penser leur est tout entière enlevée » construit :"
+    options:
+      - "Une gradation ternaire de l'extérieur vers l'intériorité (action → parole → pensée)"
+      - "Une antithèse statique"
+      - "Une polysyndète négative"
+    answer: 0
+    explanation: "Faire / parler / penser forme une triade en gradation ascendante d'intériorisation : la tyrannie, partie de l'action, finit par coloniser jusqu'à la conscience."
+
+  - prompt: "« Ainsi Momus […] ne se moqua pas trop quand il trouva à redire chez l'homme que Vulcain avait fait, qu'il ne lui avait pas mis une petite fenêtre au cœur » mobilise :"
+    options:
+      - "Un exemplum mythologique (Lucien) à valeur symbolique : la transparence des consciences impossible sous la tyrannie"
+      - "Une parabole biblique"
+      - "Une fable animalière"
+    answer: 0
+    explanation: "Référence à Lucien de Samosate (Hermotime) : Momus reproche à Vulcain l'absence de fenêtre au cœur ; La Boétie en fait l'allégorie de la transparence des pensées que la tyrannie empêche."
+
+  - prompt: "« la coutume » comme cause de la servitude est aussi structurée par :"
+    options:
+      - "Le registre satirique (chevaux qui se pavanent) mêlé au registre pathétique (« ils sont tout seuls en leurs rêves »)"
+      - "Le registre épique seul"
+      - "Le registre lyrique amoureux"
+    answer: 0
+    explanation: "Le passage mêle la satire (chevaux fiers, populace grossière) au pathétique (la solitude des âmes libres « toutes seules en leurs rêves »), double registre caractéristique de l'éloquence humaniste."

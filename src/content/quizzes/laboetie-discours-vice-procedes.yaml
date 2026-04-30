@@ -1,0 +1,83 @@
+text_slug: laboetie-discours-vice
+kind: procedes
+label: "Procédés — La Boétie, Quel monstre de vice ?"
+questions:
+  - prompt: "« Mais, ô Dieu bon ! qu'est cela ? comment l'appellerons-nous ? quel malheur est-ce là ? quel vice, ou plutôt quel malheureux vice ? » Quel procédé domine cette ouverture ?"
+    options:
+      - "Une succession d'interrogations rhétoriques en gradation"
+      - "Une prétérition"
+      - "Un zeugma"
+    answer: 0
+    explanation: "Quatre interrogations directes s'enchaînent sans réponse attendue : ce sont des interrogations rhétoriques qui miment l'impuissance du langage et construisent une gradation émotionnelle."
+
+  - prompt: "« ô Dieu bon ! » constitue :"
+    options:
+      - "Une apostrophe à valeur d'invocation pieuse"
+      - "Une métonymie"
+      - "Une litote"
+    answer: 0
+    explanation: "L'interjection « ô » + nom propre construit une apostrophe : La Boétie prend Dieu à témoin de l'indignation, procédé typique de la rhétorique humaniste."
+
+  - prompt: "« non pas obéir, mais servir » ; « non pas gouvernées, mais tyrannisées » ; « non pas d'une armée […] mais d'un seul homme » : quel procédé est filé ?"
+    options:
+      - "Une anaphore structurelle « non pas… mais… » à valeur d'antithèse dégradante"
+      - "Une polyptote"
+      - "Une hypallage"
+    answer: 0
+    explanation: "La structure « non pas X mais Y » se répète comme une anaphore et organise une série d'antithèses où le second terme rabaisse à chaque fois le premier."
+
+  - prompt: "« ni biens ni parents, ni femmes ni enfants, ni même une vie qui leur appartienne » mobilise :"
+    options:
+      - "Une polysyndète négative à valeur de gradation"
+      - "Une asyndète"
+      - "Une ellipse"
+    answer: 0
+    explanation: "La répétition de la conjonction « ni » est une polysyndète négative qui construit une gradation : on perd les biens, puis les proches, puis l'existence même."
+
+  - prompt: "« non pas d'un Hercule ni d'un Samson, mais d'un freluquet » mobilise :"
+    options:
+      - "Un double exemplum (gréco-biblique) à fonction de contre-modèle héroïque"
+      - "Une métonymie"
+      - "Un euphémisme"
+    answer: 0
+    explanation: "Hercule et Samson, héros grec et biblique, forment un double exemplum humaniste qui sert de repoussoir : l'opposition au « freluquet » humilie le tyran par contraste."
+
+  - prompt: "« le plus souvent le plus lâche et le plus efféminé de la nation » construit :"
+    options:
+      - "Une gradation descendante par martèlement du superlatif"
+      - "Un chiasme"
+      - "Une hyperbate"
+    answer: 0
+    explanation: "La répétition du superlatif « le plus » trois fois de suite construit une gradation descendante qui martèle l'indignité du tyran."
+
+  - prompt: "« quand cent, quand mille supportent les agissements d'un seul » : la répétition de « quand » est :"
+    options:
+      - "Une anaphore qui cadence la gradation arithmétique"
+      - "Un parallélisme inversé"
+      - "Une épanadiplose"
+    answer: 0
+    explanation: "« Quand » répété en tête de subordonnées identiques est une anaphore qui scande la progression numérique de la démonstration."
+
+  - prompt: "« cent pays, mille villes, un million d'hommes » est avant tout :"
+    options:
+      - "Une gradation hyperbolique à effet de vertige numérique"
+      - "Une synecdoque généralisante"
+      - "Une métaphore filée"
+    answer: 0
+    explanation: "Les chiffres croissants (cent / mille / million) construisent une gradation ascendante hyperbolique qui amplifie le scandale arithmétique de la servitude."
+
+  - prompt: "« quel monstre de vice est-ce là, qui ne mérite même pas le titre de lâcheté, qui n'a pas de nom assez vil, que la nature renie et à qui la langue refuse de donner un nom ? » Quel procédé organise la cascade finale ?"
+    options:
+      - "Une accumulation de relatives à valeur de portrait apophatique (par négations)"
+      - "Une métalepse"
+      - "Une comparaison filée"
+    answer: 0
+    explanation: "Quatre relatives s'enchaînent (« qui… qui… que… à qui »), toutes négatives ou privatives : on définit le monstre uniquement par ce qu'il n'est pas — c'est un portrait apophatique."
+
+  - prompt: "« la nature renie », « la langue refuse de donner un nom » : quelle figure ?"
+    options:
+      - "Une personnification de deux instances abstraites"
+      - "Une synesthésie"
+      - "Un oxymore"
+    answer: 0
+    explanation: "La nature et la langue se voient prêter des actes humains (renier, refuser) : double personnification qui élève le scandale au rang ontologique et linguistique."

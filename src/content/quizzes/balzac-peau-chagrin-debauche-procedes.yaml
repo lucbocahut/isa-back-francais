@@ -1,0 +1,83 @@
+text_slug: balzac-peau-chagrin-debauche
+kind: procedes
+label: "Procédés — Balzac, Portrait du jeune débauché"
+questions:
+  - prompt: "« les convives lurent sur le visage du novice quelque horrible mystère ». Quelle figure le verbe « lurent » mobilise-t-il ?"
+    options:
+      - "Une métaphore qui assimile le visage à un texte"
+      - "Une comparaison explicite"
+      - "Une synecdoque"
+    answer: 0
+    explanation: "« Lire » sur un visage est une métaphore (sans outil de comparaison) qui inscrit le portrait dans la tradition physiognomonique : le visage est un texte que les convives déchiffrent."
+
+  - prompt: "« une grâce nébuleuse » — quelle figure ?"
+    options:
+      - "Une antithèse"
+      - "Un oxymore"
+      - "Une hyperbole"
+    answer: 1
+    explanation: "« Grâce » (clarté, transparence) et « nébuleuse » (ombre, opacité) sont contradictoires dans un même syntagme : c'est un oxymore. L'antithèse, elle, oppose deux termes dans la phrase mais sans les fusionner ainsi."
+
+  - prompt: "« mille espérances trompées » relève de :"
+    options:
+      - "Une litote"
+      - "Une hyperbole"
+      - "Une métonymie"
+    answer: 1
+    explanation: "« Mille » est un nombre exagéré qui amplifie la défaite : c'est une hyperbole, qui dramatise l'accumulation des échecs lus sur le visage."
+
+  - prompt: "« La morne impassibilité du suicide donnait à ce front une pâleur mate ». Quel procédé identifier ?"
+    options:
+      - "Une personnification d'une force abstraite"
+      - "Une métonymie de la cause par l'effet"
+      - "Un chiasme"
+    answer: 0
+    explanation: "Le suicide, abstrait, est doté de la capacité de « donner » une pâleur : il est personnifié comme un acteur qui marque le visage. La phrase fait du suicide le sujet agissant à la place du jeune homme."
+
+  - prompt: "« Comme, lorsqu'un célèbre criminel arrive au bagne, les condamnés l'accueillent avec respect, ainsi tous ces démons humains […] saluèrent une douleur inouïe ». Quel système est ici déployé ?"
+    options:
+      - "Une comparaison épique en « comme… ainsi »"
+      - "Une métaphore filée sans outil"
+      - "Une analogie elliptique"
+    answer: 0
+    explanation: "Le couple « comme… ainsi » est l'outil de la comparaison à valeur épique, héritée d'Homère. Il élève le portrait du débauché au registre épique en l'assimilant à un prince du bagne."
+
+  - prompt: "« une passion plus mortelle que la maladie, une maladie plus impitoyable que l'étude » construit :"
+    options:
+      - "Une asyndète"
+      - "Un chiasme"
+      - "Une anaphore"
+    answer: 1
+    explanation: "Les termes « passion / maladie / maladie / étude » s'inversent en miroir (ABBA) : c'est un chiasme, qui fait tournoyer les hypothèses pour en montrer l'insuffisance."
+
+  - prompt: "« l'élégante misère de ses vêtements » est :"
+    options:
+      - "Une antithèse"
+      - "Un oxymore"
+      - "Une périphrase"
+    answer: 1
+    explanation: "« Élégante » et « misère » sont rassemblées dans un même syntagme nominal : c'est un oxymore qui fait de la dégradation matérielle un signe distinctif, presque héraldique."
+
+  - prompt: "« Les ténèbres et la lumière, le néant et l'existence s'y combattaient en produisant tout à la fois de la grâce et de l'horreur ». Quelle figure structure cette phrase ?"
+    options:
+      - "Une gradation descendante"
+      - "Un parallélisme antithétique"
+      - "Une polysyndète"
+    answer: 1
+    explanation: "Trois couples binaires (ténèbres/lumière, néant/existence, grâce/horreur) sont alignés dans la même structure syntaxique : c'est un parallélisme à valeur antithétique, qui fait du visage un champ de bataille métaphysique."
+
+  - prompt: "« La jonction de son gilet et de sa cravate était trop savamment maintenue pour qu'on lui supposât du linge ». Le mode « supposât » est :"
+    options:
+      - "Un subjonctif présent"
+      - "Un subjonctif imparfait après une consécutive niée"
+      - "Un conditionnel passé"
+    answer: 1
+    explanation: "Après « trop… pour que » (consécutive niant la conséquence), la langue requiert le subjonctif ; la concordance des temps avec un imparfait à la principale (« était maintenue ») impose ici le subjonctif imparfait, marque de la prose savante du XIXᵉ siècle."
+
+  - prompt: "« Le jeune homme apparaissait là comme un ange privé de rayons, égaré dans sa route ». Quel procédé domine ?"
+    options:
+      - "Une comparaison à valeur biblique (Lucifer)"
+      - "Une métaphore directe"
+      - "Une hyperbole"
+    answer: 0
+    explanation: "L'outil « comme » introduit une comparaison qui convoque l'ange déchu (Lucifer) : la beauté demeure mais la lumière (« rayons ») s'est éteinte. Sans « comme », on aurait une métaphore."

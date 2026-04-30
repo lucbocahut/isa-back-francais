@@ -1,0 +1,67 @@
+text_slug: laboetie-discours-coutume
+kind: lecture
+label: "Lecture — La Boétie, La coutume, première raison de la servitude"
+questions:
+  - prompt: "Quelle est la thèse forgée dans le passage ?"
+    options:
+      - "La servitude est imposée par la force des armes"
+      - "La première raison de la servitude volontaire, c'est l'habitude (la coutume comme seconde nature)"
+      - "La servitude est un fait de droit divin"
+    answer: 1
+    explanation: "La phrase clivée « la première raison de la servitude volontaire, c'est l'habitude » fonde l'analyse anthropologique du *Discours* : la coutume crée une seconde nature qui efface la première (la liberté)."
+
+  - prompt: "Quel exemplum homérique structure le deuxième mouvement ?"
+    options:
+      - "Achille et la colère"
+      - "Ulysse cherchant à voir la fumée d'Ithaque"
+      - "Hector et Andromaque"
+    answer: 1
+    explanation: "Référence à l'*Odyssée* (V, 152-158) : Ulysse, retenu par Calypso, regarde fumer son île. Il devient le type même de l'homme libre dont la mémoire de la patrie originelle (la liberté) reste vive."
+
+  - prompt: "Que désigne la « grossière populace » dans le passage ?"
+    options:
+      - "Une catégorie sociale précise (les paysans)"
+      - "Les esprits incapables de réflexion temporelle, qui ne voient « que ce qui est à leurs pieds »"
+      - "Les soldats du tyran"
+    answer: 1
+    explanation: "Le terme désigne moins une classe sociale que les âmes prisonnières de l'instant, par opposition aux « mieux nés » qui pensent passé / présent / avenir."
+
+  - prompt: "Quelle est la fonction politique du savoir selon La Boétie ?"
+    options:
+      - "Distraire les esprits de leurs malheurs"
+      - "Donner aux hommes le « sens et l'entendement propices à se reconnaître » comme libres et à haïr la tyrannie"
+      - "Renforcer l'autorité du prince éclairé"
+    answer: 1
+    explanation: "Les livres et la pensée permettent de se reconnaître libre, c'est-à-dire de retrouver par anamnèse la première nature. C'est pourquoi le « grand Turc » a peu de gens savants."
+
+  - prompt: "Que signifie l'image de la « fenêtre au cœur » (Momus / Vulcain) ?"
+    options:
+      - "L'amour comme transparence des sentiments"
+      - "L'allégorie de la transparence des consciences que la tyrannie empêche : si les âmes libres pouvaient voir mutuellement leurs pensées, la tyrannie tomberait"
+      - "Le secret du confessionnal"
+    answer: 1
+    explanation: "La Boétie inverse la fable de Momus : Momus avait raison ! La fenêtre au cœur, c'est la transparence des pensées entre âmes libres, condition de la résistance collective — ce que les livres et la conversation peuvent restaurer."
+
+  - prompt: "Quelle ouverture est la plus pertinente ?"
+    options:
+      - "Pierre Bourdieu, *Le Sens pratique* (1980) — la notion d'*habitus* comme intériorisation des structures de domination"
+      - "Marcel Proust, *Du côté de chez Swann* — la mémoire involontaire"
+      - "Sartre, *L'Être et le Néant* — la mauvaise foi"
+    answer: 0
+    explanation: "L'*habitus* bourdieusien (disposition durable acquise) est l'héritier direct de la « première raison » laboétienne : les dominés intériorisent leur domination au point de la vouloir."
+
+  - prompt: "Quel paradoxe Pascal tire-t-il de l'analyse de la coutume, en écho à La Boétie ?"
+    options:
+      - "« Le cœur a ses raisons que la raison ne connaît point »"
+      - "« La coutume est notre nature » : la frontière entre nature et coutume est indécidable"
+      - "« L'homme n'est qu'un roseau pensant »"
+    answer: 1
+    explanation: "Dans les *Pensées* (fr. 125-126), Pascal radicalise l'analyse laboétienne : la coutume *est* la nature. Pour La Boétie, c'est l'origine de la servitude ; pour Pascal, un scandale anthropologique."
+
+  - prompt: "Quelle est la problématique du passage ?"
+    options:
+      - "Comment La Boétie, en mobilisant exempla classiques et raisonnement humaniste, transforme-t-il la question politique de l'obéissance en question anthropologique sur l'habitude et la mémoire de la liberté ?"
+      - "Comment La Boétie justifie-t-il la monarchie élective ?"
+      - "Comment La Boétie réconcilie-t-il les guerres de religion ?"
+    answer: 0
+    explanation: "Le passage opère un déplacement décisif : de la question politique (« pourquoi obéir ? ») à une archéologie de l'âme — la servitude comme oubli, la liberté comme mémoire entretenue par le savoir."

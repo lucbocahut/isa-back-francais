@@ -1,0 +1,83 @@
+text_slug: balzac-peau-chagrin-aquilina
+kind: procedes
+label: "Procédés — Balzac, Le réveil de l'orgie"
+questions:
+  - prompt: "« la belle Aquilina se leva, bâillant, fatiguée, et les joues marbrées par les empreintes du tabouret ». Que produit l'épithète antéposée « belle » ?"
+    options:
+      - "Une hyperbole laudative"
+      - "Une ironie, immédiatement contredite par les détails qui suivent"
+      - "Une litote"
+    answer: 1
+    explanation: "L'adjectif « belle » est aussitôt démenti par les bâillements, la fatigue, les joues marbrées : c'est une ironie balzacienne qui prépare la chute du portrait classique de la courtisane."
+
+  - prompt: "« sa jolie figure, si blanche, si fraîche la veille, était jaune et pâle comme celle d'une fille allant à l'hôpital ». Quel est le procédé central ?"
+    options:
+      - "Une comparaison à valeur clinique"
+      - "Une personnification"
+      - "Une métonymie"
+    answer: 0
+    explanation: "L'outil « comme » et le terme de comparaison « fille allant à l'hôpital » construisent une comparaison qui transforme la courtisane en patiente : la débauche se révèle maladie."
+
+  - prompt: "« leurs cheveux pendaient sans grâce, leurs physionomies avaient changé d'expression, leurs yeux si brillants étaient ternis ». Quel procédé rythmique ?"
+    options:
+      - "Une polysyndète"
+      - "Une anaphore (du possessif « leurs ») soutenant une énumération"
+      - "Un chiasme"
+    answer: 1
+    explanation: "La répétition en tête de proposition du possessif « leurs » est une anaphore qui scande l'énumération du désastre collectif. Une polysyndète multiplierait les conjonctions ; ici, c'est la reprise du déterminant qui fait l'effet."
+
+  - prompt: "« les bouches naguère délicieuses et rouges, maintenant sèches et blanches ». Quelle figure ?"
+    options:
+      - "Une antithèse temporelle (veille / matin)"
+      - "Un oxymore"
+      - "Une synecdoque"
+    answer: 0
+    explanation: "« Naguère » et « maintenant » opposent deux états successifs : c'est une antithèse temporelle qui structure tout le mouvement (vanité). Un oxymore unirait les contraires en un seul syntagme."
+
+  - prompt: "« cadavéreuses comme des fleurs écrasées dans une rue après le passage des processions ». Quel procédé ?"
+    options:
+      - "Une métaphore filée"
+      - "Une comparaison développée à effet pathétique"
+      - "Une hypallage"
+    answer: 1
+    explanation: "L'outil « comme » introduit une comparaison, dont le second terme est développé en image (fleurs / rue / processions). L'image rapproche la beauté féminine d'une fleur sacrifiée par le passage de la débauche."
+
+  - prompt: "« Vous eussiez frémi de voir ces faces humaines… ». Que mobilise ce « vous » ?"
+    options:
+      - "Une apostrophe au lecteur, conditionnel passé deuxième forme"
+      - "Une prosopopée"
+      - "Un discours indirect libre"
+    answer: 0
+    explanation: "« Eussiez frémi » est un conditionnel passé deuxième forme (auxiliaire au subjonctif imparfait + participe passé). Le « vous » est une apostrophe qui transforme le lecteur en témoin imaginaire de la scène."
+
+  - prompt: "« un sommeil gêné plus fatigant que réparateur » est :"
+    options:
+      - "Une antithèse"
+      - "Un oxymore"
+      - "Une litote"
+    answer: 1
+    explanation: "« Sommeil » et « fatigant » sont rassemblés dans le même syntagme : ce qui devrait restaurer use — c'est un oxymore qui mime, en miniature, la loi de la peau de chagrin."
+
+  - prompt: "« ce squelette du mal dépouillé, froid, vide » : quel procédé ?"
+    options:
+      - "Une métaphore allégorique soutenue par une énumération ternaire"
+      - "Une comparaison"
+      - "Une synecdoque"
+    answer: 0
+    explanation: "Le « squelette du mal » est une métaphore allégorique (sans outil de comparaison) ; les trois adjectifs « dépouillé, froid, vide » forment une énumération ternaire qui dramatise l'allégorie."
+
+  - prompt: "« quelque habitués qu'ils fussent à lutter avec la débauche ». Quelle construction ?"
+    options:
+      - "Une concessive en « quelque… que » + subjonctif imparfait"
+      - "Une consécutive en « si… que »"
+      - "Une comparative"
+    answer: 0
+    explanation: "« Quelque » + adjectif + « que » + subjonctif est une concessive à valeur d'extension maximale (« si habitués qu'ils aient pu être »). Le subjonctif imparfait « fussent » suit la concordance avec le passé simple « épouvanta »."
+
+  - prompt: "« la fangeuse vie au sein du luxe, un horrible mélange des pompes et des misères humaines ». Quel procédé domine ?"
+    options:
+      - "Un parallélisme"
+      - "L'antithèse, soutenue par les couples lexicaux fange/luxe et pompes/misères"
+      - "Une asyndète"
+    answer: 1
+    explanation: "Deux couples antithétiques (fange/luxe, pompes/misères) résument la morale du tableau : la débauche est mélange, et c'est ce mélange qui fonde la vanité moderne."

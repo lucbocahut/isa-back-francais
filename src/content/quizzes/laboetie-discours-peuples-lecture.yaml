@@ -1,0 +1,67 @@
+text_slug: laboetie-discours-peuples
+kind: lecture
+label: "Lecture — La Boétie, Apostrophe aux peuples"
+questions:
+  - prompt: "Quel tournant rhétorique ce passage marque-t-il dans le *Discours* ?"
+    options:
+      - "La Boétie quitte la démonstration argumentée pour interpeller directement les peuples (apostrophe à la deuxième personne)"
+      - "La Boétie introduit un dialogue fictif avec le tyran"
+      - "La Boétie insère un récit autobiographique"
+    answer: 0
+    explanation: "Après l'analyse des causes, La Boétie interpelle ses auditeurs au « vous » : c'est l'apostrophe la plus célèbre du *Discours* et l'une des plus violentes de la littérature politique française."
+
+  - prompt: "Quelle est la thèse centrale du passage ?"
+    options:
+      - "Le tyran tient son pouvoir d'une légitimité divine"
+      - "Le tyran n'a que la force que les peuples lui prêtent : il suffit de cesser de le soutenir pour qu'il s'effondre"
+      - "Seule une révolution armée peut renverser la tyrannie"
+    answer: 1
+    explanation: "Le tyran est un colosse qui ne tient que sur les épaules de ses sujets ; cesser de le soutenir suffit. C'est la « politique du non-consentement » laboétienne."
+
+  - prompt: "Quelle est la problématique du passage ?"
+    options:
+      - "Comment La Boétie, par la seule force de l'apostrophe et de l'image, transforme-t-il l'analyse politique en un appel direct à la liberté ?"
+      - "Comment La Boétie justifie-t-il l'obéissance au prince ?"
+      - "Comment La Boétie défend-il la monarchie héréditaire ?"
+    answer: 0
+    explanation: "Le passage opère une performance rhétorique : il fait ce qu'il dit — il convoque la liberté en parlant, par l'apostrophe et l'image."
+
+  - prompt: "À quel objet d'étude le *Discours* appartient-il dans le programme du baccalauréat ?"
+    options:
+      - "Le théâtre du XVIIᵉ siècle au XXIᵉ siècle"
+      - "La poésie du XIXᵉ siècle au XXIᵉ siècle"
+      - "La littérature d'idées du XVIᵉ au XVIIIᵉ siècle"
+    answer: 2
+    explanation: "Composé en 1548, le *Discours* est un texte fondateur de la littérature d'idées humaniste, à l'objet d'étude « littérature d'idées du XVIᵉ au XVIIIᵉ siècle »."
+
+  - prompt: "Quelle image conclut le passage ?"
+    options:
+      - "Le tyran-loup dévorant l'agneau"
+      - "Le colosse renversé qui s'effondre de son propre poids quand on lui dérobe la base"
+      - "Le navire de l'État ballotté par la tempête"
+    answer: 1
+    explanation: "L'image biblique-antique (colosse de Nabuchodonosor / Colosse de Rhodes) clôt le passage : la tyrannie tombe d'elle-même quand les sujets cessent de la soutenir."
+
+  - prompt: "Quelle ouverture est la plus pertinente avec ce passage ?"
+    options:
+      - "Voltaire, *Traité sur la tolérance* (1763) — l'apostrophe au lecteur retournée contre le fanatisme religieux"
+      - "Racine, *Phèdre* — la passion tragique"
+      - "La Fontaine, *Fables* — la moralité animale"
+    answer: 0
+    explanation: "Voltaire reprend deux siècles plus tard la même technique de l'apostrophe directe au lecteur ; même conviction que le pouvoir illégitime ne tient que par le consentement."
+
+  - prompt: "Comment La Boétie définit-il la libération dans ce passage ?"
+    options:
+      - "Comme une insurrection armée à organiser"
+      - "Comme une simple résolution intérieure : il suffit de vouloir ne plus servir, et l'on est libre"
+      - "Comme une réforme institutionnelle pilotée par le prince"
+    answer: 1
+    explanation: "« Non pas de vous en délivrer, mais seulement de vouloir le faire » : la liberté est un acte intérieur de volonté, non une action extérieure. C'est la trouvaille la plus radicale du *Discours*."
+
+  - prompt: "Quel motif structure le deuxième mouvement (« la mécanique de la complicité ») ?"
+    options:
+      - "Le corps démultiplié du tyran, fait des yeux, mains et pieds des sujets eux-mêmes"
+      - "Le jardin clos comme métaphore politique"
+      - "L'éloge funèbre du prince"
+    answer: 0
+    explanation: "La métaphore filée du corps composé du tyran (anticipant et inversant le Léviathan de Hobbes) montre que tout pouvoir tyrannique est fait de la chair même de ceux qu'il opprime."

@@ -1,0 +1,68 @@
+text_slug: zola-loeuvre
+kind: lecture
+label: "Lecture — Zola, L'élan, l'ébauche, l'échec"
+questions:
+  - prompt: "À quel cycle romanesque *L'Œuvre* appartient-il ?"
+    options:
+      - "*La Comédie humaine*"
+      - "*Les Rougon-Macquart*"
+      - "*Les Hommes de bonne volonté*"
+    answer: 1
+    explanation: "*L'Œuvre* (1886) est le quatorzième volet des *Rougon-Macquart*, fresque naturaliste qui se veut « histoire naturelle et sociale d'une famille sous le Second Empire »."
+
+  - prompt: "Le personnage de Claude Lantier est inspiré de :"
+    options:
+      - "Édouard Manet"
+      - "Paul Cézanne, ami d'enfance de Zola"
+      - "Auguste Renoir"
+    answer: 1
+    explanation: "Cézanne est le modèle reconnu de Claude. La parution du roman provoqua la rupture entre les deux amis d'enfance, Cézanne reconnaissant trop de lui dans la figure du peintre maudit."
+
+  - prompt: "À quel parcours du programme cette œuvre est-elle rattachée ?"
+    options:
+      - "Esthétiques de la modernité"
+      - "Les romans de l'énergie : création et destruction"
+      - "Personnages en marge, plaisirs du romanesque"
+    answer: 1
+    explanation: "L'extrait s'inscrit dans le parcours : l'élan créateur, l'ébauche flamboyante, puis la chute — la création est l'énergie même qui détruit son créateur."
+
+  - prompt: "La problématique du passage est :"
+    options:
+      - "Comment Zola fait-il la satire du milieu artistique parisien ?"
+      - "Comment Zola met-il en scène le mythe romantique du génie créateur, et comment le naturalisme retourne-t-il ce mythe en tragédie de l'impuissance ?"
+      - "Comment Zola peint-il la condition féminine dans le monde de la bohème ?"
+    answer: 1
+    explanation: "L'enjeu du commentaire est précisément le retournement : Zola convoque le mythe romantique (titan, fièvre, génie qui flambe) pour le retourner en fable naturaliste sur la névrose créatrice."
+
+  - prompt: "Quel personnage incarne la trahison du milieu artistique au cœur de l'apothéose ?"
+    options:
+      - "Bongrand, le maître"
+      - "Sandoz, l'écrivain ami"
+      - "Fagerolles, qui éclate en félicitations en trouvant ça « trop beau »"
+    answer: 2
+    explanation: "Fagerolles est l'« habile homme » dont l'éloge est piégé : « trop beau », rapporté en discours indirect libre, est l'éloge empoisonné du jaloux. Bongrand et Sandoz sont au contraire des figures de fidélité."
+
+  - prompt: "Le troisième mouvement (la chute) inscrit Claude dans :"
+    options:
+      - "Un schéma de progrès linéaire"
+      - "Une « balançoire tragique » entre exaltation et abattement, sur le modèle d'Icare"
+      - "Un parcours initiatique réussi"
+    answer: 1
+    explanation: "« Tantôt ravi en plein ciel… tantôt retombé à terre » : Zola déploie une oscillation pathologique presque clinique, qui rejoue la chute mythique (Icare, Phaéton) tout en posant un regard naturaliste sur le tempérament du peintre."
+
+  - prompt: "La question de grammaire associée porte notamment sur :"
+    options:
+      - "Le présent de narration"
+      - "Le subjonctif imparfait (« couchât ») et le passé antérieur en principale (« eut commencé »)"
+      - "Le discours direct rapporté"
+    answer: 1
+    explanation: "Les deux phrases analysées illustrent deux faits remarquables : la concordance avec « il fallait que… couchât » (subjonctif imparfait) et l'emploi stylistique du passé antérieur en principale, qui fige la naissance de l'œuvre comme un seuil mythique."
+
+  - prompt: "Quelle ouverture est la plus directement pertinente ?"
+    options:
+      - "Voltaire, *Candide* — la satire optimiste"
+      - "Balzac, *Le Chef-d'œuvre inconnu* — Frenhofer et l'obsession du chef-d'œuvre impossible"
+      - "Molière, *Le Misanthrope* — la satire des salons"
+    answer: 1
+    explanation: "Frenhofer (1831), peintre obsédé par la vérité absolue de l'art, brûle ses toiles et meurt : Zola hérite directement de cette figure, et le geste de Claude « tournant sa toile contre le mur » en est l'écho atténué."
+

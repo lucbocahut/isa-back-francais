@@ -1,0 +1,83 @@
+text_slug: rimbaud-ma-boheme
+kind: procedes
+label: "Procédés — Rimbaud, Ma Bohème"
+questions:
+  - prompt: "« Mon paletot aussi devenait idéal » : quelle figure associe le mot trivial « paletot » et l'adjectif platonicien « idéal » ?"
+    options:
+      - "Une métaphore filée"
+      - "Un oxymore (mélange du trivial et du noble)"
+      - "Une métonymie"
+    answer: 1
+    explanation: "« Paletot idéal » accole deux termes contradictoires (vêtement matériel / idée pure) : c'est l'oxymore qui dit, avec une ironie tendre, que le manteau est si troué qu'il en devient une pure idée."
+
+  - prompt: "« J'allais sous le ciel, Muse ! et j'étais ton féal » : quel procédé central ?"
+    options:
+      - "Une apostrophe lyrique à la Muse, dans un registre lyrique parodique"
+      - "Une comparaison"
+      - "Une asyndète"
+    answer: 0
+    explanation: "L'apostrophe « Muse ! » mobilise le registre lyrique du poète-troubadour ; mais « féal » (vassal courtois) accolé aux poches crevées rend ce lyrisme parodique."
+
+  - prompt: "Quel est le mètre du sonnet ?"
+    options:
+      - "L'alexandrin (12 syllabes)"
+      - "Le décasyllabe"
+      - "L'heptasyllabe"
+    answer: 0
+    explanation: "*Ma Bohème* est un sonnet régulier en alexandrins : 12 syllabes par vers, avec césure médiane à la 6e."
+
+  - prompt: "« — Petit-Poucet rêveur, j'égrenais dans ma course / Des rimes » : quelle figure structure tout le quatrain ?"
+    options:
+      - "Une antithèse"
+      - "Une métaphore filée (Petit-Poucet sème des cailloux → le poète égrène des rimes)"
+      - "Une polysyndète"
+    answer: 1
+    explanation: "L'apposition « Petit-Poucet rêveur » lance une métaphore filée du conte de Perrault, où les cailloux deviennent rimes : la marche est création poétique."
+
+  - prompt: "« Mon auberge était à la Grande-Ourse » : quelle figure ?"
+    options:
+      - "Une métaphore (la constellation devient enseigne d'auberge)"
+      - "Une comparaison"
+      - "Une synecdoque"
+    answer: 0
+    explanation: "Sans outil de comparaison, la Grande-Ourse devient directement « auberge » : métaphore qui transforme le ciel étoilé en logis du vagabond."
+
+  - prompt: "« comme un vin de vigueur » : quelle figure ?"
+    options:
+      - "Une métaphore"
+      - "Une comparaison (l'outil « comme » rapproche la rosée d'un vin)"
+      - "Une personnification"
+    answer: 1
+    explanation: "L'outil « comme » signe la comparaison : la rosée nocturne est rapprochée d'un vin tonifiant — communion cosmique du poète et de la nuit."
+
+  - prompt: "« Comme des lyres, je tirais les élastiques / De mes souliers blessés » : quel procédé ?"
+    options:
+      - "Une comparaison qui transmute les élastiques en cordes de lyre"
+      - "Une asyndète"
+      - "Un chiasme"
+    answer: 0
+    explanation: "L'outil « comme » opère la transmutation poétique des élastiques en lyres : le trivial devient sublime, c'est l'invention rimbaldienne."
+
+  - prompt: "« mes souliers blessés » : appliquer « blessés » à des souliers, c'est :"
+    options:
+      - "Une hyperbole"
+      - "Une personnification (les souliers compagnons souffrants)"
+      - "Une synecdoque"
+    answer: 1
+    explanation: "Le mot « blessés » convoque le corps humain et l'attribue aux objets : c'est une personnification qui charge les souliers d'une tendresse fraternelle."
+
+  - prompt: "Le quatrain « Je m'en allais… j'ai rêvées » est dominé par quel temps ?"
+    options:
+      - "Le passé simple, valeur ponctuelle"
+      - "L'imparfait à valeur durative et habituelle (l'errance comme état)"
+      - "Le présent de narration"
+    answer: 1
+    explanation: "Imparfait omniprésent (s'en allait, devenait, allait, était) : il installe le poème dans un passé contemplatif et prolongé, l'enfance révolue mais éternisée."
+
+  - prompt: "« — Mes étoiles au ciel avaient un doux frou-frou » : la précédence du tiret cadratin produit :"
+    options:
+      - "Une césure interne"
+      - "Une rupture typographique qui isole l'image et lui donne un relief de signature"
+      - "Une rime intérieure"
+    answer: 1
+    explanation: "Le tiret cadratin, employé deux fois dans le quatrain, isole les notations comme des éclats détachés : il scande la prose poétique au sein du vers."

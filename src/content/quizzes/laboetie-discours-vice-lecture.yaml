@@ -1,0 +1,67 @@
+text_slug: laboetie-discours-vice
+kind: lecture
+label: "Lecture — La Boétie, Quel monstre de vice ?"
+questions:
+  - prompt: "À quel mouvement intellectuel et littéraire le *Discours de la servitude volontaire* (vers 1548) appartient-il ?"
+    options:
+      - "Le classicisme du XVIIᵉ siècle"
+      - "L'humanisme de la Renaissance"
+      - "Les Lumières du XVIIIᵉ siècle"
+    answer: 1
+    explanation: "Composé par un La Boétie de dix-huit ans vers 1548, le *Discours* relève de l'humanisme renaissant : redécouverte des Anciens (Cicéron, Plutarque, Tite-Live) et rhétorique politique de l'indignation."
+
+  - prompt: "Quelle est la thèse centrale du passage ?"
+    options:
+      - "Le tyran doit être combattu par les armes"
+      - "La disproportion entre un million d'hommes et un seul tyran révèle un vice innommable, qui dépasse la lâcheté"
+      - "Les peuples doivent élire un meilleur prince"
+    answer: 1
+    explanation: "L'arithmétique de l'indignation conclut que le mot « lâcheté » ne suffit plus : ce vice excède la mesure des vices, il est innommable — ce sera la « servitude volontaire »."
+
+  - prompt: "Que signifie le « volontaire » dans « servitude volontaire » ?"
+    options:
+      - "Que le peuple a explicitement signé un contrat avec le tyran"
+      - "Que la servitude n'est pas subie mais consentie : le peuple s'y soumet par sa propre volonté"
+      - "Qu'il s'agit d'un esclavage légalement encadré"
+    answer: 1
+    explanation: "Le scandale tient au caractère consenti de l'obéissance : ce que dénonce La Boétie, c'est l'abdication intérieure de la volonté plus que la contrainte extérieure."
+
+  - prompt: "Quel exemplum est mobilisé comme contre-modèle héroïque dans le passage ?"
+    options:
+      - "Ulysse et Pénélope"
+      - "Hercule et Samson"
+      - "César et Brutus"
+    answer: 1
+    explanation: "Hercule (figure grecque) et Samson (figure biblique) couvrent le double horizon humaniste de la force héroïque ; le tyran, par contraste, n'est qu'un « freluquet »."
+
+  - prompt: "Quelle est la problématique du passage ?"
+    options:
+      - "Comment La Boétie, par la seule force de l'éloquence indignée, transforme-t-il un fait politique banal — l'obéissance — en énigme morale et en scandale métaphysique ?"
+      - "Comment La Boétie justifie-t-il le pouvoir royal ?"
+      - "Comment La Boétie réconcilie-t-il foi et raison ?"
+    answer: 0
+    explanation: "Le passage est exemplaire d'une rhétorique de l'indignation qui élève l'analyse politique en scandale métaphysique : le vice est si énorme qu'il n'a plus de nom."
+
+  - prompt: "Quel est le motif récurrent du passage ?"
+    options:
+      - "Le tyran efféminé et l'arithmétique scandaleuse de la servitude"
+      - "L'âge d'or pastoral"
+      - "Le voyage initiatique"
+    answer: 0
+    explanation: "Le passage articule deux motifs centraux : le tyran amolli et indigne, et la disproportion vertigineuse entre un million d'hommes et un seul homme."
+
+  - prompt: "Quelle ouverture littéraire est la plus pertinente ?"
+    options:
+      - "Voltaire, *Candide* — le jardin"
+      - "Rousseau, *Du contrat social*, I, 1 : « L'homme est né libre, et partout il est dans les fers »"
+      - "Molière, *Le Misanthrope* — la sincérité"
+    answer: 1
+    explanation: "Rousseau prolonge l'indignation laboétienne : même scandale devant la disproportion entre la liberté naturelle et la servitude réelle, deux siècles plus tard."
+
+  - prompt: "Quelle relation La Boétie entretient-il avec Montaigne ?"
+    options:
+      - "Aucune : ils ne se sont jamais rencontrés"
+      - "Une amitié intime, célébrée dans *De l'amitié* (Essais, I, 28), où Montaigne devait initialement publier le *Discours*"
+      - "Une rivalité philosophique"
+    answer: 1
+    explanation: "Montaigne fait du *Discours* le cœur de son éloge funèbre de La Boétie ; il y renoncera devant la récupération du texte par les protestants des guerres de religion."

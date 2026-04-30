@@ -1,0 +1,83 @@
+text_slug: rimbaud-dormeur-du-val
+kind: procedes
+label: "Procédés — Rimbaud, Le dormeur du val"
+questions:
+  - prompt: "« C'est un trou de verdure où chante une rivière » : la rivière qui « chante » est :"
+    options:
+      - "Une comparaison"
+      - "Une personnification (registre lyrique pastoral)"
+      - "Une synecdoque"
+    answer: 1
+    explanation: "Le verbe « chanter » prête à l'eau une action humaine : c'est une personnification, typique du registre lyrique pastoral hérité de Virgile."
+
+  - prompt: "« des haillons / D'argent » (v. 2-3) : que produit la coupure entre les vers ?"
+    options:
+      - "Une césure à l'hémistiche"
+      - "Un enjambement avec rejet du complément « D'argent » au vers suivant"
+      - "Une assonance"
+    answer: 1
+    explanation: "Le complément « D'argent » est rejeté en début du vers 3 : ce rejet, après enjambement, met l'image scintillante en relief en tête de vers."
+
+  - prompt: "Quel est le mètre régulier du sonnet ?"
+    options:
+      - "L'octosyllabe"
+      - "Le décasyllabe"
+      - "L'alexandrin (12 syllabes), avec césure à la 6e"
+    answer: 2
+    explanation: "*Le dormeur du val* est un sonnet en alexandrins réguliers ; chaque vers compte 12 syllabes, avec césure médiane (à la 6e syllabe)."
+
+  - prompt: "Quel est le schéma de rimes des deux quatrains ?"
+    options:
+      - "ABAB / CDCD (croisées)"
+      - "ABBA / CDCD (embrassées puis croisées)"
+      - "AABB / CCDD (suivies)"
+    answer: 1
+    explanation: "Premier quatrain en rimes embrassées (rivière/haillons/fière/rayons : ABBA), second quatrain en rimes croisées (nue/bleu/nue/pleut : CDCD)."
+
+  - prompt: "« Pâle dans son lit vert où la lumière pleut » : « lit vert » est :"
+    options:
+      - "Une métaphore qui transforme l'herbe en lit (mortuaire)"
+      - "Une comparaison"
+      - "Un oxymore"
+    answer: 0
+    explanation: "Sans outil de comparaison, l'herbe est directement nommée « lit » : métaphore qui annonce le lit de mort, sous l'apparence de la sieste."
+
+  - prompt: "« Souriant comme / Sourirait un enfant malade, il fait un somme » : quelle figure ?"
+    options:
+      - "Une métaphore filée"
+      - "Une comparaison hypothétique (avec conditionnel dans la subordonnée)"
+      - "Un chiasme"
+    answer: 1
+    explanation: "« Comme + conditionnel » signale une comparaison hypothétique : ce n'est pas un enfant qui sourit, c'est *comme si* un enfant souriait, ce qui dématérialise l'image."
+
+  - prompt: "« Nature, berce-le chaudement : il a froid. » : à quel registre appartient cette apostrophe à la nature-mère ?"
+    options:
+      - "Au registre satirique"
+      - "Au registre pathétique (prière vaine d'un poète qui sait)"
+      - "Au registre comique"
+    answer: 1
+    explanation: "L'apostrophe lyrique et l'impératif suppliant culminent dans le registre pathétique : la chaleur demandée est inutile, le diagnostic « il a froid » signe la mort."
+
+  - prompt: "Le mot « trou » apparaît au vers 1 (« trou de verdure ») et au vers 14 (« deux trous rouges ») : quelle figure structurale ?"
+    options:
+      - "Une anaphore"
+      - "Une épiphore / écho lexical (le mot fait retour en clausule)"
+      - "Une asyndète"
+    answer: 1
+    explanation: "La reprise du mot « trou » du premier au dernier vers boucle le sonnet sur lui-même : le « trou » paradisiaque devient « trou » mortel — toute la trajectoire est inscrite dans cet écho."
+
+  - prompt: "« Tranquille. Il a deux trous rouges au côté droit. » : quelle construction syntaxique au début du vers 14 ?"
+    options:
+      - "Un rejet (« Tranquille » isolé en début de vers, suspendu par un point)"
+      - "Une apposition antéposée"
+      - "Une polysyndète"
+    answer: 0
+    explanation: "L'adjectif « Tranquille », rejeté en tête du dernier vers et clos par un point, prolonge l'illusion du sommeil avant la chute factuelle des « deux trous rouges »."
+
+  - prompt: "Le poème superpose deux registres dominants : quels sont-ils ?"
+    options:
+      - "Comique et didactique"
+      - "Lyrique pastoral (la rivière qui chante) et tragique/pathétique (le cadavre)"
+      - "Épique et satirique"
+    answer: 1
+    explanation: "Rimbaud fait coexister la pastorale virgilienne (val, rivière qui chante, lit vert) et le tragique pathétique (pâleur, glaïeuls, deux trous rouges) : c'est leur frottement qui produit le scandale."

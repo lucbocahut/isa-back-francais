@@ -118,22 +118,29 @@ function renderInlineMd(input: string): string {
           excerptTitle: entry.data.excerpt_title ?? entry.data.title,
         }}
       >
+        const launch = (kind) => {
+          if (kind === 'procedes' && procedesQuestions) {
+            window.startQuiz({
+              id: procedesId,
+              title: 'Quiz Procédés',
+              context: excerptTitle,
+              questions: procedesQuestions,
+            });
+          } else if (kind === 'lecture' && lectureQuestions) {
+            window.startQuiz({
+              id: lectureId,
+              title: 'Quiz Lecture',
+              context: excerptTitle,
+              questions: lectureQuestions,
+            });
+          }
+        };
         document.querySelectorAll('[data-quiz-launch]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const kind = btn.getAttribute('data-quiz-launch');
-            const start = (id, questions, title) => {
-              if (!questions) return;
-              window.startQuiz({
-                id,
-                title,
-                context: excerptTitle,
-                questions,
-              });
-            };
-            if (kind === 'procedes') start(procedesId, procedesQuestions, 'Quiz Procédés');
-            if (kind === 'lecture') start(lectureId, lectureQuestions, 'Quiz Lecture');
-          });
+          btn.addEventListener('click', () => launch(btn.getAttribute('data-quiz-launch')));
         });
+        // Auto-launch when arriving from the quiz hub: ?quiz=procedes or ?quiz=lecture
+        const param = new URLSearchParams(window.location.search).get('quiz');
+        if (param === 'procedes' || param === 'lecture') launch(param);
       </script>
     )}
 

@@ -1,0 +1,67 @@
+text_slug: rimbaud-venus-anadyomene
+kind: lecture
+label: "Lecture — Rimbaud, Vénus Anadyomène"
+questions:
+  - prompt: "Que signifie le titre « Vénus Anadyomène » et que promet-il ?"
+    options:
+      - "« Vénus la guerrière » : la déesse en armes"
+      - "« Vénus qui sort des eaux » : la déesse de l'amour naissant de l'écume (cf. Botticelli)"
+      - "« Vénus endormie » : la déesse au repos"
+    answer: 1
+    explanation: "Anadyomène (du grec ana-dyô) signifie « qui sort des eaux ». Le titre annonce une déesse triomphante naissant des flots — promesse trahie par le poème."
+
+  - prompt: "Quelle est la forme prosodique du poème ?"
+    options:
+      - "Un sonnet régulier en alexandrins"
+      - "Un poème en prose"
+      - "Une ode pindarique"
+    answer: 0
+    explanation: "Sonnet régulier en alexandrins (2 quatrains ABAB / CDDC + 2 tercets EEF / GFG). Rimbaud respecte la forme classique pour faire mieux détoner le scandale."
+
+  - prompt: "Quel parcours officiel cadre la lecture du poème ?"
+    options:
+      - "Personnages en marge, plaisirs du romanesque"
+      - "Les romans de l'énergie : création et destruction"
+      - "Émancipations créatrices"
+    answer: 2
+    explanation: "Le *Cahier de Douai* relève des « Émancipations créatrices » ; *Vénus Anadyomène* en est le manifeste anti-académique : la laideur revendiquée comme émancipation."
+
+  - prompt: "Quelle est la structure de la descente anatomique ?"
+    options:
+      - "De l'anus à la tête"
+      - "De la tête à l'anus (de haut en bas, anti-blason)"
+      - "Du cœur aux extrémités"
+    answer: 1
+    explanation: "Rimbaud descend méthodiquement : tête (v. 1) → cheveux → col → omoplates → dos → reins → graisse → échine → anus (v. 14). C'est l'inversion exacte du blason renaissant."
+
+  - prompt: "Le mouvement 1 (vers 1-4) est :"
+    options:
+      - "L'émergence parodique de la fausse Vénus hors d'une vieille baignoire"
+      - "La chute scandaleuse"
+      - "La descente du corps grotesque"
+    answer: 0
+    explanation: "Le 1er quatrain installe l'émergence parodique : la baignoire-cercueil, la tête lente et bête, les déficits ravaudés — anti-naissance de Vénus."
+
+  - prompt: "La problématique du poème porte sur :"
+    options:
+      - "Comment Rimbaud, en piégeant un sonnet régulier par un anti-blason scandaleux, fait-il de *Vénus Anadyomène* un manifeste poétique anti-académique où la laideur revendiquée devient l'emblème de l'émancipation créatrice ?"
+      - "Comment Rimbaud célèbre-t-il la beauté féminine ?"
+      - "Comment Rimbaud retourne-t-il à la mythologie classique ?"
+    answer: 0
+    explanation: "L'enjeu central : la forme classique du sonnet (alexandrins, rimes) est saturée d'un contenu trivial et scandaleux — c'est l'iconoclastie qui fait manifeste."
+
+  - prompt: "Que désigne le tatouage « Clara Venus » gravé sur les reins ?"
+    options:
+      - "Le nom de la peintre du tableau"
+      - "Une inscription latine (« Belle Vénus »), tatouage qui suggère la prostitution"
+      - "Une dédicace religieuse"
+    answer: 1
+    explanation: "« Clara Venus » est gravé comme un tatouage de prostituée : le latin noble est détourné en étiquette de bordel, ce qui donne la clé sociologique du portrait."
+
+  - prompt: "Quelle ouverture est la plus pertinente ?"
+    options:
+      - "Hugo, *Les Contemplations* — le deuil"
+      - "Clément Marot, *Le Beau Tétin* (1535) — modèle du blason renaissant que Rimbaud retourne en anti-blason"
+      - "Lamartine, *Le Lac* — le lyrisme romantique"
+    answer: 1
+    explanation: "Marot inaugure le blason célébrant les beautés féminines partie par partie. Rimbaud en garde la structure mais inverse l'économie laudative — c'est précisément un contre-blason."

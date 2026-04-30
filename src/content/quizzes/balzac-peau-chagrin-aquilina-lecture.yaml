@@ -1,0 +1,68 @@
+text_slug: balzac-peau-chagrin-aquilina
+kind: lecture
+label: "Lecture — Balzac, Le réveil de l'orgie"
+questions:
+  - prompt: "Quelle est la situation narrative du passage ?"
+    options:
+      - "La rencontre de Raphaël avec l'antiquaire"
+      - "Le lendemain de l'orgie offerte par le banquier Taillefer"
+      - "L'agonie finale de Raphaël"
+    answer: 1
+    explanation: "Le passage s'ouvre sur « Le lendemain, vers midi » : il décrit le réveil après l'orgie nocturne chez Taillefer, où Raphaël a été entraîné après l'achat du talisman."
+
+  - prompt: "À quel parcours du programme l'œuvre est-elle rattachée ?"
+    options:
+      - "Esthétique du désenchantement"
+      - "Les romans de l'énergie : création et destruction"
+      - "L'écriture du récit autobiographique"
+    answer: 1
+    explanation: "L'extrait s'inscrit pleinement dans le parcours : la débauche est l'énergie qui « presse les fruits de la vie », double face de la jouissance et de la destruction."
+
+  - prompt: "À quelle tradition picturale Balzac convoque-t-il en composant ce « tableau » ?"
+    options:
+      - "La nature morte impressionniste"
+      - "La vanité baroque"
+      - "Le paysage romantique"
+    answer: 1
+    explanation: "Le passage compose une vanité moderne : corps défaits, luxe dévasté, squelette du vice — tous motifs hérités des vanités baroques qui méditent sur la fragilité des plaisirs."
+
+  - prompt: "La problématique du passage porte sur :"
+    options:
+      - "La satire des courtisanes du XIXᵉ siècle"
+      - "Le retournement du luxe en vanité, et de la débauche en squelette"
+      - "L'éducation morale du jeune Raphaël"
+    answer: 1
+    explanation: "Comment Balzac transforme-t-il le luxe en vanité, la débauche en squelette, pour donner à voir l'envers destructeur de l'énergie du désir ? — c'est l'axe central du commentaire."
+
+  - prompt: "L'allusion à *L'Auberge rouge* et le rire de Taillefer servent à :"
+    options:
+      - "Faire de Taillefer la figure du criminel impuni dans la *Comédie humaine*"
+      - "Annoncer un futur procès"
+      - "Détendre la scène par un trait comique"
+    answer: 0
+    explanation: "*L'Auberge rouge* (1831) raconte un crime passé que Taillefer a laissé endosser à un innocent. Son rire satanique fait planer sur la scène d'orgie l'image du « crime sans remords » — la débauche est aussi le théâtre du mal moral."
+
+  - prompt: "La question de grammaire associée porte notamment sur :"
+    options:
+      - "Le subjonctif imparfait dans une concessive en « quelque… que »"
+      - "Le passé composé en discours direct"
+      - "Le présent gnomique"
+    answer: 0
+    explanation: "« Quelque habitués qu'ils fussent à lutter avec la débauche » illustre la concessive « quelque… que » + subjonctif imparfait, tournure savante de la prose balzacienne."
+
+  - prompt: "Quel motif structure la scène finale et nourrit la morale du passage ?"
+    options:
+      - "La fleur écrasée et les fruits pressés (la débauche dévorante)"
+      - "La forêt enchantée"
+      - "L'orage providentiel"
+    answer: 0
+    explanation: "Les femmes sont « cadavéreuses comme des fleurs écrasées » ; la débauche, personnifiée, « a pressé tous les fruits de la vie ». Ces motifs végétaux convergent pour figurer l'énergie destructrice du désir."
+
+  - prompt: "Quelle ouverture est la plus pertinente pour prolonger ce tableau de vanité ?"
+    options:
+      - "Stendhal, *Le Rouge et le Noir* — l'ascension sociale de Julien Sorel"
+      - "Zola, *Nana* — la courtisane spectaculaire dont la chair finit par se décomposer"
+      - "Camus, *L'Étranger* — l'absurde face à la mort"
+    answer: 1
+    explanation: "*Nana* hérite du double tableau balzacien (beauté éclatante / chair qui pourrit) et le pousse jusqu'à l'horreur clinique du visage variolé final — prolongation naturaliste directe du réveil d'Aquilina."
+

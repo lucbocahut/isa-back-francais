@@ -1,0 +1,83 @@
+text_slug: rimbaud-venus-anadyomene
+kind: procedes
+label: "Procédés — Rimbaud, Vénus Anadyomène"
+questions:
+  - prompt: "« Comme d'un cercueil vert en fer blanc, une tête / […] D'une vieille baignoire émerge » : quelle figure ouvre le sonnet ?"
+    options:
+      - "Une métaphore filée"
+      - "Une comparaison (qui assimile la baignoire à un cercueil)"
+      - "Une synecdoque"
+    answer: 1
+    explanation: "L'outil « comme » signe la comparaison : la baignoire est rapprochée d'un cercueil — la mort précède la naissance, exact contre-pied de Vénus naissant des eaux."
+
+  - prompt: "Quel est le mètre du poème ?"
+    options:
+      - "L'octosyllabe"
+      - "L'alexandrin (12 syllabes), avec césure médiane"
+      - "Le décasyllabe"
+    answer: 1
+    explanation: "*Vénus Anadyomène* est un sonnet régulier en alexandrins. Rimbaud respecte la métrique classique pour mieux faire détoner le scandale du contenu."
+
+  - prompt: "« lente et bête » : ces deux adjectifs en apposition à « tête » mobilisent :"
+    options:
+      - "Une animalisation au registre satirique"
+      - "Un oxymore"
+      - "Une litote"
+    answer: 0
+    explanation: "« Bête » rabaisse la femme à l'état animal ; « lente » ajoute la pesanteur. Le diptyque insultant relève du registre satirique et grotesque."
+
+  - prompt: "« Puis le col gras et gris […] Puis les rondeurs des reins » : quelle structure organise la descente ?"
+    options:
+      - "Une énumération scandée par l'anaphore « Puis » (anti-blason)"
+      - "Un chiasme"
+      - "Une asyndète"
+    answer: 0
+    explanation: "L'anaphore « Puis » scande l'énumération anatomique : c'est la structure du blason Renaissance, mais inversée en anti-blason qui dénombre les laideurs."
+
+  - prompt: "« Les rondeurs des reins semblent prendre l'essor » : pourquoi est-ce une hyperbole ironique ?"
+    options:
+      - "Parce que le verbe « prendre l'essor » (vol noble d'oiseau, élan) est appliqué à des fesses adipeuses"
+      - "Parce qu'il y a une comparaison cachée"
+      - "Parce que c'est un euphémisme"
+    answer: 0
+    explanation: "L'expression noble (« prendre l'essor » = s'envoler) appliquée à une réalité triviale produit une hyperbole comique : le décalage de registre fait rire grinçamment."
+
+  - prompt: "« La graisse sous la peau paraît en feuilles plates » : quelle figure ?"
+    options:
+      - "Une comparaison plastique (la graisse forme des plis comme des feuilles)"
+      - "Une personnification"
+      - "Un oxymore"
+    answer: 0
+    explanation: "Le verbe « paraît en » fait office d'outil de comparaison ; la graisse est rapprochée de feuilles plates dans une image clinique, presque anatomique."
+
+  - prompt: "« Belle hideusement » : quelle figure ?"
+    options:
+      - "Un chiasme"
+      - "Un oxymore (adjectif laudatif + adverbe péjoratif)"
+      - "Une litote"
+    answer: 1
+    explanation: "L'adjectif « belle » et l'adverbe « hideusement » se contredisent : c'est un oxymore qui radicalise la beauté du laid de Baudelaire (« Une charogne »)."
+
+  - prompt: "Quelle rime structure la chute du sonnet ?"
+    options:
+      - "« Venus » / « anus » — paronomase scandaleuse entre la déesse et le mot trivial"
+      - "« croupe » / « loupe » — rime plate"
+      - "« cercueil » / « œil » — rime intérieure"
+    answer: 0
+    explanation: "La rime « Venus » (v. 12) / « anus » (v. 14) est l'éclat final : la sortie des eaux (Anadyomène) débouche par paronomase sur l'anus — émancipation par le bas corporel."
+
+  - prompt: "« On remarque surtout / Des singularités qu'il faut voir à la loupe… » : à quel registre appartient cette posture clinique ?"
+    options:
+      - "Au registre lyrique"
+      - "Au registre satirique (parodie du discours médical / scientifique)"
+      - "Au registre élégiaque"
+    answer: 1
+    explanation: "Le « on » impersonnel et la loupe convoquent l'examen médical : Rimbaud parodie le discours clinique pour rabaisser la femme à un cas pathologique."
+
+  - prompt: "Le poème, dans son ensemble, est :"
+    options:
+      - "Un blason renaissant qui célèbre les beautés féminines"
+      - "Un anti-blason qui inverse le dispositif Renaissance (Marot, *Le Beau Tétin*) en descendant de la tête à l'anus"
+      - "Une élégie funèbre"
+    answer: 1
+    explanation: "Rimbaud retourne exactement le blason de Marot : il garde la structure énumérative (parties du corps) mais inverse l'économie laudative en énumération de laideurs."

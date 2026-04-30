@@ -1,0 +1,67 @@
+text_slug: bertrand-un-reve
+kind: lecture
+label: "Lecture — Bertrand, Un rêve"
+questions:
+  - prompt: "« Un rêve » appartient à quel recueil et à quelle forme poétique ?"
+    options:
+      - "*Les Fleurs du mal* (1857), sonnet en alexandrins"
+      - "*Gaspard de la nuit* (1842), poème en prose"
+      - "*Les Contemplations* (1856), poème en vers libres"
+    answer: 1
+    explanation: "« Un rêve » est extrait de *Gaspard de la nuit* (Livre III), publié posthume en 1842. C'est l'un des tout premiers poèmes en prose, forme inventée par Bertrand."
+
+  - prompt: "Quel rôle historique Bertrand a-t-il joué dans l'histoire de la poésie ?"
+    options:
+      - "Il a inventé l'alexandrin moderne"
+      - "Il est l'inventeur du poème en prose, dont se réclameront Baudelaire puis Rimbaud"
+      - "Il a fondé le symbolisme"
+    answer: 1
+    explanation: "Baudelaire le revendique explicitement dans la dédicace du *Spleen de Paris* (1869) ; Rimbaud (*Illuminations*) et Mallarmé hériteront de cette émancipation formelle."
+
+  - prompt: "Quel parcours associé au programme oriente la lecture du poème ?"
+    options:
+      - "Les romans de l'énergie : création et destruction"
+      - "Émancipations créatrices"
+      - "Personnages en marge, plaisirs du romanesque"
+    answer: 1
+    explanation: "Le poème en prose émancipe la poésie du carcan du vers : Bertrand est précurseur des émancipations créatrices, en libérant la forme."
+
+  - prompt: "Quelle est la structure du poème dans le mouvement 1 ?"
+    options:
+      - "Une structure binaire vu/entendu"
+      - "Une structure ternaire ouverte par trois « Ce furent » : vu, entendu, achevé"
+      - "Une seule strophe-bloc continue"
+    answer: 1
+    explanation: "Trois paragraphes-strophes au passé simple, scandés par l'anaphore « ainsi j'ai vu / j'ai entendu / s'achève », composent la triple vision du cauchemar."
+
+  - prompt: "Dans quel mouvement intervient l'évocation au futur de la cérémonie funèbre de Marguerite ?"
+    options:
+      - "Mouvement 1 (la triple vision du cauchemar)"
+      - "Mouvement 2 (la cérémonie funèbre)"
+      - "Mouvement 3 (le réveil)"
+    answer: 1
+    explanation: "Le mouvement 2 (« Dom Augustin… entre quatre cierges de cire ») bascule au futur prophétique pour anticiper le rite funèbre."
+
+  - prompt: "La problématique du poème porte sur :"
+    options:
+      - "La satire de l'Église médiévale"
+      - "Comment la prose travaillée comme un poème fait du cauchemar à la fois un tableau, un rituel et un manifeste discret de la liberté poétique"
+      - "L'éloge de la peine de mort"
+    answer: 1
+    explanation: "Bertrand fait de la prose un laboratoire formel : le cauchemar est tableau pictural, cérémonie rituelle et déclaration d'indépendance de la poésie."
+
+  - prompt: "Comment se clôt le poème ?"
+    options:
+      - "Sur le supplice du « je » sur la roue"
+      - "Sur le réveil et la fuite vers « d'autres songes »"
+      - "Sur la cérémonie funèbre de Marguerite"
+    answer: 1
+    explanation: "Le mouvement 3 fait s'effondrer le cauchemar (barre brisée, torches éteintes, foule écoulée) et fait fuir le « je » « vers le réveil » dans un autre songe."
+
+  - prompt: "Quelle ouverture est la plus pertinente ?"
+    options:
+      - "Voltaire, *Candide* — le jardin"
+      - "Baudelaire, *Le Spleen de Paris* (1869) — qui revendique explicitement Bertrand comme modèle du poème en prose"
+      - "Racine, *Phèdre* — la mort"
+    answer: 1
+    explanation: "Dans la dédicace à Houssaye, Baudelaire écrit qu'en feuilletant *Gaspard de la nuit*, l'idée lui est venue d'écrire un *Spleen de Paris* analogue : Bertrand est l'ancêtre direct."

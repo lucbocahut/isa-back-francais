@@ -1,0 +1,83 @@
+text_slug: bertrand-un-reve
+kind: procedes
+label: "Procédés — Bertrand, Un rêve"
+questions:
+  - prompt: "« Il était nuit. » : quel temps verbal et quelle valeur ?"
+    options:
+      - "Passé simple, valeur d'action ponctuelle"
+      - "Imparfait à valeur descriptive, plantant le décor du rêve"
+      - "Présent de narration"
+    answer: 1
+    explanation: "« Était » est un imparfait à valeur descriptive : la phrase nominale brève installe le décor nocturne et fantastique en deux mots, comme l'incipit d'un conte (« Il était une fois »)."
+
+  - prompt: "« ainsi j'ai vu / ainsi j'ai entendu / ainsi s'achève le rêve, ainsi je raconte » construit :"
+    options:
+      - "Une anaphore ternaire qui scande la prose strophique"
+      - "Un chiasme"
+      - "Une litote"
+    answer: 0
+    explanation: "La reprise de « ainsi » en tête de chaque incise est une anaphore qui structure le poème en trois paragraphes-strophes, la prose travaillée comme un vers."
+
+  - prompt: "Dans les trois paragraphes du cauchemar, quel temps domine après « ce furent » ?"
+    options:
+      - "Le passé composé"
+      - "Le passé simple (valeur d'inscription narrative)"
+      - "L'imparfait"
+    answer: 1
+    explanation: "« Ce furent » est le passé simple du verbe être : ce temps donne au tableau une solennité narrative et inscrit la vision dans le récit littéraire."
+
+  - prompt: "« le Morimont grouillant de capes et de chapeaux » : quelle figure désigne la foule par « capes et chapeaux » ?"
+    options:
+      - "Une métaphore filée"
+      - "Une synecdoque (la partie pour le tout)"
+      - "Un oxymore"
+    answer: 1
+    explanation: "« Capes et chapeaux » sont des accessoires qui désignent les hommes qui les portent : c'est une synecdoque qui déshumanise la foule des spectateurs en simples vêtements."
+
+  - prompt: "« cris plaintifs et rires féroces » : quelle figure ?"
+    options:
+      - "Une antithèse (cris/rires, plaintifs/féroces)"
+      - "Une comparaison"
+      - "Une hyperbole"
+    answer: 0
+    explanation: "L'opposition « cris plaintifs / rires féroces » construit une antithèse qui mime la dualité grotesque chère au romantisme noir."
+
+  - prompt: "« moi que le bourreau liait échevelé sur les rayons de la roue » : quel effet du passage à la 1re personne dans l'énumération des suppliciés ?"
+    options:
+      - "Une gradation où le « je » devient lui-même victime"
+      - "Une anaphore"
+      - "Une litote"
+    answer: 0
+    explanation: "Du moine agonisant à la jeune fille pendue, puis au « je » sur la roue, la gradation place le rêveur en bout de chaîne : il n'est plus témoin mais victime."
+
+  - prompt: "Dans le 4e paragraphe, « aura » et « sera ensevelie » sont :"
+    options:
+      - "Des passés simples"
+      - "Des futurs simples à valeur prophétique"
+      - "Des conditionnels"
+    answer: 1
+    explanation: "Bertrand bascule du passé simple du cauchemar au futur simple : ce futur prophétique anticipe la cérémonie funèbre comme inéluctable."
+
+  - prompt: "« blanche robe d'innocence » : quelle figure (déplacement de la qualité morale sur l'objet) ?"
+    options:
+      - "Une hypallage"
+      - "Une métonymie de cause"
+      - "Un chiasme"
+    answer: 0
+    explanation: "Ce n'est pas la robe qui est innocente, c'est Marguerite : le déplacement de l'attribut moral sur l'objet est une hypallage, trait caractéristique de la prose poétique."
+
+  - prompt: "« la barre du bourreau s'était, au premier coup, brisée comme un verre » mobilise :"
+    options:
+      - "Une comparaison qui dit la fragilité subite de l'instrument du supplice"
+      - "Une métaphore filée"
+      - "Une personnification"
+    answer: 0
+    explanation: "L'outil « comme » signe la comparaison : ce qui devait broyer le « je » se brise comme un objet domestique fragile, c'est l'inversion miraculeuse du cauchemar."
+
+  - prompt: "Dans « les torches s'étaient éteintes », « la foule s'était écoulée », quel temps et quelle valeur ?"
+    options:
+      - "Plus-que-parfait, valeur d'antériorité par rapport au réveil"
+      - "Imparfait, valeur durative"
+      - "Passé antérieur"
+    answer: 0
+    explanation: "Le plus-que-parfait (auxiliaire à l'imparfait + participe passé) signale l'antériorité : tout cela s'était produit avant le réveil, dans la mémoire confuse du rêveur."
