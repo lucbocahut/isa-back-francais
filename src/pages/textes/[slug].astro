@@ -22,6 +22,15 @@ const { Content, headings } = await entry.render();
 // Build a TOC from h2 headings (sections of the analysis).
 const tocItems = headings.filter((h) => h.depth === 2);
 
+// Look up quiz data files keyed on this text's slug.
+const allQuizzes = await getCollection('quizzes');
+const quizProcedes = allQuizzes.find(
+  (q) => q.data.text_slug === entry.slug && q.data.kind === 'procedes'
+);
+const quizLecture = allQuizzes.find(
+  (q) => q.data.text_slug === entry.slug && q.data.kind === 'lecture'
+);
+
 const texteParagraphs = entry.data.texte
   .split(/\n\s*\n/)
   .map((p) => p.trim())
@@ -71,7 +80,62 @@ function renderInlineMd(input: string): string {
       <div class="text-themes">
         {entry.data.themes.map((t) => <ThemeBadge themeId={t.id} />)}
       </div>
+
+      {(quizProcedes || quizLecture) && (
+        <div class="text-quiz-launchers">
+          <span class="ql-label">🎯 Quiz</span>
+          {quizProcedes && (
+            <button
+              type="button"
+              class="primary-button small"
+              data-quiz-launch="procedes"
+            >
+              Procédés ({quizProcedes.data.questions.length})
+            </button>
+          )}
+          {quizLecture && (
+            <button
+              type="button"
+              class="ghost-button small"
+              data-quiz-launch="lecture"
+            >
+              Lecture ({quizLecture.data.questions.length})
+            </button>
+          )}
+        </div>
+      )}
     </header>
+
+    {(quizProcedes || quizLecture) && (
+      <script
+        is:inline
+        define:vars={{
+          slug: entry.slug,
+          procedesId: quizProcedes ? `procedes-${entry.slug}` : null,
+          procedesQuestions: quizProcedes?.data.questions ?? null,
+          lectureId: quizLecture ? `lecture-${entry.slug}` : null,
+          lectureQuestions: quizLecture?.data.questions ?? null,
+          excerptTitle: entry.data.excerpt_title ?? entry.data.title,
+        }}
+      >
+        document.querySelectorAll('[data-quiz-launch]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const kind = btn.getAttribute('data-quiz-launch');
+            const start = (id, questions, title) => {
+              if (!questions) return;
+              window.startQuiz({
+                id,
+                title,
+                context: excerptTitle,
+                questions,
+              });
+            };
+            if (kind === 'procedes') start(procedesId, procedesQuestions, 'Quiz Procédés');
+            if (kind === 'lecture') start(lectureId, lectureQuestions, 'Quiz Lecture');
+          });
+        });
+      </script>
+    )}
 
     <div class="two-col">
       <aside class="texte-col">
@@ -213,6 +277,29 @@ function renderInlineMd(input: string): string {
     flex-wrap: wrap;
     gap: 0.4rem;
     margin-top: 1rem;
+  }
+
+  .text-quiz-launchers {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--border-soft);
+  }
+  .text-quiz-launchers .ql-label {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-right: 0.4rem;
+  }
+  :global(.primary-button.small),
+  :global(.ghost-button.small) {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
   }
 
   .two-col {

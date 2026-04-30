@@ -5,6 +5,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const allTexts = await getCollection('texts');
 const sorted = allTexts.sort((a, b) => (a.data.ordre ?? 99) - (b.data.ordre ?? 99));
 
+const allQuizzes = await getCollection('quizzes');
+
+// Build a map: text-slug → { procedes?, lecture? } so the hub can decide which
+// launcher buttons are live and which still show as "Bientôt".
+const quizBySlug = new Map<string, { procedes?: any; lecture?: any }>();
+for (const q of allQuizzes) {
+  const ts = q.data.text_slug;
+  if (!ts) continue;
+  if (!quizBySlug.has(ts)) quizBySlug.set(ts, {});
+  quizBySlug.get(ts)![q.data.kind as 'procedes' | 'lecture'] = q.data;
+}
+
 // Group by parcours.
 const byParcours = new Map<string, typeof sorted>();
 for (const t of sorted) {
@@ -76,31 +88,56 @@ const transversalQuiz: QuizCard = {
         <div class="parcours-block">
           <h3 class="parcours-h">{parcoursKey}</h3>
           <div class="quiz-grid">
-            {texts.map((t) => (
-              <article class="quiz-card text-quiz" data-text-slug={t.slug}>
-                <div class="qc-head">
-                  <h4>
-                    <span class="text-title">{t.data.title}</span>
-                    {t.data.excerpt_title && (
-                      <span class="excerpt"> — {t.data.excerpt_title}</span>
-                    )}
-                  </h4>
-                </div>
-                <p class="qc-sub muted">{t.data.author}, {t.data.year}</p>
-                <div class="quiz-pair">
-                  <div class="quiz-action">
-                    <span class="qa-label">Procédés</span>
-                    <span class="qc-score" data-score-for={`procedes-${t.slug}`}></span>
-                    <button class="ghost-button small" disabled>Bientôt</button>
+            {texts.map((t) => {
+              const q = quizBySlug.get(t.slug) ?? {};
+              return (
+                <article class="quiz-card text-quiz" data-text-slug={t.slug}>
+                  <div class="qc-head">
+                    <h4>
+                      {t.data.excerpt_title ? (
+                        <>
+                          <span class="text-title">{t.data.excerpt_title}</span>
+                          <span class="excerpt"> — extrait de <em>{t.data.title}</em></span>
+                        </>
+                      ) : (
+                        <span class="text-title">{t.data.title}</span>
+                      )}
+                    </h4>
                   </div>
-                  <div class="quiz-action">
-                    <span class="qa-label">Lecture</span>
-                    <span class="qc-score" data-score-for={`lecture-${t.slug}`}></span>
-                    <button class="ghost-button small" disabled>Bientôt</button>
+                  <p class="qc-sub muted">{t.data.author}, {t.data.year}</p>
+                  <div class="quiz-pair">
+                    <div class="quiz-action">
+                      <span class="qa-label">Procédés</span>
+                      <span class="qc-score" data-score-for={`procedes-${t.slug}`}></span>
+                      {q.procedes ? (
+                        <button
+                          class="primary-button small"
+                          data-launch-procedes={t.slug}
+                        >
+                          Lancer ({q.procedes.questions.length})
+                        </button>
+                      ) : (
+                        <button class="ghost-button small" disabled>Bientôt</button>
+                      )}
+                    </div>
+                    <div class="quiz-action">
+                      <span class="qa-label">Lecture</span>
+                      <span class="qc-score" data-score-for={`lecture-${t.slug}`}></span>
+                      {q.lecture ? (
+                        <button
+                          class="primary-button small"
+                          data-launch-lecture={t.slug}
+                        >
+                          Lancer ({q.lecture.questions.length})
+                        </button>
+                      ) : (
+                        <button class="ghost-button small" disabled>Bientôt</button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       ))}
@@ -122,7 +159,61 @@ const transversalQuiz: QuizCard = {
   </div>
 </BaseLayout>
 
+<script
+  is:inline
+  define:vars={{
+    quizPayloads: Object.fromEntries(
+      [...quizBySlug.entries()].map(([slug, q]) => [
+        slug,
+        {
+          procedes: q.procedes
+            ? { questions: q.procedes.questions, label: q.procedes.label }
+            : null,
+          lecture: q.lecture
+            ? { questions: q.lecture.questions, label: q.lecture.label }
+            : null,
+          excerpt_title:
+            sorted.find((t) => t.slug === slug)?.data.excerpt_title ?? null,
+          title: sorted.find((t) => t.slug === slug)?.data.title ?? '',
+        },
+      ])
+    ),
+  }}
+>
+  window.__QUIZ_PAYLOADS__ = quizPayloads;
+</script>
+
 <script>
+  // Wire up "Lancer" buttons to call the global quiz engine.
+  document.querySelectorAll('[data-launch-procedes]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = (btn as HTMLElement).getAttribute('data-launch-procedes')!;
+      const data = (window as any).__QUIZ_PAYLOADS__[slug]?.procedes;
+      const meta = (window as any).__QUIZ_PAYLOADS__[slug];
+      if (!data) return;
+      (window as any).startQuiz({
+        id: `procedes-${slug}`,
+        title: 'Quiz Procédés',
+        context: meta.excerpt_title ?? meta.title,
+        questions: data.questions,
+      });
+    });
+  });
+  document.querySelectorAll('[data-launch-lecture]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = (btn as HTMLElement).getAttribute('data-launch-lecture')!;
+      const data = (window as any).__QUIZ_PAYLOADS__[slug]?.lecture;
+      const meta = (window as any).__QUIZ_PAYLOADS__[slug];
+      if (!data) return;
+      (window as any).startQuiz({
+        id: `lecture-${slug}`,
+        title: 'Quiz Lecture',
+        context: meta.excerpt_title ?? meta.title,
+        questions: data.questions,
+      });
+    });
+  });
+
   // Hydrate score badges from localStorage on page load.
   type Score = { last?: number; best?: number; total?: number; at?: string };
   function readScore(id: string): Score | null {

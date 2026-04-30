@@ -76,11 +76,287 @@ for (const n of notions) {
       </div>
     </div>
 
+    <!-- Generic quiz modal (used by every quiz on the site) -->
+    <div id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-mtitle" hidden>
+      <div class="quiz-backdrop" data-quiz-close="1"></div>
+      <div class="quiz-card">
+        <button class="quiz-close" type="button" data-quiz-close="1" aria-label="Fermer">×</button>
+
+        <div class="quiz-progress">
+          <span class="quiz-step">Question <span id="quiz-i">1</span> / <span id="quiz-n">10</span></span>
+          <span class="quiz-score" id="quiz-score">0 ✓</span>
+        </div>
+
+        <p id="quiz-context" class="quiz-context muted"></p>
+        <h2 id="quiz-mtitle" class="quiz-question"></h2>
+        <p id="quiz-prompt" class="quiz-prompt"></p>
+
+        <div id="quiz-choices" class="quiz-choices"></div>
+
+        <div id="quiz-feedback" class="quiz-feedback" hidden>
+          <p class="feedback-text"></p>
+          <button type="button" id="quiz-next" class="primary-button">Suivant →</button>
+        </div>
+
+        <div id="quiz-end" class="quiz-end" hidden>
+          <p class="end-score">Score : <strong><span id="quiz-final">0</span> / <span id="quiz-final-total">10</span></strong></p>
+          <p id="quiz-bravo" class="end-bravo"></p>
+          <div class="end-actions">
+            <button type="button" id="quiz-restart" class="primary-button">Recommencer</button>
+            <button type="button" data-quiz-close="1" class="ghost-button">Fermer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script is:inline define:vars={{ notionMap }}>
       window.__NOTIONS__ = notionMap;
     </script>
 
     <script>
+      /**
+       * Generic quiz engine. Any page calls window.startQuiz(payload) to launch.
+       *
+       * payload shape:
+       *   {
+       *     id: string,                             // localStorage key suffix, e.g. 'lex' or 'procedes-zola-loeuvre'
+       *     title: string,                          // header line (Quiz Procédés — Balzac…)
+       *     context?: string,                       // small subtitle line above the title
+       *     mode?: 'choices' | 'diabolique',        // default 'choices'
+       *     questions: Array<{
+       *       prompt: string,
+       *       options: [string, string, string],
+       *       answer: 0 | 1 | 2,
+       *       explanation?: string
+       *     }>
+       *   }
+       */
+      type QuizQuestion = {
+        prompt: string;
+        options: string[];
+        answer: number;
+        explanation?: string;
+      };
+      type QuizPayload = {
+        id: string;
+        title: string;
+        context?: string;
+        mode?: 'choices' | 'diabolique';
+        questions: QuizQuestion[];
+      };
+
+      const qModal = document.getElementById('quiz-modal');
+      if (qModal) {
+        const promptEl = document.getElementById('quiz-prompt')!;
+        const titleEl = document.getElementById('quiz-mtitle')!;
+        const contextEl = document.getElementById('quiz-context')!;
+        const choicesEl = document.getElementById('quiz-choices')!;
+        const feedbackEl = document.getElementById('quiz-feedback')!;
+        const feedbackText = feedbackEl.querySelector('.feedback-text') as HTMLElement;
+        const nextBtn = document.getElementById('quiz-next')!;
+        const stepEl = document.getElementById('quiz-i')!;
+        const totalEl = document.getElementById('quiz-n')!;
+        const scoreEl = document.getElementById('quiz-score')!;
+        const endEl = document.getElementById('quiz-end')!;
+        const finalEl = document.getElementById('quiz-final')!;
+        const finalTotalEl = document.getElementById('quiz-final-total')!;
+        const bravoEl = document.getElementById('quiz-bravo')!;
+        const restartBtn = document.getElementById('quiz-restart')!;
+
+        let current: QuizPayload | null = null;
+        let qi = 0;
+        let score = 0;
+
+        function shuffle<T>(arr: T[]): T[] {
+          const out = arr.slice();
+          for (let i = out.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [out[i], out[j]] = [out[j], out[i]];
+          }
+          return out;
+        }
+
+        function normalize(s: string): string {
+          return s
+            .normalize('NFD')
+            .replace(/\p{Diacritic}/gu, '')
+            .toLowerCase()
+            .replace(/^(l['e]\s*|la\s+|le\s+|les\s+|un\s+|une\s+)/, '')
+            .replace(/[^a-z0-9 -]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        }
+
+        function open(payload: QuizPayload) {
+          current = {
+            ...payload,
+            mode: payload.mode ?? 'choices',
+            // Shuffle question order, but options inside each question are already
+            // randomized by the author OR we shuffle them too:
+            questions: shuffle(payload.questions),
+          };
+          qi = 0;
+          score = 0;
+          totalEl.textContent = String(current.questions.length);
+          finalTotalEl.textContent = String(current.questions.length);
+          contextEl.textContent = current.context ?? '';
+          contextEl.style.display = current.context ? '' : 'none';
+          qModal!.removeAttribute('hidden');
+          showQuestion();
+        }
+
+        function close() {
+          qModal!.setAttribute('hidden', '');
+        }
+
+        function showQuestion() {
+          if (!current) return;
+          endEl.setAttribute('hidden', '');
+          feedbackEl.setAttribute('hidden', '');
+          choicesEl.style.display = '';
+          const q = current.questions[qi];
+          stepEl.textContent = String(qi + 1);
+          scoreEl.textContent = `${score} ✓${current.mode === 'diabolique' ? ' • 😈' : ''}`;
+          titleEl.textContent =
+            current.mode === 'diabolique'
+              ? 'Tape la réponse (mode diabolique 😈)'
+              : current.title;
+          promptEl.textContent = q.prompt;
+
+          choicesEl.innerHTML = '';
+          if (current.mode === 'diabolique') {
+            const wrap = document.createElement('div');
+            wrap.className = 'quiz-input-wrap';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'quiz-input';
+            input.autocomplete = 'off';
+            input.autocapitalize = 'off';
+            input.placeholder = 'Ton mot ou expression…';
+            const submit = document.createElement('button');
+            submit.type = 'button';
+            submit.className = 'primary-button';
+            submit.textContent = 'Valider';
+            const handleSubmit = () => onTextAnswer(input.value);
+            submit.addEventListener('click', handleSubmit);
+            input.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSubmit();
+              }
+            });
+            wrap.appendChild(input);
+            wrap.appendChild(submit);
+            choicesEl.appendChild(wrap);
+            setTimeout(() => input.focus(), 30);
+          } else {
+            // Shuffle the visible order of options but remember the correct text.
+            const correctText = q.options[q.answer];
+            const shuffled = shuffle(q.options);
+            for (const text of shuffled) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'quiz-choice';
+              btn.textContent = text;
+              btn.addEventListener('click', () => onChoiceAnswer(btn, text === correctText, correctText, q.explanation));
+              choicesEl.appendChild(btn);
+            }
+          }
+        }
+
+        function onChoiceAnswer(btn: HTMLButtonElement, isCorrect: boolean, correctText: string, explanation?: string) {
+          if (isCorrect) score += 1;
+          Array.from(choicesEl.children).forEach((node) => {
+            const b = node as HTMLButtonElement;
+            b.disabled = true;
+            if (b.textContent === correctText) {
+              b.classList.add(isCorrect ? 'correct' : 'was-correct');
+            } else if (b === btn) {
+              b.classList.add('wrong');
+            }
+          });
+          feedbackText.innerHTML = (isCorrect ? '✓ Bien vu.' : `✗ La bonne réponse : <strong>${correctText}</strong>.`)
+            + (explanation ? ` <span class="qf-expl">${explanation}</span>` : '');
+          scoreEl.textContent = `${score} ✓`;
+          feedbackEl.removeAttribute('hidden');
+        }
+
+        function onTextAnswer(rawValue: string) {
+          if (!current) return;
+          const q = current.questions[qi];
+          const guess = normalize(rawValue);
+          const correctText = q.options[q.answer];
+          const target = normalize(correctText);
+          if (!guess) return;
+          const isCorrect = guess === target;
+          if (isCorrect) score += 1;
+          const wrap = choicesEl.querySelector('.quiz-input-wrap') as HTMLElement | null;
+          if (wrap) {
+            const input = wrap.querySelector('input') as HTMLInputElement;
+            const submit = wrap.querySelector('button') as HTMLButtonElement;
+            input.disabled = true;
+            submit.disabled = true;
+            wrap.classList.add(isCorrect ? 'correct' : 'wrong');
+          }
+          feedbackText.innerHTML = (isCorrect
+            ? `✓ Exact : <strong>${correctText}</strong>.`
+            : `✗ La bonne réponse : <strong>${correctText}</strong>.`)
+            + (q.explanation ? ` <span class="qf-expl">${q.explanation}</span>` : '');
+          scoreEl.textContent = `${score} ✓ • 😈`;
+          feedbackEl.removeAttribute('hidden');
+        }
+
+        function next() {
+          if (!current) return;
+          qi += 1;
+          if (qi >= current.questions.length) finishQuiz();
+          else showQuestion();
+        }
+
+        function finishQuiz() {
+          if (!current) return;
+          choicesEl.style.display = 'none';
+          feedbackEl.setAttribute('hidden', '');
+          finalEl.textContent = String(score);
+          titleEl.textContent = 'Quiz terminé';
+          promptEl.textContent = '';
+          const ratio = score / current.questions.length;
+          bravoEl.textContent =
+            ratio === 1 ? 'Sans faute. 👏'
+            : ratio >= 0.8 ? 'Excellent.'
+            : ratio >= 0.6 ? 'Bien — encore quelques fiches à revoir.'
+            : ratio >= 0.4 ? 'Pas mal, mais une révision s\'impose.'
+            : 'Encore un peu de travail. 💪';
+          endEl.removeAttribute('hidden');
+
+          // Persist score
+          try {
+            const key = `quiz-score-${current.id}`;
+            const raw = localStorage.getItem(key);
+            const prev = raw ? JSON.parse(raw) : { best: 0 };
+            const next = {
+              last: score,
+              best: Math.max(prev.best ?? 0, score),
+              total: current.questions.length,
+              at: new Date().toISOString(),
+            };
+            localStorage.setItem(key, JSON.stringify(next));
+          } catch {}
+        }
+
+        nextBtn.addEventListener('click', next);
+        restartBtn.addEventListener('click', () => current && open(current));
+        qModal.querySelectorAll('[data-quiz-close="1"]').forEach((b) =>
+          b.addEventListener('click', close)
+        );
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !qModal.hasAttribute('hidden')) close();
+        });
+
+        // Expose the engine globally so any page script can launch a quiz.
+        (window as any).startQuiz = (payload: QuizPayload) => open(payload);
+      }
+
       // Hamburger toggle for mobile nav
       const navToggle = document.getElementById('nav-toggle');
       const siteNav = document.getElementById('site-nav');
@@ -380,6 +656,207 @@ for (const n of notions) {
         border-bottom: none;
         border-top: 1px solid var(--border);
         border-left: 1px solid var(--border);
+      }
+
+      /* Generic quiz modal */
+      #quiz-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      #quiz-modal[hidden] { display: none; }
+      .quiz-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(43, 36, 24, 0.45);
+        backdrop-filter: blur(2px);
+      }
+      #quiz-modal .quiz-card {
+        position: relative;
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 1.6rem 1.7rem 1.5rem;
+        width: min(620px, 100%);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+        box-shadow: 0 20px 50px rgba(43, 36, 24, 0.25);
+        font-family: var(--font-sans);
+      }
+      .quiz-close {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.8rem;
+        background: transparent;
+        border: none;
+        font-size: 1.6rem;
+        line-height: 1;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 0.2rem 0.5rem;
+      }
+      .quiz-close:hover { color: var(--accent); }
+      .quiz-progress {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 0.4rem;
+        padding-right: 2.4rem;
+      }
+      .quiz-context {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        margin: 0 0 0.3rem;
+      }
+      .quiz-question {
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--accent);
+        margin: 0 0 0.6rem;
+        border: none;
+        padding: 0;
+      }
+      .quiz-prompt {
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        line-height: 1.5;
+        color: var(--text);
+        margin: 0 0 1.2rem;
+      }
+      .quiz-choices {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .quiz-choice {
+        text-align: left;
+        background: var(--surface-warm);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.75rem 1rem;
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: border-color 0.12s ease, background 0.12s ease;
+      }
+      .quiz-choice:hover { border-color: var(--accent); }
+      .quiz-choice[disabled] { cursor: default; }
+      .quiz-choice.correct {
+        border-color: #4a7a4a;
+        background: #e8f1e3;
+        color: #2d4f2d;
+      }
+      .quiz-choice.wrong {
+        border-color: #a44;
+        background: #f6e6e6;
+        color: #6e2222;
+      }
+      .quiz-choice.was-correct {
+        border-color: #4a7a4a;
+        border-style: dashed;
+      }
+      .quiz-input-wrap {
+        display: flex;
+        gap: 0.5rem;
+        margin: 0.5rem 0;
+      }
+      .quiz-input-wrap input {
+        flex: 1;
+        padding: 0.6rem 0.85rem;
+        font-family: var(--font-serif);
+        font-size: 1rem;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface-warm);
+        outline: none;
+      }
+      .quiz-input-wrap input:focus { border-color: var(--accent); }
+      .quiz-input-wrap.correct input { border-color: #4a7a4a; background: #e8f1e3; }
+      .quiz-input-wrap.wrong input { border-color: #a44; background: #f6e6e6; }
+      .quiz-feedback {
+        margin-top: 1.1rem;
+        padding-top: 0.9rem;
+        border-top: 1px dashed var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .quiz-feedback[hidden],
+      .quiz-end[hidden] { display: none !important; }
+      .feedback-text {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 0.95rem;
+        color: var(--text);
+        flex: 1;
+      }
+      .feedback-text .qf-expl {
+        display: block;
+        font-style: italic;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        margin-top: 0.3rem;
+      }
+      .quiz-end {
+        text-align: center;
+        padding: 0.5rem 0;
+      }
+      .end-score {
+        font-family: var(--font-serif);
+        font-size: 1.3rem;
+        margin: 0.5rem 0 0.3rem;
+      }
+      .end-score strong { color: var(--accent); }
+      .end-bravo {
+        margin: 0 0 1.2rem;
+        color: var(--text-muted);
+      }
+      .end-actions {
+        display: flex;
+        justify-content: center;
+        gap: 0.6rem;
+      }
+      .primary-button {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        padding: 0.6rem 1.1rem;
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.12s ease;
+        text-decoration: none;
+      }
+      .primary-button:hover { background: var(--accent-hover); }
+      .primary-button[disabled] { opacity: 0.5; cursor: not-allowed; }
+      .ghost-button {
+        background: transparent;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.6rem 1.1rem;
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+      .ghost-button:hover {
+        color: var(--text);
+        border-color: var(--text-muted);
       }
     </style>
   </body>

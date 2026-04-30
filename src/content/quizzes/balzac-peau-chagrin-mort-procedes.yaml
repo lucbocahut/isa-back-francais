@@ -1,0 +1,83 @@
+text_slug: balzac-peau-chagrin-mort
+kind: procedes
+label: "Procédés — Balzac, La mort de Raphaël"
+questions:
+  - prompt: "« Pauline lui apparut comme un ange descendu des cieux. » Quelle figure de style est employée ?"
+    options:
+      - "Une comparaison"
+      - "Une métaphore"
+      - "Une métonymie"
+    answer: 0
+    explanation: "L'outil de comparaison « comme » rapproche explicitement Pauline et l'ange — c'est l'écart caractéristique de la comparaison ; sans l'outil, on aurait une métaphore."
+
+  - prompt: "« le talisman, fragile et petit comme la feuille d'une pervenche » mobilise :"
+    options:
+      - "Une comparaison à valeur symbolique"
+      - "Une hyperbole grandissante"
+      - "Une synecdoque"
+    answer: 0
+    explanation: "« comme la feuille d'une pervenche » est une comparaison ; la pervenche, fleur rousseauiste, est un symbole romantique de souvenir et de mort."
+
+  - prompt: "Dans « il se jeta sur elle avec la légèreté d'un oiseau de proie », l'auteur emploie :"
+    options:
+      - "Une personnification"
+      - "Une comparaison à effet animal"
+      - "Une synecdoque"
+    answer: 1
+    explanation: "« avec la légèreté d'un oiseau de proie » est une comparaison ; l'image animale renverse la figure angélique du début et inscrit Raphaël dans le registre prédateur."
+
+  - prompt: "« Si je meurs, il vivra ! » est une phrase :"
+    options:
+      - "Hypothétique (système si + futur), de valeur sacrificielle"
+      - "Concessive"
+      - "Causale"
+    answer: 0
+    explanation: "Le système « si + présent / futur » exprime ici l'hypothèse sacrificielle de Pauline qui veut mourir pour sauver Raphaël."
+
+  - prompt: "Dans « la Peau, en se contractant, lui chatouillait la main », quelle figure ?"
+    options:
+      - "Une comparaison"
+      - "Une personnification du talisman"
+      - "Un oxymore"
+    answer: 1
+    explanation: "Le verbe « chatouiller » prête à la peau de chagrin une action et une intention humaines — c'est une personnification, qui dramatise l'objet allégorique."
+
+  - prompt: "« Je t'aime, je t'adore, je te veux ! Je te maudis ! Je veux mourir à toi ! » construit :"
+    options:
+      - "Une gradation paroxystique"
+      - "Une litote"
+      - "Un chiasme"
+    answer: 0
+    explanation: "L'enchaînement va de l'amour à la possession, à la malédiction, à la mort — c'est une gradation ascendante typique du climax tragique."
+
+  - prompt: "« belle image de ma belle vie » contient :"
+    options:
+      - "Un chiasme"
+      - "Un parallélisme avec reprise de l'épithète"
+      - "Une antithèse"
+    answer: 1
+    explanation: "« belle image / belle vie » est un parallélisme (même structure adj+nom) avec reprise du même qualificatif, qui crée un effet d'écho lyrique."
+
+  - prompt: "« Il est à moi, je l'ai tué, ne l'avais-je pas prédit ? » est marquée par :"
+    options:
+      - "Une asyndète qui mime la rupture émotionnelle"
+      - "Une polysyndète"
+      - "Une anaphore"
+    answer: 0
+    explanation: "Trois propositions juxtaposées sans conjonction : c'est l'asyndète, qui rend la voix saccadée et mime le choc."
+
+  - prompt: "Le mot « râle » et l'expression « ne pouvant bientôt plus former de sons » relèvent du :"
+    options:
+      - "Champ lexical de la nature"
+      - "Champ lexical de l'agonie"
+      - "Champ lexical du sacré"
+    answer: 1
+    explanation: "Râle, sons étranglés, respiration creusée, entrailles : tout le passage tisse un champ lexical de l'agonie, qui ancre la mort tragique dans une vérité naturaliste."
+
+  - prompt: "Le registre dominant du troisième mouvement est :"
+    options:
+      - "Le registre tragique (Eros/Thanatos)"
+      - "Le registre comique"
+      - "Le registre didactique"
+    answer: 0
+    explanation: "Désir + mort + fatalité = registre tragique. Eros et Thanatos coalèscent dans la mort d'amour, sommet du parcours « énergie : création et destruction »."

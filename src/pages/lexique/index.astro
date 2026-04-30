@@ -33,6 +33,13 @@ for (const n of notions) {
   const arr = grouped.get(n.data.category);
   if (arr) arr.push(n);
 }
+
+// Map fed to client-side script for question generation.
+const notionList = notions.map((n) => ({
+  slug: n.slug,
+  name: n.data.name,
+  def: n.data.short_definition,
+}));
 ---
 
 <BaseLayout title="Lexique des notions — Oral du bac de français">
@@ -47,13 +54,12 @@ for (const n of notions) {
         sa définition.
       </p>
       <p class="quiz-cta">
-        <button id="start-lex-quiz" type="button" class="primary-button">
+        <button id="lex-quiz" type="button" class="primary-button">
           🎯 Lancer un quiz éclair (10 questions)
         </button>
-        <button id="start-lex-quiz-hard" type="button" class="ghost-button">
+        <button id="lex-quiz-hard" type="button" class="ghost-button">
           😈 Mode diabolique (taper la réponse)
         </button>
-        <span class="quiz-hint muted">Choix multiples ou réponse libre.</span>
       </p>
     </header>
 
@@ -75,39 +81,91 @@ for (const n of notions) {
       );
     })}
   </div>
-
-  <!-- Quiz modal (hidden until launched) -->
-  <div id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-title" hidden>
-    <div class="quiz-backdrop" data-close="1"></div>
-    <div class="quiz-card">
-      <button class="quiz-close" type="button" data-close="1" aria-label="Fermer">×</button>
-
-      <div class="quiz-progress">
-        <span class="quiz-step">Question <span id="quiz-i">1</span> / <span id="quiz-n">10</span></span>
-        <span class="quiz-score" id="quiz-score">0 ✓</span>
-      </div>
-
-      <h2 id="quiz-title" class="quiz-question">Identifie cette notion :</h2>
-      <p id="quiz-prompt" class="quiz-prompt"></p>
-
-      <div id="quiz-choices" class="quiz-choices"></div>
-
-      <div id="quiz-feedback" class="quiz-feedback" hidden>
-        <p class="feedback-text"></p>
-        <button type="button" id="quiz-next" class="primary-button">Suivant →</button>
-      </div>
-
-      <div id="quiz-end" class="quiz-end" hidden>
-        <p class="end-score">Score : <strong><span id="quiz-final">0</span> / <span id="quiz-final-total">10</span></strong></p>
-        <p id="quiz-bravo" class="end-bravo"></p>
-        <div class="end-actions">
-          <button type="button" id="quiz-restart" class="primary-button">Recommencer</button>
-          <button type="button" data-close="1" class="ghost-button">Fermer</button>
-        </div>
-      </div>
-    </div>
-  </div>
 </BaseLayout>
+
+<script is:inline define:vars={{ notionList }}>
+  window.__LEX_NOTIONS__ = notionList;
+</script>
+
+<script>
+  type N = { slug: string; name: string; def: string };
+  type QuizQuestion = {
+    prompt: string;
+    options: string[];
+    answer: number;
+    explanation?: string;
+  };
+  declare global {
+    interface Window {
+      __LEX_NOTIONS__: N[];
+      startQuiz: (payload: {
+        id: string;
+        title: string;
+        context?: string;
+        mode?: 'choices' | 'diabolique';
+        questions: QuizQuestion[];
+      }) => void;
+    }
+  }
+
+  const QUESTIONS_PER_QUIZ = 10;
+  const pool = window.__LEX_NOTIONS__;
+
+  function shuffle<T>(arr: T[]): T[] {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function buildQuestions(mode: 'choices' | 'diabolique'): QuizQuestion[] {
+    const picks = shuffle(pool).slice(0, QUESTIONS_PER_QUIZ);
+    return picks.map((correct) => {
+      const distractors = shuffle(pool.filter((n) => n.slug !== correct.slug)).slice(0, 2);
+      // In diabolique mode the question is always def → name (typing back a long
+      // definition is unfair). In choices mode we randomize the direction.
+      const direction =
+        mode === 'diabolique' ? 'def-to-name'
+        : Math.random() < 0.5 ? 'def-to-name' : 'name-to-def';
+      if (direction === 'def-to-name') {
+        return {
+          prompt: correct.def,
+          options: [correct.name, distractors[0].name, distractors[1].name],
+          answer: 0,
+        };
+      } else {
+        return {
+          prompt: correct.name,
+          options: [correct.def, distractors[0].def, distractors[1].def],
+          answer: 0,
+        };
+      }
+    });
+  }
+
+  function launch(mode: 'choices' | 'diabolique') {
+    window.startQuiz({
+      id: 'lex',
+      title:
+        mode === 'choices'
+          ? 'Quelle notion correspond à cette définition ?'
+          : 'Tape le nom de la notion',
+      context: 'Lexique des notions',
+      mode,
+      questions: buildQuestions(mode),
+    });
+  }
+
+  document.getElementById('lex-quiz')?.addEventListener('click', () => launch('choices'));
+  document.getElementById('lex-quiz-hard')?.addEventListener('click', () => launch('diabolique'));
+
+  // Auto-launch when arriving from the quiz hub: ?quiz=1 or ?quiz=hard
+  const param = new URLSearchParams(window.location.search).get('quiz');
+  if (param === '1') launch('choices');
+  else if (param === 'hard') launch('diabolique');
+</script>
 
 <style>
   .page-intro {
@@ -155,7 +213,6 @@ for (const n of notions) {
     font-family: var(--font-sans);
     font-size: 0.85rem;
   }
-
   .quiz-cta {
     display: flex;
     align-items: center;
@@ -163,454 +220,4 @@ for (const n of notions) {
     gap: 0.8rem;
     margin-top: 1.4rem;
   }
-  .quiz-hint {
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-  }
-  .primary-button {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    padding: 0.6rem 1.1rem;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.12s ease;
-  }
-  .primary-button:hover {
-    background: var(--accent-hover);
-  }
-  .ghost-button {
-    background: transparent;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.6rem 1.1rem;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    cursor: pointer;
-  }
-  .ghost-button:hover {
-    color: var(--text);
-    border-color: var(--text-muted);
-  }
-
-  /* Quiz modal */
-  #quiz-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-  }
-  #quiz-modal[hidden] {
-    display: none;
-  }
-  .quiz-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(43, 36, 24, 0.45);
-    backdrop-filter: blur(2px);
-  }
-  .quiz-card {
-    position: relative;
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    padding: 1.6rem 1.7rem 1.5rem;
-    width: min(540px, 100%);
-    max-height: calc(100vh - 2rem);
-    overflow-y: auto;
-    box-shadow: 0 20px 50px rgba(43, 36, 24, 0.25);
-    font-family: var(--font-sans);
-  }
-  .quiz-close {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.8rem;
-    background: transparent;
-    border: none;
-    font-size: 1.6rem;
-    line-height: 1;
-    color: var(--text-muted);
-    cursor: pointer;
-    padding: 0.2rem 0.5rem;
-  }
-  .quiz-close:hover {
-    color: var(--accent);
-  }
-  .quiz-progress {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-    padding-right: 2.4rem; /* leave room for the close × button */
-  }
-  .quiz-question {
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    margin: 0 0 0.5rem;
-    border: none;
-    padding: 0;
-  }
-  .quiz-prompt {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: var(--text);
-    margin: 0 0 1.2rem;
-  }
-  .quiz-choices {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-  .quiz-choice {
-    text-align: left;
-    background: var(--surface-warm);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    cursor: pointer;
-    transition: border-color 0.12s ease, background 0.12s ease;
-  }
-  .quiz-choice:hover {
-    border-color: var(--accent);
-  }
-  .quiz-choice[disabled] {
-    cursor: default;
-  }
-  .quiz-choice.correct {
-    border-color: #4a7a4a;
-    background: #e8f1e3;
-    color: #2d4f2d;
-  }
-  .quiz-choice.wrong {
-    border-color: #a44;
-    background: #f6e6e6;
-    color: #6e2222;
-  }
-  .quiz-choice.was-correct {
-    border-color: #4a7a4a;
-    border-style: dashed;
-  }
-  .quiz-feedback {
-    margin-top: 1.1rem;
-    padding-top: 0.9rem;
-    border-top: 1px dashed var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .quiz-feedback[hidden],
-  .quiz-end[hidden] {
-    display: none !important;
-  }
-  .feedback-text {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.93rem;
-    color: var(--text-muted);
-    flex: 1;
-  }
-  .quiz-end {
-    text-align: center;
-    padding: 0.5rem 0;
-  }
-  .end-score {
-    font-family: var(--font-serif);
-    font-size: 1.3rem;
-    margin: 0.5rem 0 0.3rem;
-  }
-  .end-score strong {
-    color: var(--accent);
-  }
-  .end-bravo {
-    margin: 0 0 1.2rem;
-    color: var(--text-muted);
-  }
-  .end-actions {
-    display: flex;
-    justify-content: center;
-    gap: 0.6rem;
-  }
 </style>
-
-<script>
-  type Notion = { name: string; def: string };
-  declare global {
-    interface Window { __NOTIONS__: Record<string, Notion>; }
-  }
-
-  const QUESTIONS_PER_QUIZ = 10;
-  const slugs = Object.keys(window.__NOTIONS__);
-
-  type Mode = 'choices' | 'diabolique';
-  type QuizQuestion = {
-    direction: 'def-to-name' | 'name-to-def';
-    correctSlug: string;
-    options: string[]; // slugs (3 of them, one is correctSlug)
-  };
-
-  function shuffle<T>(arr: T[]): T[] {
-    const out = arr.slice();
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
-  }
-
-  function buildQuiz(mode: Mode): QuizQuestion[] {
-    const pool = shuffle(slugs).slice(0, QUESTIONS_PER_QUIZ);
-    return pool.map((correct) => {
-      const distractors = shuffle(slugs.filter((s) => s !== correct)).slice(0, 2);
-      const options = shuffle([correct, ...distractors]);
-      // In diabolique mode all questions are def-to-name (typing back a definition is unfair).
-      const direction: 'def-to-name' | 'name-to-def' =
-        mode === 'diabolique' ? 'def-to-name'
-        : Math.random() < 0.5 ? 'def-to-name' : 'name-to-def';
-      return { direction, correctSlug: correct, options };
-    });
-  }
-
-  // Normalize a French string for forgiving comparison: strip diacritics,
-  // lowercase, drop leading articles (le, la, l', les, un, une), squeeze spaces,
-  // and remove punctuation. Used in diabolique mode.
-  function normalize(s: string): string {
-    return s
-      .normalize('NFD')
-      .replace(/\p{Diacritic}/gu, '')
-      .toLowerCase()
-      .replace(/^(l['e]\s*|la\s+|le\s+|les\s+|un\s+|une\s+)/, '')
-      .replace(/[^a-z0-9 -]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  // DOM refs
-  const modal = document.getElementById('quiz-modal')!;
-  const startBtn = document.getElementById('start-lex-quiz')!;
-  const closeBtns = modal.querySelectorAll('[data-close="1"]');
-  const promptEl = document.getElementById('quiz-prompt')!;
-  const titleEl = document.getElementById('quiz-title')!;
-  const choicesEl = document.getElementById('quiz-choices')!;
-  const feedbackEl = document.getElementById('quiz-feedback')!;
-  const feedbackText = feedbackEl.querySelector('.feedback-text') as HTMLElement;
-  const nextBtn = document.getElementById('quiz-next')!;
-  const stepEl = document.getElementById('quiz-i')!;
-  const totalEl = document.getElementById('quiz-n')!;
-  const scoreEl = document.getElementById('quiz-score')!;
-  const endEl = document.getElementById('quiz-end')!;
-  const finalEl = document.getElementById('quiz-final')!;
-  const finalTotalEl = document.getElementById('quiz-final-total')!;
-  const bravoEl = document.getElementById('quiz-bravo')!;
-  const restartBtn = document.getElementById('quiz-restart')!;
-
-  let quiz: QuizQuestion[] = [];
-  let qi = 0;
-  let score = 0;
-  let mode: Mode = 'choices';
-
-  function open(launchMode: Mode = 'choices') {
-    mode = launchMode;
-    quiz = buildQuiz(mode);
-    qi = 0;
-    score = 0;
-    totalEl.textContent = String(QUESTIONS_PER_QUIZ);
-    finalTotalEl.textContent = String(QUESTIONS_PER_QUIZ);
-    modal.removeAttribute('hidden');
-    showQuestion();
-  }
-
-  function close() {
-    modal.setAttribute('hidden', '');
-  }
-
-  function showQuestion() {
-    endEl.setAttribute('hidden', '');
-    feedbackEl.setAttribute('hidden', '');
-    choicesEl.style.display = '';
-    const q = quiz[qi];
-    stepEl.textContent = String(qi + 1);
-    scoreEl.textContent = `${score} ✓${mode === 'diabolique' ? ' • 😈' : ''}`;
-    const correct = window.__NOTIONS__[q.correctSlug];
-
-    if (q.direction === 'def-to-name') {
-      titleEl.textContent =
-        mode === 'diabolique'
-          ? 'Tape le nom de la notion (mode diabolique 😈)'
-          : 'Quelle notion correspond à cette définition ?';
-      promptEl.textContent = correct.def;
-    } else {
-      titleEl.textContent = 'Quelle est la définition de cette notion ?';
-      promptEl.textContent = correct.name;
-    }
-
-    choicesEl.innerHTML = '';
-    if (mode === 'diabolique') {
-      // Free-text input
-      const wrap = document.createElement('div');
-      wrap.className = 'quiz-input-wrap';
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.className = 'quiz-input';
-      input.autocomplete = 'off';
-      input.autocapitalize = 'off';
-      input.placeholder = 'Ton mot ou expression…';
-      const submit = document.createElement('button');
-      submit.type = 'button';
-      submit.className = 'primary-button';
-      submit.textContent = 'Valider';
-      const handleSubmit = () => onTextAnswer(input.value);
-      submit.addEventListener('click', handleSubmit);
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          handleSubmit();
-        }
-      });
-      wrap.appendChild(input);
-      wrap.appendChild(submit);
-      choicesEl.appendChild(wrap);
-      // Focus the input on next tick so it's keyboard-ready.
-      setTimeout(() => input.focus(), 30);
-    } else {
-      // Multiple-choice buttons
-      for (const slug of q.options) {
-        const item = window.__NOTIONS__[slug];
-        const text = q.direction === 'def-to-name' ? item.name : item.def;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'quiz-choice';
-        btn.textContent = text;
-        btn.addEventListener('click', () => onAnswer(btn, slug));
-        choicesEl.appendChild(btn);
-      }
-    }
-  }
-
-  function onTextAnswer(rawValue: string) {
-    const q = quiz[qi];
-    const guess = normalize(rawValue);
-    const target = normalize(window.__NOTIONS__[q.correctSlug].name);
-    if (!guess) return; // ignore empty submit
-
-    const isCorrect = guess === target;
-    if (isCorrect) score += 1;
-
-    // Disable input + show feedback
-    const wrap = choicesEl.querySelector('.quiz-input-wrap') as HTMLElement | null;
-    if (wrap) {
-      const input = wrap.querySelector('input') as HTMLInputElement;
-      const submit = wrap.querySelector('button') as HTMLButtonElement;
-      input.disabled = true;
-      submit.disabled = true;
-      wrap.classList.add(isCorrect ? 'correct' : 'wrong');
-    }
-
-    feedbackText.textContent = isCorrect
-      ? `✓ Exact : ${window.__NOTIONS__[q.correctSlug].name}.`
-      : `✗ La bonne réponse était : ${window.__NOTIONS__[q.correctSlug].name}.`;
-    scoreEl.textContent = `${score} ✓ • 😈`;
-    feedbackEl.removeAttribute('hidden');
-  }
-
-  function onAnswer(btn: HTMLButtonElement, slug: string) {
-    const q = quiz[qi];
-    const isCorrect = slug === q.correctSlug;
-    if (isCorrect) score += 1;
-
-    // Disable all buttons; mark correct/wrong
-    Array.from(choicesEl.children).forEach((node) => {
-      const b = node as HTMLButtonElement;
-      b.disabled = true;
-      const slugForBtn = q.options[Array.from(choicesEl.children).indexOf(b)];
-      if (slugForBtn === q.correctSlug) {
-        b.classList.add(isCorrect ? 'correct' : 'was-correct');
-      } else if (b === btn) {
-        b.classList.add('wrong');
-      }
-    });
-
-    feedbackText.textContent = isCorrect
-      ? '✓ Bien vu.'
-      : `✗ La bonne réponse était : ${
-          q.direction === 'def-to-name'
-            ? window.__NOTIONS__[q.correctSlug].name
-            : window.__NOTIONS__[q.correctSlug].def
-        }`;
-    scoreEl.textContent = `${score} ✓`;
-    feedbackEl.removeAttribute('hidden');
-  }
-
-  function next() {
-    qi += 1;
-    if (qi >= quiz.length) {
-      finishQuiz();
-    } else {
-      showQuestion();
-    }
-  }
-
-  function finishQuiz() {
-    choicesEl.style.display = 'none';
-    feedbackEl.setAttribute('hidden', '');
-    finalEl.textContent = String(score);
-    titleEl.textContent = 'Quiz terminé';
-    promptEl.textContent = '';
-    const ratio = score / quiz.length;
-    bravoEl.textContent =
-      ratio === 1 ? 'Sans faute. 👏'
-      : ratio >= 0.8 ? 'Excellent.'
-      : ratio >= 0.6 ? 'Bien — encore quelques fiches à revoir.'
-      : ratio >= 0.4 ? 'Pas mal, mais une révision s\'impose.'
-      : 'Le lexique attend ta visite.';
-    endEl.removeAttribute('hidden');
-
-    // Save score in the format expected by the quiz hub.
-    try {
-      const key = 'quiz-score-lex';
-      const raw = localStorage.getItem(key);
-      const prev = raw ? JSON.parse(raw) : { best: 0 };
-      const next = {
-        last: score,
-        best: Math.max(prev.best ?? 0, score),
-        total: quiz.length,
-        at: new Date().toISOString(),
-      };
-      localStorage.setItem(key, JSON.stringify(next));
-    } catch {}
-  }
-
-  // Auto-launch the quiz when arriving with ?quiz=1 (from the quiz hub).
-  if (new URLSearchParams(window.location.search).get('quiz') === '1') {
-    open();
-  }
-
-  const startHardBtn = document.getElementById('start-lex-quiz-hard');
-  startBtn.addEventListener('click', () => open('choices'));
-  startHardBtn?.addEventListener('click', () => open('diabolique'));
-  nextBtn.addEventListener('click', next);
-  restartBtn.addEventListener('click', () => open(mode));
-  closeBtns.forEach((b) => b.addEventListener('click', close));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hasAttribute('hidden')) close();
-  });
-</script>

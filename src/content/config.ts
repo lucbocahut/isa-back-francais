@@ -38,6 +38,25 @@ const texts = defineCollection({
   }),
 });
 
+const quizzes = defineCollection({
+  type: 'data',
+  schema: z.object({
+    text_slug: z.string().optional(),
+    kind: z.enum(['procedes', 'lecture', 'transversal']),
+    label: z.string().optional(),
+    questions: z
+      .array(
+        z.object({
+          prompt: z.string(),
+          options: z.array(z.string()).length(3),
+          answer: z.number().int().min(0).max(2),
+          explanation: z.string().optional(),
+        })
+      )
+      .min(1),
+  }),
+});
+
 const themes = defineCollection({
   type: 'content',
   schema: z.object({
@@ -66,4 +85,4 @@ const notions = defineCollection({
   }),
 });
 
-export const collections = { texts, themes, notions };
+export const collections = { texts, themes, notions, quizzes };

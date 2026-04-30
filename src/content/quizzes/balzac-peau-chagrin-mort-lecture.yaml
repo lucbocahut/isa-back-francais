@@ -1,0 +1,67 @@
+text_slug: balzac-peau-chagrin-mort
+kind: lecture
+label: "Lecture — Balzac, La mort de Raphaël"
+questions:
+  - prompt: "Le passage est extrait de quelle partie du roman ?"
+    options:
+      - "L'incipit (le suicide manqué)"
+      - "La rencontre avec l'antiquaire"
+      - "La fin (chapitre III « L'Agonie »)"
+    answer: 2
+    explanation: "C'est la scène finale, où Raphaël meurt dans les bras de Pauline. Le talisman a presque fini de se rétrécir."
+
+  - prompt: "Quel parcours du programme 2025-2026 est associé à *La Peau de chagrin* ?"
+    options:
+      - "Personnages en marge, plaisirs du romanesque"
+      - "Les romans de l'énergie : création et destruction"
+      - "Émancipations créatrices"
+    answer: 1
+    explanation: "Le parcours officiel mobilise l'allégorie de la peau qui se contracte : l'énergie vitale est la force qui crée et qui détruit."
+
+  - prompt: "Quel est le mécanisme du talisman ?"
+    options:
+      - "Il rend invisible"
+      - "Il prédit l'avenir"
+      - "Il accomplit les désirs mais rétrécit à chaque vœu, raccourcissant la vie"
+    answer: 2
+    explanation: "Pacte faustien : chaque désir exaucé ronge la vie de Raphaël, jusqu'à la disparition de la peau et la mort."
+
+  - prompt: "Pourquoi Pauline tente-t-elle de s'étrangler avec son châle ?"
+    options:
+      - "Pour punir Raphaël"
+      - "Pour sauver Raphaël en mourant à sa place (« Si je meurs, il vivra »)"
+      - "Pour obéir à un pacte"
+    answer: 1
+    explanation: "Le sacrifice symétrique : Pauline préfère mourir pour que vive Raphaël. Geste qui inverse momentanément la dynamique de la peau et culmine en mort d'amour."
+
+  - prompt: "Dans quel mouvement intervient l'apparition angélique de Pauline ?"
+    options:
+      - "Mouvement 1"
+      - "Mouvement 2"
+      - "Mouvement 3"
+    answer: 0
+    explanation: "Le premier mouvement pose Pauline en figure céleste, posée par la comparaison « comme un ange descendu des cieux »."
+
+  - prompt: "La problématique du passage porte sur :"
+    options:
+      - "La satire de la société post-révolutionnaire"
+      - "L'amour-passion comme énergie destructrice et l'allégorie de la peau"
+      - "L'éducation morale du héros"
+    answer: 1
+    explanation: "Comment Balzac fait-il de cette mort d'amour une scène-symbole du parcours énergie/destruction ? — c'est l'axe central."
+
+  - prompt: "Quelle ouverture est la plus pertinente ?"
+    options:
+      - "Voltaire, *Candide* — le jardin"
+      - "Hugo, *Hernani* V — la mort simultanée des amants"
+      - "Molière, *Tartuffe* — la satire"
+    answer: 1
+    explanation: "*Hernani* est le grand drame romantique : Doña Sol et Hernani meurent ensemble, écho direct au climax balzacien et à la tradition de la mort d'amour."
+
+  - prompt: "La fonction symbolique du talisman dans l'œuvre est :"
+    options:
+      - "Un simple ressort fantastique sans valeur"
+      - "Une métaphore allégorique de l'énergie qui se consume"
+      - "Un élément comique"
+    answer: 1
+    explanation: "Le talisman est l'allégorie centrale : il matérialise le principe selon lequel vivre intensément, c'est mourir vite. Tout le roman tourne autour de ce noyau philosophique."
